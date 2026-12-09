@@ -95,15 +95,18 @@ open_ft_from_card() { # label
   local xy
   # With the ID field focused, its autocomplete list covers the recent card: a tap there connects.
   if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
-  tap 540 1400; sleep 2
+  shot "before-card-menu-$1"
   for _ in 1 2 3; do
     dump && xy=$($UI cardmenu "$X" '^10\.0\.2\.2') && break
     xy=''
     sleep 3
   done
   if [ -z "$xy" ]; then shot "no-card-$1"; result "card_$1" missing; return 1; fi
+  echo "card menu at $xy, $(date -u +%T)"
   tap $xy
-  if ! xy=$(wait_find '^Transfer file$' 15); then shot "no-menu-$1"; result "menu_$1" missing; return 1; fi
+  sleep 2
+  shot "card-menu-$1"
+  if ! xy=$(wait_find 'Transfer file' 15); then shot "no-menu-$1"; result "menu_$1" missing; return 1; fi
   tap $xy
   login_until "ft-$1" '$UI find "$X" "^Remote$" >/dev/null && [ "$(peer_conns)" -gt 0 ]'
 }
@@ -191,6 +194,12 @@ for i in 1 2 3 4 5; do
   sleep 3
 done
 shot home-with-card
+# Start the app again so the ID field has no focus and its autocomplete list is gone.
+adb shell am force-stop "$PKG"
+sleep 2
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 12
+anr
 
 step "2. file transfer from the card"
 open_ft_from_card first || exit 0
