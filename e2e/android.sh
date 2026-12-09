@@ -93,6 +93,9 @@ login_until() {
 
 open_ft_from_card() { # label
   local xy
+  # With the ID field focused, its autocomplete list covers the recent card: a tap there connects.
+  if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then adb shell input keyevent 4; sleep 2; fi
+  tap 540 1400; sleep 2
   for _ in 1 2 3; do
     dump && xy=$($UI cardmenu "$X" '^10\.0\.2\.2') && break
     xy=''
