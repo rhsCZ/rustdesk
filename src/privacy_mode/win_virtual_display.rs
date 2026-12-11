@@ -145,10 +145,11 @@ fn decode_display_name(name: &[WCHAR]) -> Result<String, std::string::FromUtf16E
 
 // Plugging the virtual display in makes Windows restore the mode it saved for that set of
 // displays, which can differ from the current one, so preparation reads it before plugging in.
-static NATIVE_RESOLUTION: std::sync::Mutex<Option<(usize, usize)>> = std::sync::Mutex::new(None);
+static NATIVE_RESOLUTION: std::sync::Mutex<Option<Option<(usize, usize)>>> =
+    std::sync::Mutex::new(None);
 
 pub fn record_native_resolution() {
-    *NATIVE_RESOLUTION.lock().unwrap() = native_resolution();
+    *NATIVE_RESOLUTION.lock().unwrap() = Some(native_resolution());
 }
 
 // Windows has no official API to set the virtual display's scale,
@@ -627,7 +628,7 @@ impl PrivacyMode for PrivacyModeImpl {
             .lock()
             .unwrap()
             .take()
-            .or_else(native_resolution)
+            .unwrap_or_else(native_resolution)
             .filter(|_| self.displays.iter().any(|d| d.primary));
         let is_async_mode = self.is_async_privacy_mode();
         let mut guard = TurnOnGuard {

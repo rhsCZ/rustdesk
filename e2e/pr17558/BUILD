@@ -1,1 +1,1 @@
-build 2: read the resolution before plug-in
+build 3: recorded none stays none
