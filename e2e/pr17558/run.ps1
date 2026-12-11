@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)] [ValidateSet('pr', 'base')] [string] $Variant)
+param([Parameter(Mandatory)] [ValidateSet('pr', 'base', 'pr2k')] [string] $Variant)
 # PR #17558 e2e on windows-2022: install the build as a service, add the Amyuni driver files,
 # then drive.py runs the privacy mode 2 cases over a direct-IP session to 127.0.0.1:21118.
 $ErrorActionPreference = 'Stop'

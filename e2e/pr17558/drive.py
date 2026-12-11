@@ -17,6 +17,8 @@ import disp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FALLBACK = "1920x1080"
+# pr2k reports every 100% primary display as 2560x1440, the issue's setup.
+SIM = "2560x1440"
 
 
 def area(m):
@@ -91,7 +93,7 @@ def main():
         amy = amyuni_of(r.get("host_on_2s")) or amyuni_of(r.get("host_on_12s"))
         return amy["modes"] if amy else []
 
-    r0 = case("default", lambda r: FALLBACK if variant == "base" or p0["mode"] not in modes_seen(r)
+    r0 = case("default", lambda r: SIM if variant == "pr2k" else FALLBACK if variant == "base" or p0["mode"] not in modes_seen(r)
               else p0["mode"])
     amy_modes = modes_seen(r0)
     print("amyuni modes:", amy_modes, flush=True)
@@ -105,8 +107,8 @@ def main():
         rc = disp.set_mode(p0["name"], *map(int, r1.split("x")))
         time.sleep(3)
         print("set native mode:", rc, disp.primary(), flush=True)
-        case("native", FALLBACK if variant == "base" else r1)
-        case("native-again", FALLBACK if variant == "base" else r1)
+        case("native", SIM if variant == "pr2k" else FALLBACK if variant == "base" else r1)
+        case("native-again", SIM if variant == "pr2k" else FALLBACK if variant == "base" else r1)
 
         sc = disp.get_scale(p0["name"])
         print("scale range:", sc, flush=True)
@@ -132,7 +134,7 @@ def main():
         rc = disp.set_mode(p0["name"], *map(int, r2.split("x")))
         time.sleep(3)
         print("set unsupported mode:", rc, disp.primary(), flush=True)
-        case("unsupported", FALLBACK)
+        case("unsupported", SIM if variant == "pr2k" else FALLBACK)
     else:
         print("unsupported: skipped, every physical mode is an Amyuni mode", flush=True)
 

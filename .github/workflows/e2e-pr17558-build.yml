@@ -1,10 +1,10 @@
-# Throwaway: builds the PR #17558 fix and the same tree with win_virtual_display.rs from master,
-# for the privacy mode 2 resolution e2e. Nothing is signed or published.
+# Throwaway: builds the PR #17558 fix with the primary display reported as 2560x1440 at 100%,
+# since the runner's Hyper-V display stops at 1920x1080. Nothing is signed or published.
 name: PR 17558 privacy resolution builds
 
 on:
   push:
-    branches: [e2e/pr17558-privacy-resolution]
+    branches: [e2e/pr17558-2k]
     paths: [e2e/pr17558/BUILD]
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [pr, base]
+        variant: [pr2k]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -40,6 +40,15 @@ jobs:
           git checkout FETCH_HEAD -- src/privacy_mode/win_virtual_display.rs src/privacy_mode.rs
           git diff --stat HEAD
           test -z "$(git diff --name-only FETCH_HEAD -- src)"
+
+      - name: Report the primary display as 2560x1440 (pr2k only)
+        if: matrix.variant == 'pr2k'
+        shell: bash
+        run: |
+          sed -i 's/\.then_some((w as _, h as _))/.then_some((2560, 1440))/' src/privacy_mode/win_virtual_display.rs
+          git diff
+          grep -q 'then_some((2560, 1440))' src/privacy_mode/win_virtual_display.rs
+          test "$(git diff --name-only)" = src/privacy_mode/win_virtual_display.rs
 
       - name: Restore bridge files from the PR's CI run
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
