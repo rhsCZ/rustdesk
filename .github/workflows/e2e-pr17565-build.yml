@@ -1,4 +1,4 @@
-# Throwaway: builds PR #17571 (66fb548) and the same tree with the fix reverted, for the #17565 wheel e2e.
+# Throwaway: builds PR #17571 (dae3e1e) and the same tree with the fix reverted, for the #17565 wheel e2e.
 # Nothing is signed or published.
 name: PR 17571 wheel builds
 
