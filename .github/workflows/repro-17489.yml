@@ -3,7 +3,7 @@ name: repro-17489-macos
 on:
   push:
     branches:
-      - e2e/issue17489-macos
+      - e2e/issue17489-console155
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [badroot153, badroot154]
+        scenario: [console155, autoupdate154console0, logoutcancel155, restartcancel155]
     runs-on: macos-latest
     timeout-minutes: 40
     steps:

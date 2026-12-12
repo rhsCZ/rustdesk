@@ -231,6 +231,116 @@ base_install() {
   report "install-$v"
 }
 
+PWFILE="$WORK/state/pw"
+
+# Throwaway password, written before the first start (AGENTS.md e2e rules); never printed.
+write_user_password() {
+  mkdir -p "$USER_PREFS"
+  openssl rand -hex 12 >"$PWFILE"
+  echo "password = '$(cat "$PWFILE")'" >"$USER_PREFS/RustDesk.toml"
+}
+
+console_user() {
+  printf 'show State:/Users/ConsoleUser\n' | scutil | awk '/^  (Name|UID) :/ {printf "%s=%s ", $1, $3}'
+}
+
+console_line() {
+  echo "console: owner=$(stat -f '%u' /dev/console) ctime=$(stat -f '%Sc' /dev/console) scutil=[$(console_user)] locked=$(screen_locked)"
+}
+
+# What a controller sees: login with the password, or with an empty one.
+login_check() {
+  local label=$1 mode=$2 out
+  out=$(python3 -I "$GITHUB_WORKSPACE/e2e/login.py" 127.0.0.1 21118 "$mode" "$PWFILE" 2>&1)
+  echo "$out"
+  sleep 2
+  echo "RESULT-LOGIN $SCENARIO [$label] mode=$mode $(echo "$out" | grep '^RESULT' | sed 's/^RESULT //') console=$(stat -f '%u' /dev/console) cm_procs=$(pgrep -f 'RustDesk [-]-cm' | wc -l | tr -d ' ')" |
+    tee -a "$SUMMARY"
+}
+
+# The reporter's repair script: kill both, remove the sockets, kickstart the daemon.
+repair_script() {
+  sudo pkill -9 -f 'MacOS/RustDesk [-]-server' || true
+  sudo pkill -9 -f 'MacOS/[s]ervice$' || true
+  sleep 3
+  sudo rm -rf /tmp/RustDesk-*
+  sudo launchctl kickstart -k system/$SVC_LABEL
+}
+
+watch_console() {
+  local secs=$1 i last="" now
+  for i in $(seq 1 "$secs"); do
+    now=$(console_line)
+    if [ "$now" != "$last" ]; then
+      echo "$(date +%T) $now"
+      last=$now
+    fi
+    sleep 1
+  done
+}
+
+# A regular app that refuses to quit, so loginwindow has to cancel a logout or restart.
+build_blocker() {
+  local app="$WORK/Blocker.app"
+  mkdir -p "$app/Contents/MacOS"
+  cat >"$WORK/blocker.swift" <<'SWIFT'
+import AppKit
+final class D: NSObject, NSApplicationDelegate {
+  func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    let line = "\(Date()) terminate requested, cancelling\n"
+    if let h = FileHandle(forWritingAtPath: "/tmp/blocker.log") { h.seekToEndOfFile(); h.write(line.data(using: .utf8)!) }
+    return .terminateCancel
+  }
+}
+let app = NSApplication.shared
+let d = D()
+app.delegate = d
+app.setActivationPolicy(.regular)
+app.run()
+SWIFT
+  swiftc -O -o "$app/Contents/MacOS/Blocker" "$WORK/blocker.swift"
+  cat >"$app/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>test.e2e.blocker</string>
+<key>CFBundleExecutable</key><string>Blocker</string>
+<key>CFBundleName</key><string>Blocker</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+</dict></plist>
+PLIST
+  touch /tmp/blocker.log
+  open "$app"
+  sleep 5
+  pgrep -fl 'Blocker.app' || echo "blocker not running"
+}
+
+# Ask loginwindow for a logout or restart that the blocker cancels, then check the console.
+cancelled_session_end() {
+  local event=$1 name=$2
+  build_blocker
+  step "$name: before"
+  console_line
+  snap
+  osascript -e "tell application \"loginwindow\" to «event $event»" 2>&1 || {
+    echo "loginwindow event failed, trying System Events"
+    osascript -e "tell application \"System Events\" to $( [ "$event" = aevtrlgo ] && echo 'log out' || echo 'restart')" 2>&1
+  }
+  echo "event sent at $(date +%T)"
+  watch_console 150
+  echo "-- blocker log"; cat /tmp/blocker.log
+  echo "::group::loginwindow log"
+  log show --style compact --last 4m --predicate 'process == "loginwindow"' 2>/dev/null |
+    grep -iE 'logout|restart|cancel|interrupt|console|chown|shutdown|quit' | cut -c1-260 | tail -80
+  echo "::endgroup::"
+  step "$name: restart --server after the cancelled event"
+  console_line
+  restart_server
+  sleep 25
+  report "$name-server-restart"
+  console_line
+}
+
 step "environment"
 sw_vers
 uname -a
@@ -508,6 +618,75 @@ autoupdate150)
     sleep 25
     report "auto-server-restart-$n"
   done
+  ;;
+console155)
+  # The reporter's state on 1.5.5: /dev/console owned by uid 0 while scutil still reports the user.
+  write_user_password
+  base_install 1.5.5
+  console_uid=$(stat -f '%u' /dev/console)
+  console_line
+  step "baseline: controller logins"
+  login_check baseline pw
+  login_check baseline empty
+  step "/dev/console -> uid 0, the running --server keeps its synced connection"
+  snap
+  sudo chown 0 /dev/console
+  console_line
+  sleep 20
+  report "console0-running-server"
+  login_check console0-running pw
+  login_check console0-running empty
+  step "restart --server while /dev/console is uid 0"
+  restart_server
+  sleep 25
+  report "console0-server-restart"
+  login_check console0-restarted pw
+  step "wait for 'skipped config sync'"
+  sleep 140
+  report "console0-after-skip"
+  step "the reporter's repair script while /dev/console is uid 0"
+  repair_script
+  sleep 45
+  ls -la /tmp/RustDesk-service /tmp/RustDesk-"$UID_" 2>&1
+  report "console0-repair-script"
+  login_check console0-repaired pw
+  step "give /dev/console back to uid $console_uid, restart --server"
+  sudo chown "$console_uid" /dev/console
+  console_line
+  restart_server
+  sleep 25
+  report "console-restored"
+  login_check restored pw
+  ;;
+autoupdate154console0)
+  # The root auto-update asks every logged-in uid's --server about sessions first.
+  sudo chown 0 /dev/console
+  console_line
+  AUTO_UPDATE=Y base_install 1.5.4
+  step "wait 3 min with /dev/console owned by uid 0"
+  sleep 180
+  echo "version now: $(app_version)"
+  report "console0-autoupdate"
+  step "give /dev/console back, restart the root service, wait for the update"
+  sudo chown "$UID_" /dev/console
+  console_line
+  restart_service
+  for i in $(seq 1 48); do
+    v=$(app_version)
+    [ "$v" != 1.5.4 ] && ! pgrep -f 'rustdesk_update.sh' >/dev/null && break
+    sleep 10
+  done
+  echo "version after wait: $(app_version)"
+  sleep 30
+  report "console-restored-autoupdate"
+  ;;
+logoutcancel155)
+  base_install 1.5.5
+  cancelled_session_end aevtrlgo logout-cancel
+  ;;
+restartcancel155)
+  base_install 1.5.5
+  cancelled_session_end aevtrrst restart-cancel
   ;;
 *)
   echo "unknown scenario $SCENARIO"
