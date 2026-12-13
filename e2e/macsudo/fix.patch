@@ -1,20 +1,18 @@
 diff --git a/src/core_main.rs b/src/core_main.rs
-index b919b52a4..9e57d988d 100644
+index b919b52a4..91d6f9762 100644
 --- a/src/core_main.rs
 +++ b/src/core_main.rs
-@@ -58,6 +58,12 @@ pub fn core_main() -> Option<CoreMainAction> {
+@@ -105,6 +105,10 @@ pub fn core_main() -> Option<CoreMainAction> {
+         }
+         i += 1;
      }
-     #[cfg(not(all(target_os = "linux", feature = "drm")))]
-     crate::load_custom_client();
 +    #[cfg(target_os = "macos")]
-+    if crate::platform::is_installed()
-+        && is_user_main_ipc_scope_cli_command(&std::env::args().skip(1).take(1).collect::<Vec<_>>())
-+    {
++    if crate::platform::is_installed() && is_user_main_ipc_scope_cli_command(&args) {
 +        crate::platform::macos::use_root_home_if_root();
 +    }
-     #[cfg(windows)]
-     if !crate::platform::windows::bootstrap() {
-         // return None to terminate the process
+     #[cfg(any(target_os = "linux", target_os = "windows"))]
+     if args.is_empty() {
+         #[cfg(target_os = "linux")]
 diff --git a/src/platform/macos.rs b/src/platform/macos.rs
 index 9ba3bd441..c5af08137 100644
 --- a/src/platform/macos.rs
