@@ -1,0 +1,55 @@
+diff --git a/src/core_main.rs b/src/core_main.rs
+index b919b52a4..9e57d988d 100644
+--- a/src/core_main.rs
++++ b/src/core_main.rs
+@@ -58,6 +58,12 @@ pub fn core_main() -> Option<CoreMainAction> {
+     }
+     #[cfg(not(all(target_os = "linux", feature = "drm")))]
+     crate::load_custom_client();
++    #[cfg(target_os = "macos")]
++    if crate::platform::is_installed()
++        && is_user_main_ipc_scope_cli_command(&std::env::args().skip(1).take(1).collect::<Vec<_>>())
++    {
++        crate::platform::macos::use_root_home_if_root();
++    }
+     #[cfg(windows)]
+     if !crate::platform::windows::bootstrap() {
+         // return None to terminate the process
+diff --git a/src/platform/macos.rs b/src/platform/macos.rs
+index 9ba3bd441..c5af08137 100644
+--- a/src/platform/macos.rs
++++ b/src/platform/macos.rs
+@@ -966,6 +966,33 @@ pub fn is_installed() -> bool {
+     false
+ }
+ 
++/// macOS sudo keeps the caller's HOME, and the config paths follow HOME. A root CLI command would
++/// then store into the caller's own config files and replace them with root-owned copies, which
++/// the caller's `--server` can no longer read. Use root's own home instead, as sudo does on Linux.
++/// Must run before anything loads the config.
++pub fn use_root_home_if_root() {
++    use hbb_common::libc;
++    use std::{
++        ffi::{CStr, OsStr},
++        os::unix::ffi::OsStrExt,
++    };
++    if unsafe { libc::geteuid() } != 0 {
++        return;
++    }
++    // SAFETY: getpwuid returns null or a pointer to static storage, copied before any other call.
++    let home = unsafe {
++        let pw = libc::getpwuid(0);
++        if pw.is_null() || (*pw).pw_dir.is_null() {
++            return;
++        }
++        CStr::from_ptr((*pw).pw_dir).to_bytes().to_vec()
++    };
++    let home = OsStr::from_bytes(&home);
++    if std::env::var_os("HOME").as_deref() != Some(home) {
++        std::env::set_var("HOME", home);
++    }
++}
++
+ pub fn quit_gui() {
+     unsafe {
+         let () = msg_send!(NSApp(), terminate: nil);
