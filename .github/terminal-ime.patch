@@ -1,0 +1,49 @@
+diff --git a/lib/src/ui/custom_text_edit.dart b/lib/src/ui/custom_text_edit.dart
+index 1d33c7a..28013eb 100644
+--- a/lib/src/ui/custom_text_edit.dart
++++ b/lib/src/ui/custom_text_edit.dart
+@@ -51,7 +51,9 @@ class CustomTextEdit extends StatefulWidget {
+   CustomTextEditState createState() => CustomTextEditState();
+ }
+ 
+-class CustomTextEditState extends State<CustomTextEdit> with TextInputClient {
++class CustomTextEditState extends State<CustomTextEdit>
++    with TextInputClient
++    implements DeltaTextInputClient {
+   TextInputConnection? _connection;
+ 
+   @override
+@@ -161,6 +163,9 @@ class CustomTextEditState extends State<CustomTextEdit> with TextInputClient {
+     } else {
+       final config = TextInputConfiguration(
+         inputType: widget.inputType,
++        enableDeltaModel: !kIsWeb &&
++            defaultTargetPlatform == TargetPlatform.linux &&
++            !widget.deleteDetection,
+         inputAction: widget.inputAction,
+         keyboardAppearance: widget.keyboardAppearance,
+         autocorrect: false,
+@@ -207,6 +212,23 @@ class CustomTextEditState extends State<CustomTextEdit> with TextInputClient {
+     return null;
+   }
+ 
++  @override
++  void updateEditingValueWithDeltas(List<TextEditingDelta> deltas) {
++    for (final delta in deltas) {
++      final composing = _currentEditingState.composing;
++      if (composing.isCollapsed && delta.composing.isCollapsed) {
++        // GTK can report the same buffer again at preedit-end, before
++        // the terminal's reset has reached the engine.
++        if (delta is TextEditingDeltaNonTextUpdate) continue;
++        if (delta is TextEditingDeltaInsertion) {
++          updateEditingValue(TextEditingValue(text: delta.textInserted));
++          continue;
++        }
++      }
++      updateEditingValue(delta.apply(_currentEditingState));
++    }
++  }
++
+   @override
+   void updateEditingValue(TextEditingValue value) {
+     _currentEditingState = value;

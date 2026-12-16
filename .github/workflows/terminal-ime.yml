@@ -24,11 +24,29 @@ jobs:
           set -eu
           echo "$ImageOS $ImageVersion"
           sudo apt-get update -qq
-          sudo apt-get install -qq --no-install-recommends xvfb openbox x11-xserver-utils xauth dbus-x11 xdotool xclip fcitx5 fcitx5-frontend-gtk3 fcitx5-chinese-addons fonts-noto-cjk libxdo3 libgtk-3-0t64 libasound2t64 libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libva2 libva-drm2 libva-x11-2 libgstreamer-plugins-base1.0-0 gstreamer1.0-pipewire libayatana-appindicator3-1 libgl1-mesa-dri libegl1 libglu1-mesa > /tmp/apt.txt
+          sudo apt-get install -qq --no-install-recommends xvfb openbox x11-xserver-utils xauth dbus-x11 xdotool xclip fcitx5 fcitx5-frontend-gtk3 fcitx5-chinese-addons fonts-noto-cjk libxdo3 libgtk-3-0t64 libasound2t64 libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libva2 libva-drm2 libva-x11-2 libgstreamer-plugins-base1.0-0 gstreamer1.0-pipewire libayatana-appindicator3-1 libgl1-mesa-dri libegl1 libglu1-mesa clang ninja-build libgtk-3-dev libayatana-appindicator3-dev libasound2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libpulse-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxdo-dev libxfixes-dev libssl-dev liblzma-dev > /tmp/apt.txt
           dpkg-query -W fcitx5 fcitx5-frontend-gtk3 fcitx5-chinese-addons
           dpkg-deb -x /tmp/pkg/*.deb /tmp/installed
           cd /tmp/installed/usr/share/rustdesk
           ldd ./rustdesk lib/librustdesk.so | grep 'not found' && exit 1 || true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          run-id: 49776058419
+          name: bridge-artifact
+          github-token: ${{ github.token }}
+      - name: Rebuild RustDesk with Flutter 3.24.5 and the trial fix
+        run: |
+          curl --retry 3 -fsSL https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.24.5-stable.tar.xz -o /tmp/sdk.tar.xz
+          echo 'a7c82f551a9eae018e078f6bb186171e5a77920d35a3d75a61d9a593d0a9e4ae  /tmp/sdk.tar.xz' | sha256sum -c -
+          tar -C /tmp -xf /tmp/sdk.tar.xz
+          export PATH="/tmp/flutter/bin:$PATH"
+          git -C /tmp/flutter apply "$PWD/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff"
+          mkdir -p target/release
+          cp /tmp/installed/usr/share/rustdesk/lib/librustdesk.so target/release/liblibrustdesk.so
+          cd flutter
+          flutter pub get --enforce-lockfile > /tmp/pub.log || { tail -30 /tmp/pub.log; exit 1; }
+          patch -d "$HOME/.pub-cache/hosted/pub.dev/xterm-4.0.0" -p1 < ../.github/terminal-ime.patch
+          flutter build linux --no-pub --release
       - name: Test real terminal over a direct connection
         run: |
-          dbus-run-session -- xvfb-run -a -s '-screen 0 1440x900x24 +extension GLX' bash .github/terminal-ime.sh /tmp/installed/usr/share/rustdesk baseline
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1440x900x24 +extension GLX' bash .github/terminal-ime.sh "$PWD/flutter/build/linux/x64/release/bundle" fixed
