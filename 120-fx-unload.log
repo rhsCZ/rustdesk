@@ -1,0 +1,26 @@
+shakecursor outputlocator colorpicker zoom screenedge windowview tileseditor overview highlightwindow systembell kscreen 
+dialogparent dimscreen eyeonscreen fade fadedesktop fadingpopups frozenapp fullscreen login logout maximize scale sessionquit squash translucency windowaperture blendchanges blur colorblindnesscorrection colorpicker diminactive dwellclicker fallapart glide hidecursor highlightwindow invert kscreen magiclamp magnifier mouseclick mousemark outputlocator overview screenedge screentransform shakecursor sheet showcompositing showfps showpaint slide slideback slidingnotifications slidingpopups startupfeedback systembell thumbnailaside tileseditor touchpoints trackmouse windowview wobblywindows zoom 
+-- 00-on: 0
+### with effects loaded
+-- loaded-Overview: 0.281293
+-- loaded-Grid_View: 0.515726
+-- loaded-Cycle_Overview: 0.281293
+-- loaded-Expose: 0.515726
+-- loaded-ExposeClass: 0.515726
+### unload
+overview loaded=false
+windowview loaded=false
+-- unloaded-Overview: 2.57939e-05
+-- unloaded-Grid_View: 0
+-- unloaded-Cycle_Overview: 0
+-- unloaded-Expose: 0
+-- unloaded-ExposeClass: 0
+### top-left hot corner via uinput absolute pointer
+-- corner-unloaded: 1.87738e-05
+### reload
+true
+true
+shakecursor outputlocator colorpicker zoom screenedge windowview overview tileseditor highlightwindow systembell kscreen 
+-- corner-loaded: 0.000133187
+-- reloaded-Overview: 0.28127
+exit=0 11:06:20
