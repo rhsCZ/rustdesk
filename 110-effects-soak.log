@@ -1,0 +1,65 @@
+2
+Increase Opacity Switch to Desktop 18 Window Minimize Cycle Overview Window to Desktop 16 view_zoom_in Window One Desktop Down Window to Desktop 14 Window to Desktop 15 Switch to Desktop 8 Switch to Next Desktop Grid View Window Lower Window to Screen 4 Switch to Desktop 4 Switch to Desktop 23 Activate Window Demanding Attention Switch to Screen 3 Window to Screen 5 Switch to Desktop 1 MoveZoomDown Walk Through Windows of Current Application Alternative Window Maximize Vertical Window Shrink Vertical Window to Desktop 17 Window Custom Quick Tile Left Window to Desktop 2 Window to Screen 1 Switch to Desktop 20 Switch Window Up Window Custom Quick Tile Bottom Window to Desktop 22 Switch Window Right Switch One Desktop to the Right Window to Desktop 19 Window to Next Desktop Window Quick Tile Top Right Edit Tiles Switch to Desktop 6 Switch to Desktop 11 Switch to Screen to the Right Window to Desktop 7 Toggle Night Color Window One Screen Up Move Tablet to Next LogicalOutput Window to Desktop 5 Window to Next Screen Switch One Desktop Down Window to Desktop 23 Switch to Desktop 3 Window Shrink Horizontal Window to Desktop 18 Window Move Window Grow Horizontal Window Quick Tile Bottom Right Switch to Desktop 16 Switch to Desktop 14 Switch to Desktop 15 Window to Screen 0 Window One Desktop Up Walk Through Windows Alternative Window to Screen 2 Switch to Desktop 19 Window Maximize Horizontal Window to Desktop 11 Window On All Desktops Window to Screen 6 MoveZoomUp Switch Window Down Toggle Window Raise/Lower Switch to Screen 7 Switch to Desktop 17 Cycle Overview Opposite Window Maximize Window Custom Quick Tile Right Window to Desktop 9 Window to Desktop 20 Window One Desktop to the Right Overview Window Pack Left Switch to Desktop 22 Window No Border Window Fullscreen Switch to Previous Screen view_zoom_out Window Above Other Windows Window Quick Tile Bottom Kill Window Switch to Desktop 10 disableInputCapture Switch to Screen Above Window to Desktop 12 view_actual_size MoveMouseToFocus Walk Through Windows of Current Application Alternative (Reverse) Window Pack Up Switch to Next Screen Show Desktop Switch One Desktop to the Left Window Move Center Window to Desktop 3 Window Below Other Windows Toggle Show Compositing Switch to Screen to the Left Switch to Desktop 21 Window Quick Tile Right Switch to Screen 1 Window to Screen 3 Switch to Screen 5 Switch to Screen Below Window Pack Right Window to Desktop 24 MoveZoomLeft Switch to Screen 4 Window to Desktop 25 Window Grow Vertical Window One Screen Down Switch to Desktop 9 Window Custom Quick Tile Top Window One Screen to the Right Switch to Desktop 13 MoveMouseToCenter Window Raise Window Quick Tile Top Window to Previous Screen Walk Through Windows (Reverse) Window Quick Tile Bottom Left Walk Through Windows of Current Application (Reverse) Window to Desktop 1 Window Restore Window to Desktop 21 Walk Through Windows of Current Application Window to Desktop 4 Window One Desktop to the Left Switch to
+-- 00-on: 0
+### effects
+-- fx-Overview: 0.281282
+-- fx-Overview-off: 2.57939e-05
+-- fx-Expose: 2.57939e-05
+-- fx-Expose-off: 0
+-- fx-ExposeAll: 0
+-- fx-ExposeAll-off: 0
+-- fx-Grid_View: 0.515723
+-- fx-Grid_View-off: 2.57939e-05
+-- fx-Show_Desktop: 2.57939e-05
+-- fx-Show_Desktop-off: 0
+-- fx-Walk_Through_Windows: 0
+-- fx-Walk_Through_Windows-off: 0
+-- fx-view_zoom_in: 0
+-- fx-view_zoom_in-off: 0
+### soak 7 min: windows, portal dialogs, notifications, typing
+-- soak-1-1: 0
+-- soak-1-2: 0
+-- soak-1-3: 0
+-- soak-1-4: 0
+-- soak-1-5: 0
+-- soak-2-1: 0
+-- soak-2-2: 0
+-- soak-2-3: 0
+-- soak-2-4: 0
+-- soak-2-5: 0
+-- soak-3-1: 0
+-- soak-3-2: 0
+-- soak-3-3: 0
+-- soak-3-4: 0
+-- soak-3-5: 0
+-- soak-4-1: 0
+-- soak-4-2: 0
+-- soak-4-3: 0
+-- soak-4-4: 0
+-- soak-4-5: 0
+-- soak-5-1: 0
+-- soak-5-2: 0
+-- soak-5-3: 0
+-- soak-5-4: 0
+-- soak-5-5: 0
+-- soak-6-1: 0
+-- soak-6-2: 0
+-- soak-6-3: 0
+-- soak-6-4: 0
+-- soak-6-5: 0
+-- soak-7-1: 0
+-- soak-7-2: 0
+-- soak-7-3: 0
+-- soak-7-4: 0
+-- soak-7-5: 0
+Dec 17 10:57:06.944492 archlinux kwin_wayland[530]: KWATCH {0c9c6212-0a4b-448d-b63e-b46b7c86542b} added layer=9 excl=false
+Dec 17 10:57:06.944724 archlinux kwin_wayland[530]: KWATCH {0c9c6212-0a4b-448d-b63e-b46b7c86542b} excludeFromCaptureChanged hidden=false min=false op=1 layer=9 excl=true geo=0,0,1920x1080
+Dec 17 10:57:06.944918 archlinux kwin_wayland[530]: KWATCH {10e83fd9-8e16-470a-a1c4-123cf862442d} added layer=9 excl=false
+Dec 17 10:57:06.944962 archlinux kwin_wayland[530]: KWATCH {10e83fd9-8e16-470a-a1c4-123cf862442d} excludeFromCaptureChanged hidden=false min=false op=1 layer=9 excl=true geo=1920,0,1024x768
+[1797505023.433] output Virtual-1 (64) covered
+[1797505023.433] output Virtual-2 (65) covered
+[1797505026.444] KWIN_ACK 0/2 in 3.010651394s
+[1797505026.444] BLACKOUT_DONE in 3.011254341s
+[1797505027.445] KWIN_ACK_RECV #1
+[1797505027.946] KWIN_ACK_RECV #2
+exit=0 11:03:42
