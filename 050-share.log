@@ -1,0 +1,32 @@
+### answer the picker once (it remembers the choice); a fresh service so that a CM exit does not restart --server
+share sensitive False
+named [('check box', 'Virtual-2'), ('label', 'Virtual-2'), ('check box', 'Virtual-2'), ('heading', 'Share “Virtual-2”'), ('label', 'Virtual-2')]
+toggle check box 'Virtual-2' True checked True share sensitive False
+toggle check box 'Virtual-2' True checked False share sensitive False
+toggle check box 'Virtual-2' True checked True share sensitive False
+toggle check box 'Virtual-2' True checked True share sensitive True
+press True
+shot kde-share-after: mean=0.000219907
+[1797604507.49] MSGBOX nook-nocancel-hasclose Wayland Please Select the screen to be shared(Operate on the peer side).
+[1797604511.53] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604514.56] DONE 1 login
+SCREEN share-on BLACK mean=0.000219907
+[1797604523.28] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604523.28] PRIVACY reply in 0.05s
+[1797604523.28] DONE 3 on
+[1797604526.93] PRIVACY PrvOffSucceeded '' privacy_mode_impl_linux
+[1797604526.93] PRIVACY reply in 0.03s
+[1797604526.93] DONE 4 off
+[1797604507.49] MSGBOX nook-nocancel-hasclose Wayland Please Select the screen to be shared(Operate on the peer side).
+[1797604511.53] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604514.56] DONE 1 login
+[1797604521.15] FRAME base 1024x768 mean=0.0000 age=0.1s frames 23
+[1797604521.15] DONE 2 shot base
+[1797604523.28] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604523.28] PRIVACY reply in 0.05s
+[1797604523.28] DONE 3 on
+[1797604526.93] PRIVACY PrvOffSucceeded '' privacy_mode_impl_linux
+[1797604526.93] PRIVACY reply in 0.03s
+[1797604526.93] DONE 4 off
+[1797604529.86] DONE 5 close
+exit=0 14:35:32
