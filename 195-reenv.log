@@ -1,0 +1,8 @@
+### third pass: 0bc4581f1; the session after the reboot
+16611 /usr/bin/rustdesk --service
+16659 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+16661 /usr/share/rustdesk/rustdesk --server
+16668 /usr/share/rustdesk/rustdesk --tray
+1
+WAYLAND_DISPLAY=wayland-1
+exit=0 15:03:23
