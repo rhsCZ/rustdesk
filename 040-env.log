@@ -1,0 +1,13 @@
+Failed to start xdg-desktop-portal.service: Unit xdg-desktop-portal.service not found.
+-rw------- 1 alice alice 99 Dec 18 14:35 /home/alice/.Xauthority
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 600    Off: 600
+  DPMS is Disabled
+140222 /usr/bin/rustdesk --service
+140307 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+140309 /usr/share/rustdesk/rustdesk --server
+140318 /usr/share/rustdesk/rustdesk --tray
+1
+DISPLAY=:0
+XAUTHORITY=/home/alice/.Xauthority
+exit=0 14:35:25
