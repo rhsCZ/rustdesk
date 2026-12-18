@@ -1,15 +1,15 @@
-[1797604615.92] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
-[1797604618.92] DONE 1 login
-[1797604626.68] FRAME base 1024x768 mean=0.4818 age=0.1s frames 23
-[1797604626.68] DONE 2 shot base
-[1797604627.22] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
-[1797604627.22] PRIVACY reply in 0.10s
-[1797604627.22] DONE 3 on
-[1797604630.28] FRAME on 1024x768 mean=0.4818 age=0.1s frames 44
-[1797604630.28] DONE 4 shot on
-[1797604637.83] PRIVACY PrvOffSucceeded '' privacy_mode_impl_linux
-[1797604637.83] PRIVACY reply in 0.07s
-[1797604637.83] DONE 5 off
-[1797604641.17] FRAME off 1024x768 mean=0.4818 age=0.1s frames 65
-[1797604641.17] DONE 6 shot off
-[1797604643.59] DONE 7 close
+[1797606411.57] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606414.57] DONE 1 login
+[1797606422.07] FRAME base 1024x768 mean=0.4818 age=0.1s frames 23
+[1797606422.07] DONE 2 shot base
+[1797606422.19] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606422.19] PRIVACY reply in 0.06s
+[1797606422.19] DONE 3 on
+[1797606425.17] FRAME on 1024x768 mean=0.4818 age=0.1s frames 41
+[1797606425.17] DONE 4 shot on
+[1797606432.47] PRIVACY PrvOffSucceeded '' privacy_mode_impl_linux
+[1797606432.47] PRIVACY reply in 0.05s
+[1797606432.47] DONE 5 off
+[1797606435.45] FRAME off 1024x768 mean=0.4818 age=0.1s frames 62
+[1797606435.45] DONE 6 shot off
+[1797606437.50] DONE 7 close
