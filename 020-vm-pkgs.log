@@ -1,0 +1,38 @@
++ source /home/runner/w/src/e2e/i17703/hypr/lib.sh
+++ W=/home/runner/w
+++ E=/home/runner/w/src/e2e/i17703
+++ F=/home/runner/w/src/e2e/i17703/hypr
+++ OUTD=/home/runner/w/out
+++ OSPW=e2epass1
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
+++ HY='H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
+++ SW=1600
+++ SH=1000
+++ DS='sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=$(cd /run/user/1000 && ls -d wayland-[0-9] | head -1) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus SWAYSOCK=$(ls /run/user/1000/sway-ipc.*.sock 2>/dev/null | head -1)'
++ cd /home/runner/w
++ PKGS='hyprland sddm foot grim jq python python-gobject gtk3 mesa xdotool libva gstreamer gst-plugins-base-libs pam alsa-lib libpulse libxtst libxfixes libxcb libayatana-appindicator dbus libinput xorg-server-xvfb openbox xorg-xprop xorg-xwininfo imagemagick sway plasma-desktop gnome-shell gnome-session gnome-settings-daemon gdm'
++ vm 'pacman -Syu --noconfirm --needed hyprland sddm foot grim jq python python-gobject gtk3 mesa xdotool libva gstreamer gst-plugins-base-libs pam alsa-lib libpulse libxtst libxfixes libxcb libayatana-appindicator dbus libinput xorg-server-xvfb openbox xorg-xprop xorg-xwininfo imagemagick sway plasma-desktop gnome-shell gnome-session gnome-settings-daemon gdm > /tmp/pacman.log 2>&1; echo pacman=$?; tail -3 /tmp/pacman.log'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'pacman -Syu --noconfirm --needed hyprland sddm foot grim jq python python-gobject gtk3 mesa xdotool libva gstreamer gst-plugins-base-libs pam alsa-lib libpulse libxtst libxfixes libxcb libayatana-appindicator dbus libinput xorg-server-xvfb openbox xorg-xprop xorg-xwininfo imagemagick sway plasma-desktop gnome-shell gnome-session gnome-settings-daemon gdm > /tmp/pacman.log 2>&1; echo pacman=$?; tail -3 /tmp/pacman.log'
+pacman=0
+(28/30) Updating GTK4 module cache...
+(29/30) Reloading GVFS config...
+(30/30) Updating the desktop file MIME type cache...
++ vm 'pacman -Q hyprland'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'pacman -Q hyprland'
++ grep -q ' 0\.57\.2-'
++ vm 'pacman -Q hyprland sway wlroots0.19 wlroots0.20 kwin plasma-workspace gnome-shell mutter gdm gtk3 wayland mesa linux 2>&1'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'pacman -Q hyprland sway wlroots0.19 wlroots0.20 kwin plasma-workspace gnome-shell mutter gdm gtk3 wayland mesa linux 2>&1'
+error: package 'wlroots0.19' was not found
+hyprland 0.57.2-5
+sway 1:1.12-4
+wlroots0.20 0.20.3-1
+kwin 6.8.4-2
+plasma-workspace 6.8.4-1
+gnome-shell 1:51.2-1
+mutter 51.2-1
+gdm 51.2-1
+gtk3 1:3.24.52-2
+wayland 1.26.0-1
+mesa 1:26.3.2-1
+linux 7.3.9.arch1-1
+exit=1 15:00:08
