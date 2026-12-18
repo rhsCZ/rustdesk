@@ -1,0 +1,17 @@
+[1797606568.94] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606571.94] DONE 1 login
+[1797606572.42] PRIVACY PrvOnFailed 'reset by the peer' privacy_mode_impl_linux
+[1797606572.42] PRIVACY reply in 0.08s
+[1797606572.42] DONE 2 on
+SCREEN markerfail-on SHOWN CRC samples=107 unique=4 top=     54 0xecc74bb4      44 0xa0fd7d7b       9 0xa93b29d3 
+INPUT markerfail-on: 2 physical events reached a reader
+[1797606578.03] DONE 3 close
+[2026-12-18 15:09:32.355384 +00:00] ERROR [src/server/uinput/privacy.rs:64] Privacy mode: failed to create the stop marker: Is a directory (os error 21)
+[2026-12-18 14:34:48.282038 +00:00] WARN [src/privacy_mode/linux.rs:132] Privacy mode: stale state check failed: X11 setup failed: 'Authorization required, but no authorization protocol specified
+[2026-12-18 14:34:59.879885 +00:00] WARN [src/privacy_mode/linux.rs:132] Privacy mode: stale state check failed: X11 setup failed: 'Authorization required, but no authorization protocol specified
+[2026-12-18 14:36:08.019101 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:36:56.974718 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:42:50.038681 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:49:03.768170 +00:00] WARN [src/privacy_mode/linux.rs:151] Privacy mode: stale state check failed: X11 setup failed: 'Invalid MIT-MAGIC-COOKIE-1 key'
+[2026-12-18 15:09:12.662387 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+exit=0 15:09:41

@@ -1,0 +1,6 @@
+[1797606568.94] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606571.94] DONE 1 login
+[1797606572.42] PRIVACY PrvOnFailed 'reset by the peer' privacy_mode_impl_linux
+[1797606572.42] PRIVACY reply in 0.08s
+[1797606572.42] DONE 2 on
+[1797606578.03] DONE 3 close
