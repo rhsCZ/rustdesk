@@ -1,0 +1,10 @@
+### third pass: 0bc4581f1; the session after the reboot
+2653 /usr/bin/rustdesk --service
+2703 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+2705 /usr/share/rustdesk/rustdesk --server
+2712 /usr/share/rustdesk/rustdesk --tray
+1
+DISPLAY=:0
+WAYLAND_DISPLAY=wayland-0
+XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.FD8L03
+exit=0 15:03:27
