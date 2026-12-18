@@ -1,0 +1,31 @@
+### fix (7653e1f4f), the PR unit: systemctl stop
+[1797604485.07] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604488.07] DONE 1 login
+[1797604488.26] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604488.26] PRIVACY reply in 0.05s
+[1797604488.26] DONE 2 on
+SCREEN fix-stop-on BLACK CRC samples=102 unique=2 top=    102 0x4c4126bf       1  
+INPUT fix-stop-on: 0 physical events reached a reader
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+stop 14:34:54.089706210
+
+real	0m0.301s
+user	0m0.002s
+sys	0m0.002s
+stopped 14:34:54.391904662
+no rustdesk process left
+INPUT fix-stop-stopped: 2 physical events reached a reader
+SCREEN fix-stop-stopped-1 SHOWN CRC samples=119 unique=5 top=     54 0x1e80d514      27 0xfa00de98      19 0xb1ca54d0 
+SCREEN fix-stop-stopped-2 SHOWN CRC samples=120 unique=5 top=     37 0x21e0f440      36 0x24ae5444      29 0xe22e601f 
+SCREEN fix-stop-stopped-3 SHOWN CRC samples=119 unique=6 top=     45 0xa28c6a6b      37 0xcaefc903      18 0xd7368a35 
+SCREEN fix-stop-stopped-4 SHOWN CRC samples=120 unique=5 top=     65 0xc8136ecf      36 0x8659fe6d      18 0x6759ef0b 
+[1797604494.12] EOF peer closed the connection
+[1797604510.19] DONE 3 close
+start_time=[Fri 2026-12-18 14:34:54 UTC] ; stop_time=[Fri 2026-12-18 14:34:54 UTC] ; pid=142078 ; code=exited ; status=0 }
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+d5d71ad90a0added08427a9e9197453a8493049d160e6a5c1aec0e0ce12bd6e2  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+142634 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+142636 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-stop SHOWN CRC samples=120 unique=5 top=     41 0xd17f95a9      37 0xeeb458d2      24 0x0afae9b0 
+exit=0 14:35:23
