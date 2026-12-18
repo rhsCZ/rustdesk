@@ -1,0 +1,9 @@
+pacman=0
+(3/4) Arming ConditionNeedsUpdate...
+(4/4) Updating icon theme caches...
+active
+Running as unit: rdbuild.service; invocation ID: 2f449cac705a477197685d4103fc7753
+    Updating crates.io index
+    Updating git repository `https://github.com/rustdesk-org/hwcodec`
+    Updating git submodule `https://github.com/rustdesk-org/externals.git`
+exit=0 14:24:38
