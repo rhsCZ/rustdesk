@@ -1,0 +1,18 @@
+bash: line 1: /usr/bin/time: No such file or directory
+bash: line 1: /usr/bin/time: No such file or directory
+start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Dec 18 14:56:31.702408 archlinux systemd[1]: rustdesk.service: Consumed 1.257s CPU time over 38.452s wall clock time, 48.5M memory peak.
+Dec 18 14:56:31.885563 archlinux systemd[499]: Reached target Shutdown running GNOME Session.
+Dec 18 14:56:31.931376 archlinux systemd[499]: Reached target Shutdown.
+Dec 18 14:56:32.253231 archlinux systemd[1]: Reached target System Shutdown.
+Dec 18 14:56:32.255026 archlinux systemd[1]: Reached target Late Shutdown Services.
+Dec 18 14:56:32.257875 archlinux systemd[1]: Reached target System Reboot.
+Dec 18 14:56:32.310356 archlinux systemd-shutdown[1]: Syncing filesystems and block devices.
+Dec 18 14:56:32.385453 archlinux systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+Dec 18 14:55:53.949233 archlinux rustdesk[170071]: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+Dec 18 14:56:31.167916 archlinux systemd[1]: Stopping RustDesk...
+Dec 18 14:56:31.700337 archlinux systemd[1]: rustdesk.service: Deactivated successfully.
+Dec 18 14:56:31.700599 archlinux systemd[1]: Stopped RustDesk.
+Dec 18 14:56:31.700000 archlinux audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rustdesk comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+Dec 18 14:56:31.702408 archlinux systemd[1]: rustdesk.service: Consumed 1.257s CPU time over 38.452s wall clock time, 48.5M memory peak.
+exit=0 14:58:07
