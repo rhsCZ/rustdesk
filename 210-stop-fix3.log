@@ -1,0 +1,156 @@
+### fix (0bc4581f1), the PR unit: stop
+[1797606340.49] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606343.49] DONE 1 login
+[1797606343.92] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606343.92] PRIVACY reply in 0.03s
+[1797606343.92] DONE 2 on
+SCREEN fix3-stop-on BLACK CRC samples=105 unique=2 top=    105 0x4c4126bf       1  
+INPUT fix3-stop-on: 0 physical events reached a reader
+marker while on: /tmp/RustDesk-service/ipc_uinput_privacy
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+stop 15:05:49.858534958
+
+real	0m6.283s
+user	0m0.002s
+sys	0m0.001s
+stopped 15:05:56.143412140
+no rustdesk process left
+marker after stop: ls: cannot access '/tmp/RustDesk-service/ipc_uinput_privacy': No such file or directory
+INPUT fix3-stop-stopped: 2 physical events reached a reader
+SCREEN fix3-stop-stopped-1 SHOWN CRC samples=107 unique=4 top=     54 0xae8dc83a      35 0x11448435      18 0x7387f969 
+SCREEN fix3-stop-stopped-2 SHOWN CRC samples=106 unique=4 top=     61 0xb27f90d8      26 0xf3537c6c      19 0x5d48b8d6 
+SCREEN fix3-stop-stopped-3 SHOWN CRC samples=104 unique=4 top=     52 0xa3cb7a69      34 0x9b6558c4      18 0xbf694aa3 
+SCREEN fix3-stop-stopped-4 SHOWN CRC samples=110 unique=5 top=     50 0xc35ac86c      34 0xe9a7d4e5      17 0xcc72cf7d 
+gamma: 	Gamma:      1.0:1.0:1.0
+[1797606349.91] EOF peer closed the connection
+[1797606372.28] DONE 3 close
+start_time=[Fri 2026-12-18 15:05:49 UTC] ; stop_time=[Fri 2026-12-18 15:05:56 UTC] ; pid=11358 ; code=exited ; status=0 }
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-39-34.log
+[2026-12-18 14:39:34.249822 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-40-28.log
+[2026-12-18 14:40:28.663128 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-41-24.log
+[2026-12-18 14:41:24.448414 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-45-43.log
+[2026-12-18 14:45:43.800566 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-46-38.log
+[2026-12-18 14:46:38.554803 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-47-34.log
+[2026-12-18 14:47:34.716132 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_rCURRENT.log
+[2026-12-18 15:05:56.134237 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+34db89ed14bc66e931d7191c2f28d88a18765f848cd037fe2d1f81ae24792114  /usr/share/rustdesk/lib/librustdesk.so
+listening after 7s
+12012 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+12014 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-stop SHOWN CRC samples=106 unique=5 top=     53 0xcbc3da22      35 0x16c9eb71       9 0xbf8982a5 
+### fix (0bc4581f1), the PR unit: pacman
+[1797606395.32] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606398.32] DONE 1 login
+[1797606398.75] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606398.75] PRIVACY reply in 0.03s
+[1797606398.75] DONE 2 on
+SCREEN fix3-pacman-on BLACK CRC samples=102 unique=2 top=    102 0x4c4126bf       1  
+INPUT fix3-pacman-on: 0 physical events reached a reader
+marker while on: /tmp/RustDesk-service/ipc_uinput_privacy
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+remove 15:06:44.607261619
+
+real	0m6.703s
+user	0m0.042s
+sys	0m0.126s
+pacman=0 15:06:51.311804135
+:: Running post-transaction hooks...
+(1/2) Arming ConditionNeedsUpdate...
+(2/2) Updating icon theme caches...
+no rustdesk process left
+marker after stop: ls: cannot access '/tmp/RustDesk-service/ipc_uinput_privacy': No such file or directory
+INPUT fix3-pacman-stopped: 2 physical events reached a reader
+SCREEN fix3-pacman-stopped-1 SHOWN CRC samples=110 unique=6 top=     50 0x3e99623e      26 0x3a49eced      17 0x223b52f4 
+SCREEN fix3-pacman-stopped-2 SHOWN CRC samples=102 unique=4 top=     76 0xe5126a9d      17 0x6857fc78       9 0x1e45fe8a 
+SCREEN fix3-pacman-stopped-3 SHOWN CRC samples=106 unique=5 top=     46 0x63ad7700      33 0x49b2b86c      26 0x4d6236bf 
+SCREEN fix3-pacman-stopped-4 SHOWN CRC samples=106 unique=3 top=     60 0x818c8575      46 0xcdb6b3ba       1  
+gamma: 	Gamma:      1.0:1.0:1.0
+[1797606404.72] EOF peer closed the connection
+[1797606427.37] DONE 3 close
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-39-34.log
+[2026-12-18 14:39:34.249822 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-40-28.log
+[2026-12-18 14:40:28.663128 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-41-24.log
+[2026-12-18 14:41:24.448414 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-45-43.log
+[2026-12-18 14:45:43.800566 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-46-38.log
+[2026-12-18 14:46:38.554803 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-47-34.log
+[2026-12-18 14:47:34.716132 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_15-05-56.log
+[2026-12-18 15:05:56.134237 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_rCURRENT.log
+[2026-12-18 15:06:50.954865 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+pacman=0
+lrwxrwxrwx 1 root root 28 Dec 18 00:49 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+34db89ed14bc66e931d7191c2f28d88a18765f848cd037fe2d1f81ae24792114  /usr/share/rustdesk/lib/librustdesk.so
+listening after 7s
+13526 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+13528 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-pacman SHOWN CRC samples=104 unique=6 top=     52 0x7198d9bf      17 0x4de675c1      17 0x4936fb12 
+### fix (0bc4581f1), the PR unit: deb
+[1797606451.40] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606454.40] DONE 1 login
+[1797606454.83] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606454.83] PRIVACY reply in 0.03s
+[1797606454.83] DONE 2 on
+SCREEN fix3-deb-on BLACK CRC samples=102 unique=2 top=    102 0x4c4126bf       1  
+INPUT fix3-deb-on: 0 physical events reached a reader
+marker while on: /tmp/RustDesk-service/ipc_uinput_privacy
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+prerm 15:07:40.867520066
+Removed '/etc/systemd/system/multi-user.target.wants/rustdesk.service'.
+rm: cannot remove '/usr/lib/systemd/system/rustdesk.service': No such file or directory
+
+real	0m6.482s
+user	0m0.011s
+sys	0m0.025s
+prerm=0 15:07:47.350330878
+ls: cannot access '/usr/bin/rustdesk': No such file or directory
+no rustdesk process left
+marker after stop: ls: cannot access '/tmp/RustDesk-service/ipc_uinput_privacy': No such file or directory
+INPUT fix3-deb-stopped: 2 physical events reached a reader
+SCREEN fix3-deb-stopped-1 SHOWN CRC samples=105 unique=4 top=     53 0xcc921e22      26 0xe25d5f9d      26 0x11982f71 
+SCREEN fix3-deb-stopped-2 SHOWN CRC samples=110 unique=5 top=     51 0x4c469b27      41 0x007cade8      17 0x09baf940 
+SCREEN fix3-deb-stopped-3 SHOWN CRC samples=109 unique=5 top=     50 0xdbf7a54b      33 0x2470bf8f      17 0x20a0315c 
+SCREEN fix3-deb-stopped-4 SHOWN CRC samples=111 unique=7 top=     35 0x1f476a3d      33 0xc69dd5bd      17 0xc24d5b6e 
+gamma: 	Gamma:      1.0:1.0:1.0
+[1797606460.91] EOF peer closed the connection
+[1797606483.42] DONE 3 close
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-39-34.log
+[2026-12-18 14:39:34.249822 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-40-28.log
+[2026-12-18 14:40:28.663128 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-41-24.log
+[2026-12-18 14:41:24.448414 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-45-43.log
+[2026-12-18 14:45:43.800566 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-46-38.log
+[2026-12-18 14:46:38.554803 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-47-34.log
+[2026-12-18 14:47:34.716132 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_15-05-56.log
+[2026-12-18 15:05:56.134237 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_15-06-50.log
+[2026-12-18 15:06:50.954865 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_rCURRENT.log
+[2026-12-18 15:07:47.145438 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+pacman=0
+lrwxrwxrwx 1 root root 28 Dec 18 00:49 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+34db89ed14bc66e931d7191c2f28d88a18765f848cd037fe2d1f81ae24792114  /usr/share/rustdesk/lib/librustdesk.so
+listening after 7s
+15060 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+15062 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-deb SHOWN CRC samples=106 unique=4 top=     71 0x04e4f802      26 0xebd3d00c       9 0x2a2bb9bd 
+exit=0 15:08:23
