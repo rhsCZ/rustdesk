@@ -1,0 +1,14 @@
+### third pass: 0bc4581f1; the session after the reboot
+Failed to start xdg-desktop-portal.service: Unit xdg-desktop-portal.service not found.
+-rw------- 1 alice alice 99 Dec 18 15:03 /home/alice/.Xauthority
+DPMS (Display Power Management Signaling):
+  Standby: 600    Suspend: 600    Off: 600
+  DPMS is Disabled
+8740 /usr/bin/rustdesk --service
+8824 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+8826 /usr/share/rustdesk/rustdesk --server
+8833 /usr/share/rustdesk/rustdesk --tray
+1
+DISPLAY=:0
+XAUTHORITY=/home/alice/.Xauthority
+exit=0 15:03:20
