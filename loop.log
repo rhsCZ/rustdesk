@@ -8,3 +8,5 @@
 == 040-env end 14:30:27
 == 050-stop-fix start 14:30:28
 == 050-stop-fix end 14:31:10
+== 060-basic start 14:31:12
+== 060-basic end 14:31:44
