@@ -1,0 +1,36 @@
+no picker answered
+[1797604851.06] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604854.09] DONE 1 login
+[1797604860.70] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604860.70] PRIVACY reply in 0.07s
+[1797604860.70] DONE 2 on
+SCREEN fix2-stop-on BLACK mean=2.7844e-05
+INPUT fix2-stop-on: 0 physical events reached a reader
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+stop 14:41:04.922786782
+
+real	0m0.250s
+user	0m0.002s
+sys	0m0.002s
+stopped 14:41:05.173944498
+no rustdesk process left
+INPUT fix2-stop-stopped: 2 physical events reached a reader
+SCREEN fix2-stop-stopped-1 SHOWN mean=0.496013
+SCREEN fix2-stop-stopped-2 SHOWN mean=0.496013
+SCREEN fix2-stop-stopped-3 SHOWN mean=0.496013
+SCREEN fix2-stop-stopped-4 SHOWN mean=0.496013
+[1797604864.96] EOF peer closed the connection
+[1797604875.28] DONE 3 close
+start_time=[Fri 2026-12-18 14:41:05 UTC] ; stop_time=[Fri 2026-12-18 14:41:05 UTC] ; pid=141032 ; code=exited ; status=0 }
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-36-08.log
+[2026-12-18 14:36:08.646016 +00:00] INFO [src/privacy_mode/linux/kwin.rs:84] Privacy mode: unloaded a stale KWin script
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_rCURRENT.log
+[2026-12-18 14:41:05.162851 +00:00] INFO [src/privacy_mode/linux/kwin.rs:84] Privacy mode: unloaded a stale KWin script
+script loaded after stop: false
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+6a004c8801eb745c4ad9146b7f61710c90a1ccf2cb2325927690d33dcccfbca4  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+141362 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+141364 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-stop SHOWN mean=0.496006
+exit=0 14:41:27
