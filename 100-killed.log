@@ -1,0 +1,27 @@
+[1797605252.01] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797605255.01] DONE 1 login
+[1797605255.46] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797605255.46] PRIVACY reply in 0.04s
+[1797605255.46] DONE 2 on
+SCREEN killed-on BLACK CRC samples=104 unique=2 top=    104 0x4c4126bf       1  
+INPUT killed-on: 0 physical events reached a reader
+14:47:41.083576084
+[1797605261.09] EOF peer closed the connection
+[1797605261.09] NOCONN pump 2
+[1797605261.09] DONE 3 pump 2
+INPUT killed-2s: 2 physical events reached a reader
+SCREEN killed-5s SHOWN CRC samples=110 unique=6 top=     55 0x09a3fc46      18 0x969ce257      18 0x928a1d8b 
+[1797605270.63] DONE 4 close
+159041 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+159043 /usr/share/rustdesk/rustdesk --server
+[2026-12-18 14:37:33.223435 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:38:15.180425 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:41:25.934378 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:44:21.203363 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:45:03.728497 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:45:47.856396 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:47:05.682396 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:47:17.330796 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+[2026-12-18 14:38:01.320671 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+[2026-12-18 14:38:44.942430 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+exit=0 14:47:53
