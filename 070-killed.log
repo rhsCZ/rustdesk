@@ -1,0 +1,20 @@
+[1797604563.55] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604566.55] DONE 1 login
+[1797604567.02] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604567.02] PRIVACY reply in 0.04s
+[1797604567.02] DONE 2 on
+SCREEN killed-on BLACK CRC samples=102 unique=2 top=    102 0x4c4126bf       1  
+INPUT killed-on: 0 physical events reached a reader
+14:36:12.623466760
+[1797604572.63] EOF peer closed the connection
+[1797604572.64] NOCONN pump 2
+[1797604572.64] DONE 3 pump 2
+INPUT killed-2s: 2 physical events reached a reader
+SCREEN killed-5s SHOWN CRC samples=119 unique=8 top=     37 0xef5fec0d      19 0x01c27a3e      18 0xcd916934 
+[1797604582.18] DONE 4 close
+143897 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+143899 /usr/share/rustdesk/rustdesk --server
+[2026-12-18 14:34:48.250236 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:35:37.282963 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:35:48.855019 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+exit=0 14:36:25
