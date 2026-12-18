@@ -1,0 +1,18 @@
+bash: line 1: /usr/bin/time: No such file or directory
+bash: line 1: /usr/bin/time: No such file or directory
+start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Dec 18 14:41:54.817940 archlinux systemd[1]: Stopped RustDesk.
+Dec 18 14:41:54.819250 archlinux systemd[1]: rustdesk.service: Consumed 1.146s CPU time over 32.806s wall clock time, 42.6M memory peak.
+Dec 18 14:41:54.892182 archlinux systemd[497]: Reached target Shutdown.
+Dec 18 14:41:55.218557 archlinux systemd[1]: Reached target System Shutdown.
+Dec 18 14:41:55.219667 archlinux systemd[1]: Reached target Late Shutdown Services.
+Dec 18 14:41:55.221880 archlinux systemd[1]: Reached target System Reboot.
+Dec 18 14:41:55.280655 archlinux systemd-shutdown[1]: Syncing filesystems and block devices.
+Dec 18 14:41:55.328403 archlinux systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+Dec 18 14:41:54.187702 archlinux systemd[1]: Stopping RustDesk...
+Dec 18 14:41:54.770278 archlinux sudo[141741]:     root : PWD=/ ; USER=alice ; ENV=XDG_RUNTIME_DIR=/run/user/1000 ; COMMAND=/usr/share/rustdesk/rustdesk --repair-privacy-mode --in-session
+Dec 18 14:41:54.817640 archlinux systemd[1]: rustdesk.service: Deactivated successfully.
+Dec 18 14:41:54.817940 archlinux systemd[1]: Stopped RustDesk.
+Dec 18 14:41:54.819250 archlinux systemd[1]: rustdesk.service: Consumed 1.146s CPU time over 32.806s wall clock time, 42.6M memory peak.
+Dec 18 14:41:54.818000 archlinux audit[1]: SERVICE_STOP pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=rustdesk comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=success'
+exit=0 14:44:15
