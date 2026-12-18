@@ -1,0 +1,31 @@
+Fri Dec 18 02:19:10 PM UTC 2026
+warning: unused import: `ResultType`
+warning: unused import: `ipc_drm::DrmConn`
+warning: unused imports: `current_update_artifact_query`, `verified_update_artifact_for_download_url`, and `verified_update_artifact_for_release_page_url`
+warning: unused import: `download::remove_update_file`
+warning: unused import: `path::Path`
+warning: unused import: `bail`
+warning: unused variable: `release_page_url`
+    Finished `release` profile [optimized] target(s) in 10m 25s
+Fri Dec 18 02:29:35 PM UTC 2026
+16eb448e9b88f9f13cd73c6ed3217e26427a883e36995668a10bd3fc49e147aa  /root/lib-pr.so
++ echo BUILD-DONE
+BUILD-DONE
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+16eb448e9b88f9f13cd73c6ed3217e26427a883e36995668a10bd3fc49e147aa  /usr/share/rustdesk/lib/librustdesk.so
+Done!
+active
+140383 /usr/bin/rustdesk --service
+140459 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+140461 /usr/share/rustdesk/rustdesk --server
+1
+ipc_drm
+ipc_service
+ipc_service.pid
+ipc_uinput_control
+ipc_uinput_control.pid
+ipc_uinput_keyboard
+ipc_uinput_keyboard.pid
+ipc_uinput_mouse
+ipc_uinput_mouse.pid
+exit=0 14:30:07
