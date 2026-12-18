@@ -1,0 +1,73 @@
+### PR head (d64a4d615), SetCrtcGamma backend, the nightly unit
+Running as unit: rdrebuildlegacy-27046.service; invocation ID: 6bcf295a980a4eef897a7647c207b198
++ sed -i 's/"CalibrateMonitor"/"E2eNoCalibrateMonitor"/' src/privacy_mode/linux/mutter.rs
++ grep -n E2eNoCalibrateMonitor src/privacy_mode/linux/mutter.rs
+42:    Ok(if xml.contains("E2eNoCalibrateMonitor") {
+153:                .method_call(COLOR_MANAGER, "E2eNoCalibrateMonitor", (connector.as_str(),))?;
+    Finished `release` profile [optimized] target(s) in 1m 57s
+afdb7a81db9fb87dc6a428b888d924b05c1596d80c83d017a4bae7d4711610d3  /root/lib-legacy.so
++ echo LEGACY-BUILD-DONE
+LEGACY-BUILD-DONE
+afdb7a81db9fb87dc6a428b888d924b05c1596d80c83d017a4bae7d4711610d3  /usr/share/rustdesk/lib/librustdesk.so
+144138 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+144140 /usr/share/rustdesk/rustdesk --server
+[1797604650.06] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604653.06] DONE 1 login
+[1797604653.23] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604653.23] PRIVACY reply in 0.04s
+[1797604653.23] DONE 2 on
+SCREEN legacy-head-stop-on BLACK CRC samples=101 unique=2 top=    101 0x4c4126bf       1  
+INPUT legacy-head-stop-on: 0 physical events reached a reader
+ExecStopPost: none
+stop 14:37:39.110203280
+
+real	0m0.146s
+user	0m0.001s
+sys	0m0.003s
+stopped 14:37:39.257188761
+no rustdesk process left
+INPUT legacy-head-stop-stopped: 2 physical events reached a reader
+SCREEN legacy-head-stop-stopped-1 BLACK CRC samples=101 unique=2 top=    101 0x4c4126bf       1  
+SCREEN legacy-head-stop-stopped-2 BLACK CRC samples=92 unique=2 top=     92 0x4c4126bf       1  
+SCREEN legacy-head-stop-stopped-3 BLACK CRC samples=101 unique=2 top=    101 0x4c4126bf       1  
+SCREEN legacy-head-stop-stopped-4 BLACK CRC samples=101 unique=2 top=    101 0x4c4126bf       1  
+[1797604659.14] EOF peer closed the connection
+[1797604675.06] DONE 3 close
+afdb7a81db9fb87dc6a428b888d924b05c1596d80c83d017a4bae7d4711610d3  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+145185 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+145187 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-stop SHOWN CRC samples=109 unique=6 top=     36 0xbee96736      32 0x6d720184      19 0xf65be049 
+[1797604691.72] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604694.72] DONE 1 login
+[1797604695.18] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604695.18] PRIVACY reply in 0.04s
+[1797604695.18] DONE 2 on
+SCREEN legacy-head-pacman-on BLACK CRC samples=83 unique=2 top=     83 0x4c4126bf       1  
+INPUT legacy-head-pacman-on: 0 physical events reached a reader
+ExecStopPost: none
+remove 14:38:20.947707010
+
+real	0m0.622s
+user	0m0.088s
+sys	0m0.116s
+pacman=0 14:38:21.571042823
+:: Running post-transaction hooks...
+(1/2) Arming ConditionNeedsUpdate...
+(2/2) Updating icon theme caches...
+no rustdesk process left
+INPUT legacy-head-pacman-stopped: 2 physical events reached a reader
+SCREEN legacy-head-pacman-stopped-1 BLACK CRC samples=93 unique=2 top=     93 0x4c4126bf       1  
+SCREEN legacy-head-pacman-stopped-2 BLACK CRC samples=88 unique=2 top=     88 0x4c4126bf       1  
+SCREEN legacy-head-pacman-stopped-3 BLACK CRC samples=92 unique=2 top=     92 0x4c4126bf       1  
+SCREEN legacy-head-pacman-stopped-4 BLACK CRC samples=99 unique=2 top=     99 0x4c4126bf       1  
+[1797604701.15] EOF peer closed the connection
+[1797604717.38] DONE 3 close
+pacman=0
+lrwxrwxrwx 1 root root 28 Dec 18 00:49 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+afdb7a81db9fb87dc6a428b888d924b05c1596d80c83d017a4bae7d4711610d3  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+146791 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+146793 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-pacman SHOWN CRC samples=101 unique=5 top=     55 0xe4450a3d      18 0xc033faf4      17 0xd98b4030 
+exit=0 14:38:51
