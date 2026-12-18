@@ -1,0 +1,32 @@
+no picker answered
+[1797606462.13] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606465.13] DONE 1 login
+[1797606471.73] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606471.73] PRIVACY reply in 0.05s
+[1797606471.73] DONE 2 on
+SCREEN killed-on BLACK mean=2.7844e-05
+INPUT killed-on: 0 physical events reached a reader
+15:07:55.785451951
+[1797606475.80] EOF peer closed the connection
+[1797606475.80] DONE 3 pump 2
+INPUT killed-2s: 2 physical events reached a reader
+SCREEN killed-5s SHOWN mean=0.495995
+[1797606483.92] DONE 4 close
+8366 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+8368 /usr/share/rustdesk/rustdesk --server
+[2026-12-18 14:35:23.267709 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:35:26.928954 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+[2026-12-18 14:36:04.314705 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:37:07.150703 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:37:17.823797 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+[2026-12-18 14:37:58.145160 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:38:02.080138 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+[2026-12-18 14:41:00.669712 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:05:59.843009 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:07:02.148991 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:07:12.461460 +00:00] INFO [src/server/uinput/privacy.rs:99] Privacy mode: released local input
+[2026-12-18 15:07:51.710994 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:07:55.792064 +00:00] INFO [src/server/uinput/privacy.rs:99] Privacy mode: released local input
+[2026-12-18 14:38:02.513646 +00:00] INFO [src/privacy_mode/linux/kwin.rs:84] Privacy mode: unloaded a stale KWin script
+[2026-12-18 15:07:56.318362 +00:00] INFO [src/privacy_mode/linux/kwin.rs:84] Privacy mode: unloaded a stale KWin script
+exit=0 15:08:07
