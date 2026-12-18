@@ -1,0 +1,29 @@
+[1797606431.96] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606435.01] DONE 1 login
+[1797606435.44] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606435.44] PRIVACY reply in 0.03s
+[1797606435.44] DONE 2 on
+SCREEN killed-on BLACK CRC samples=103 unique=2 top=    103 0x4c4126bf       1  
+INPUT killed-on: 0 physical events reached a reader
+15:07:20.975324421
+[1797606440.99] EOF peer closed the connection
+[1797606440.99] NOCONN pump 2
+[1797606440.99] DONE 3 pump 2
+INPUT killed-2s: 2 physical events reached a reader
+SCREEN killed-5s BLACK CRC samples=120 unique=2 top=    120 0x6d22aaa2       1  
+SCREEN killed-8s BLACK CRC samples=120 unique=2 top=    120 0x6d22aaa2       1  
+SCREEN killed-11s BLACK CRC samples=119 unique=2 top=    119 0x6d22aaa2       1  
+SCREEN killed-14s BLACK CRC samples=120 unique=2 top=    120 0x6d22aaa2       1  
+SCREEN killed-17s BLACK CRC samples=120 unique=2 top=    120 0x6d22aaa2       1  
+SCREEN killed-20s BLACK CRC samples=120 unique=2 top=    120 0x6d22aaa2       1  
+[1797606475.98] DONE 4 close
+18289 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+18291 /usr/share/rustdesk/rustdesk --server
+[2026-12-18 14:34:48.250236 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:35:37.282963 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:35:48.855019 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+[2026-12-18 14:39:19.644021 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:05:57.066544 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:06:46.093587 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:06:57.773787 +00:00] INFO [src/server/uinput/privacy.rs:99] Privacy mode: released local input
+exit=0 15:07:59
