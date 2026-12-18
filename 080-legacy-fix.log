@@ -1,0 +1,123 @@
+Running as unit: rdrebuildlegacy-18941.service; invocation ID: a893bf95f8734d998407b3c9dd02d22d
++ sed -i 's/"CalibrateMonitor"/"E2eNoCalibrateMonitor"/' src/privacy_mode/linux/mutter.rs
++ grep -n E2eNoCalibrateMonitor src/privacy_mode/linux/mutter.rs
+42:    Ok(if xml.contains("E2eNoCalibrateMonitor") {
+153:                .method_call(COLOR_MANAGER, "E2eNoCalibrateMonitor", (connector.as_str(),))?;
+    Finished `release` profile [optimized] target(s) in 1m 49s
+7f12540791fc373c3a272df225a0e69929c10fb34e9c0a1801a19865df10006c  /root/lib-legacy.so
++ echo LEGACY-BUILD-DONE
+LEGACY-BUILD-DONE
+7f12540791fc373c3a272df225a0e69929c10fb34e9c0a1801a19865df10006c  /usr/share/rustdesk/lib/librustdesk.so
+152173 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+152175 /usr/share/rustdesk/rustdesk --server
+### fix (7653e1f4f), SetCrtcGamma backend, the PR unit: stop
+[1797605057.73] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797605060.74] DONE 1 login
+[1797605061.21] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797605061.21] PRIVACY reply in 0.04s
+[1797605061.21] DONE 2 on
+SCREEN legacy-fix-stop-on BLACK CRC samples=91 unique=2 top=     91 0x4c4126bf       1  
+INPUT legacy-fix-stop-on: 0 physical events reached a reader
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+stop 14:44:26.972523292
+
+real	0m0.259s
+user	0m0.003s
+sys	0m0.000s
+stopped 14:44:27.232871549
+no rustdesk process left
+INPUT legacy-fix-stop-stopped: 2 physical events reached a reader
+SCREEN legacy-fix-stop-stopped-1 SHOWN CRC samples=108 unique=6 top=     55 0x6d785291      32 0x490ea258      11 0x56c47496 
+SCREEN legacy-fix-stop-stopped-2 SHOWN CRC samples=105 unique=6 top=     37 0xdbf5c968      18 0x878e2af1      18 0x4cda8a8c 
+SCREEN legacy-fix-stop-stopped-3 SHOWN CRC samples=108 unique=6 top=     36 0xdc425001      22 0x0fd936b3      19 0x2e7dcfef 
+SCREEN legacy-fix-stop-stopped-4 SHOWN CRC samples=103 unique=6 top=     37 0x6cacad9f      18 0xf7854c52      18 0x48da5d56 
+[1797605067.00] EOF peer closed the connection
+[1797605083.03] DONE 3 close
+start_time=[Fri 2026-12-18 14:44:27 UTC] ; stop_time=[Fri 2026-12-18 14:44:27 UTC] ; pid=152730 ; code=exited ; status=0 }
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_rCURRENT.log
+[2026-12-18 14:44:27.226229 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+7f12540791fc373c3a272df225a0e69929c10fb34e9c0a1801a19865df10006c  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+153350 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+153352 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-stop SHOWN CRC samples=110 unique=5 top=     54 0xacfabce0      19 0xeff900df      19 0xa0fc1ec9 
+### fix (7653e1f4f), SetCrtcGamma backend, the PR unit: pacman
+[1797605100.25] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797605103.27] DONE 1 login
+[1797605103.73] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797605103.73] PRIVACY reply in 0.05s
+[1797605103.73] DONE 2 on
+SCREEN legacy-fix-pacman-on BLACK CRC samples=91 unique=2 top=     91 0x4c4126bf       1  
+INPUT legacy-fix-pacman-on: 0 physical events reached a reader
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+remove 14:45:09.437405082
+
+real	0m0.653s
+user	0m0.085s
+sys	0m0.084s
+pacman=0 14:45:10.091778735
+:: Running post-transaction hooks...
+(1/2) Arming ConditionNeedsUpdate...
+(2/2) Updating icon theme caches...
+no rustdesk process left
+INPUT legacy-fix-pacman-stopped: 2 physical events reached a reader
+SCREEN legacy-fix-pacman-stopped-1 SHOWN CRC samples=106 unique=4 top=     55 0x0178b829      33 0xc62aba7d      18 0x5d035bb0 
+SCREEN legacy-fix-pacman-stopped-2 SHOWN CRC samples=96 unique=6 top=     37 0x06cf2140      21 0xd55447f2      18 0x9de6c08d 
+SCREEN legacy-fix-pacman-stopped-3 SHOWN CRC samples=104 unique=5 top=     37 0xb9721a6a      31 0x6bcfa0bf      18 0xf7573b6c 
+SCREEN legacy-fix-pacman-stopped-4 SHOWN CRC samples=109 unique=5 top=     55 0xecdb730e      32 0x2b89715a      18 0x73b40c6f 
+[1797605109.49] EOF peer closed the connection
+[1797605125.89] DONE 3 close
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-44-27.log
+[2026-12-18 14:44:27.226229 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_rCURRENT.log
+[2026-12-18 14:45:09.743033 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+pacman=0
+lrwxrwxrwx 1 root root 28 Dec 18 00:49 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+7f12540791fc373c3a272df225a0e69929c10fb34e9c0a1801a19865df10006c  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+155134 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+155136 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-pacman SHOWN CRC samples=109 unique=4 top=     54 0x28c2c782      31 0xf52cbbe3      24 0x2cd4385e 
+### fix (7653e1f4f), SetCrtcGamma backend, the PR unit: deb
+[1797605144.39] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797605147.40] DONE 1 login
+[1797605147.86] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797605147.86] PRIVACY reply in 0.04s
+[1797605147.86] DONE 2 on
+SCREEN legacy-fix-deb-on BLACK CRC samples=103 unique=2 top=    103 0x4c4126bf       1  
+INPUT legacy-fix-deb-on: 0 physical events reached a reader
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+prerm 14:45:53.795953611
+Removed '/etc/systemd/system/multi-user.target.wants/rustdesk.service'.
+rm: cannot remove '/usr/lib/systemd/system/rustdesk.service': No such file or directory
+
+real	0m0.509s
+user	0m0.016s
+sys	0m0.020s
+prerm=0 14:45:54.306287266
+ls: cannot access '/usr/bin/rustdesk': No such file or directory
+no rustdesk process left
+INPUT legacy-fix-deb-stopped: 2 physical events reached a reader
+SCREEN legacy-fix-deb-stopped-1 SHOWN CRC samples=108 unique=4 top=     73 0xccf40e32      18 0x70eeb0da      17 0x3ecb91dc 
+SCREEN legacy-fix-deb-stopped-2 SHOWN CRC samples=108 unique=4 top=     55 0x9668e633      28 0xe3f1e132      25 0xb21e16fa 
+SCREEN legacy-fix-deb-stopped-3 SHOWN CRC samples=109 unique=5 top=     39 0xb7ca3e2e      36 0x20e57dca      19 0xdad25127 
+SCREEN legacy-fix-deb-stopped-4 SHOWN CRC samples=108 unique=5 top=     48 0xd56d7b4d      37 0x2752e4a3      18 0xbc7b056e 
+[1797605153.84] EOF peer closed the connection
+[1797605170.11] DONE 3 close
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-44-27.log
+[2026-12-18 14:44:27.226229 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_r2026-12-18_14-45-09.log
+[2026-12-18 14:45:09.743033 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+== /home/alice/.local/share/logs/RustDesk/repair-privacy-mode/rustdesk_rCURRENT.log
+[2026-12-18 14:45:54.086227 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+pacman=0
+lrwxrwxrwx 1 root root 28 Dec 18 00:49 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+7f12540791fc373c3a272df225a0e69929c10fb34e9c0a1801a19865df10006c  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+156954 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+156956 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-deb SHOWN CRC samples=110 unique=4 top=     54 0xe939ff91      46 0x2e6bfdc5      10 0xed7f613d 
+exit=0 14:46:25
