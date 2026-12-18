@@ -1,0 +1,7 @@
+[1797604578.29] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604581.29] DONE 1 login
+[1797604581.73] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604581.73] PRIVACY reply in 0.03s
+[1797604581.73] DONE 2 on
+[1797604587.62] EOF peer closed the connection
+[1797604603.87] DONE 3 close

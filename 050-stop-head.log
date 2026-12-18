@@ -1,0 +1,64 @@
+### PR head (d64a4d615), the nightly unit: systemctl stop
+[1797604530.65] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604533.65] DONE 1 login
+[1797604534.08] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604534.08] PRIVACY reply in 0.03s
+[1797604534.08] DONE 2 on
+SCREEN head-stop-on BLACK CRC samples=102 unique=2 top=    102 0x4c4126bf       1  
+INPUT head-stop-on: 0 physical events reached a reader
+ExecStopPost: none
+stop 14:35:39.722468193
+
+real	0m0.087s
+user	0m0.000s
+sys	0m0.003s
+stopped 14:35:39.810922613
+no rustdesk process left
+INPUT head-stop-stopped: 2 physical events reached a reader
+SCREEN head-stop-stopped-1 BLACK CRC samples=108 unique=2 top=    108 0x4c4126bf       1  
+SCREEN head-stop-stopped-2 BLACK CRC samples=108 unique=2 top=    108 0x4c4126bf       1  
+SCREEN head-stop-stopped-3 BLACK CRC samples=108 unique=2 top=    108 0x4c4126bf       1  
+SCREEN head-stop-stopped-4 BLACK CRC samples=108 unique=2 top=    108 0x4c4126bf       1  
+gamma: 	Gamma:      1.0:1.0:1.0
+[1797604539.75] EOF peer closed the connection
+[1797604555.77] DONE 3 close
+ab56b436d7eea412807de18b0fc75c00b9f35919bc0134b95a483505e0d4deb2  /usr/share/rustdesk/lib/librustdesk.so
+listening after 7s
+141367 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+141369 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-stop SHOWN CRC samples=103 unique=4 top=     52 0x35798a33      42 0x74556687       9 0xda4ea23d 
+### PR head, the nightly unit: pacman -R
+[1797604578.29] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604581.29] DONE 1 login
+[1797604581.73] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604581.73] PRIVACY reply in 0.03s
+[1797604581.73] DONE 2 on
+SCREEN head-pacman-on BLACK CRC samples=105 unique=2 top=    105 0x4c4126bf       1  
+INPUT head-pacman-on: 0 physical events reached a reader
+ExecStopPost: none
+remove 14:36:27.463016464
+
+real	0m0.459s
+user	0m0.057s
+sys	0m0.090s
+pacman=0 14:36:27.923035889
+:: Running post-transaction hooks...
+(1/2) Arming ConditionNeedsUpdate...
+(2/2) Updating icon theme caches...
+no rustdesk process left
+INPUT head-pacman-stopped: 2 physical events reached a reader
+SCREEN head-pacman-stopped-1 BLACK CRC samples=110 unique=2 top=    110 0x4c4126bf       1  
+SCREEN head-pacman-stopped-2 BLACK CRC samples=108 unique=2 top=    108 0x4c4126bf       1  
+SCREEN head-pacman-stopped-3 BLACK CRC samples=106 unique=2 top=    106 0x4c4126bf       1  
+SCREEN head-pacman-stopped-4 BLACK CRC samples=106 unique=2 top=    106 0x4c4126bf       1  
+gamma: 	Gamma:      1.0:1.0:1.0
+[1797604587.62] EOF peer closed the connection
+[1797604603.87] DONE 3 close
+pacman=0
+lrwxrwxrwx 1 root root 28 Dec 18 00:49 /usr/bin/rustdesk -> /usr/share/rustdesk/rustdesk
+ab56b436d7eea412807de18b0fc75c00b9f35919bc0134b95a483505e0d4deb2  /usr/share/rustdesk/lib/librustdesk.so
+listening after 7s
+142697 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+142699 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-pacman SHOWN CRC samples=111 unique=5 top=     51 0x897c6dbd      34 0x664b45b3      17 0x6b08ef8c 
+exit=0 14:37:03
