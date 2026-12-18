@@ -1,0 +1,32 @@
+[1797606542.84] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606545.84] DONE 1 login
+[1797606546.28] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606546.28] PRIVACY reply in 0.04s
+[1797606546.28] DONE 2 on
+SCREEN killed-on BLACK CRC samples=103 unique=2 top=    103 0x4c4126bf       1  
+INPUT killed-on: 0 physical events reached a reader
+15:09:11.906320324
+[1797606551.91] EOF peer closed the connection
+[1797606551.92] NOCONN pump 2
+[1797606551.92] DONE 3 pump 2
+INPUT killed-2s: 2 physical events reached a reader
+SCREEN killed-5s SHOWN CRC samples=102 unique=5 top=     42 0x52071143      34 0x944c61ca      17 0xb1997a52 
+[1797606560.92] DONE 4 close
+16601 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+16604 /usr/share/rustdesk/rustdesk --server
+[2026-12-18 14:45:31.578612 +00:00] INFO [src/server/uinput/privacy.rs:80] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:46:26.404607 +00:00] INFO [src/server/uinput/privacy.rs:80] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:47:22.415636 +00:00] INFO [src/server/uinput/privacy.rs:80] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:05:43.893416 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:06:38.726384 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:07:34.808391 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:08:36.925405 +00:00] INFO [src/server/uinput/privacy.rs:81] Privacy mode: blocked 3 local input devices
+[2026-12-18 15:08:48.597778 +00:00] INFO [src/server/uinput/privacy.rs:99] Privacy mode: released local input
+[2026-12-18 14:34:48.282038 +00:00] WARN [src/privacy_mode/linux.rs:132] Privacy mode: stale state check failed: X11 setup failed: 'Authorization required, but no authorization protocol specified
+[2026-12-18 14:34:59.879885 +00:00] WARN [src/privacy_mode/linux.rs:132] Privacy mode: stale state check failed: X11 setup failed: 'Authorization required, but no authorization protocol specified
+[2026-12-18 14:36:08.019101 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:36:56.974718 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:42:50.038681 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:49:03.768170 +00:00] WARN [src/privacy_mode/linux.rs:151] Privacy mode: stale state check failed: X11 setup failed: 'Invalid MIT-MAGIC-COOKIE-1 key'
+[2026-12-18 15:09:12.662387 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+exit=0 15:09:24
