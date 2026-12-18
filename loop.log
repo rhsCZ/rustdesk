@@ -10,3 +10,5 @@
 == 050-stop-head end 14:37:03
 == 060-stopfix start 14:37:05
 == 060-stopfix end 14:39:13
+== 070-stop-fix start 14:39:15
+== 070-stop-fix end 14:42:01
