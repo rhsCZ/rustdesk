@@ -1,0 +1,68 @@
+3fe508dffd18ab5ee32cecf347162218afac85fcdfcfed6abf2158ee52b80d87  /usr/share/rustdesk/lib/librustdesk.so
+Done!
+active
+157724 /usr/bin/rustdesk --service
+157772 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+157774 /usr/share/rustdesk/rustdesk --server
+157781 /usr/share/rustdesk/rustdesk --tray
+1
+ipc_drm
+ipc_service
+ipc_service.pid
+ipc_uinput_control
+ipc_uinput_control.pid
+ipc_uinput_keyboard
+ipc_uinput_keyboard.pid
+ipc_uinput_mouse
+ipc_uinput_mouse.pid
+### base
+SCREEN base SHOWN CRC samples=109 unique=4 top=     55 0x3b291d43      36 0xe8b27bf1      18 0xc91682ad 
+INPUT base: 2 physical events reached a reader
+[1797605220.68] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797605223.68] DONE 1 login
+[1797605225.24] FRAME base 1024x768 mean=0.2148 age=0.6s frames 31
+[1797605225.24] DONE 2 shot base
+### on
+[1797605225.69] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797605225.69] PRIVACY reply in 0.04s
+[1797605225.69] DONE 3 on
+SCREEN on BLACK CRC samples=104 unique=2 top=    104 0x4c4126bf       1  
+[1797605230.00] FRAME on 1024x768 mean=0.2148 age=0.0s frames 79
+[1797605230.00] DONE 4 shot on
+INPUT on: 0 physical events reached a reader
+INPUT on: 0 events of a foreign uinput keyboard reached a reader
+### off
+[1797605237.33] PRIVACY PrvOffSucceeded '' privacy_mode_impl_linux
+[1797605237.33] PRIVACY reply in 0.01s
+[1797605237.33] DONE 5 off
+SCREEN off SHOWN CRC samples=103 unique=8 top=     35 0x11266505      24 0x5e3ac686      18 0x338a5f20 
+[1797605241.64] FRAME off 1024x768 mean=0.2148 age=0.0s frames 184
+[1797605241.64] DONE 6 shot off
+INPUT off: 2 physical events reached a reader
+[1797605244.13] DONE 7 close
+[2026-12-18 14:45:33.590971 +00:00] INFO [src/server/uinput.rs:1242] start uinput control service
+[2026-12-18 14:45:47.856396 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:46:14.292375 +00:00] INFO [src/server/uinput.rs:1237] start uinput control service
+[2026-12-18 14:46:17.807743 +00:00] INFO [src/server/uinput.rs:1242] start uinput control service
+[2026-12-18 14:46:29.194142 +00:00] INFO [src/server/uinput.rs:1242] start uinput control service
+[2026-12-18 14:46:41.194744 +00:00] INFO [src/server/uinput.rs:1242] start uinput control service
+[2026-12-18 14:47:05.682396 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:47:17.330796 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+[2026-12-18 14:37:29.980416 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-18 14:37:30.065003 +00:00] INFO [src/server/connection.rs:5121] Option update: OptionMessage { image_quality: NotSet, lock_after_session_end: NotSet, show_remote_cursor: NotSet, privacy_mode: NotSet, block_input: NotSet, custom_image_quality: 0, disable_audio: Yes, disable_clipboard: NotSet, enable_file_transfer: NotSet, supported_decoding: MessageField(Some(SupportedDecoding { ability_vp9: 0, ability_h264: 0, ability_h265: 0, prefer: VP8, ability_vp8: 1, ability_av1: 0, i444: MessageField(None), prefer_chroma: I420, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })), custom_fps: 0, disable_keyboard: NotSet, follow_remote_cursor: NotSet, follow_remote_window: NotSet, disable_camera: NotSet, terminal_persistent: NotSet, show_my_cursor: NotSet, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+[2026-12-18 14:38:01.320671 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+[2026-12-18 14:38:11.628662 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-18 14:38:11.715604 +00:00] INFO [src/server/connection.rs:5121] Option update: OptionMessage { image_quality: NotSet, lock_after_session_end: NotSet, show_remote_cursor: NotSet, privacy_mode: NotSet, block_input: NotSet, custom_image_quality: 0, disable_audio: Yes, disable_clipboard: NotSet, enable_file_transfer: NotSet, supported_decoding: MessageField(Some(SupportedDecoding { ability_vp9: 0, ability_h264: 0, ability_h265: 0, prefer: VP8, ability_vp8: 1, ability_av1: 0, i444: MessageField(None), prefer_chroma: I420, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })), custom_fps: 0, disable_keyboard: NotSet, follow_remote_cursor: NotSet, follow_remote_window: NotSet, disable_camera: NotSet, terminal_persistent: NotSet, show_my_cursor: NotSet, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+[2026-12-18 14:38:44.942430 +00:00] INFO [src/privacy_mode/linux/mutter.rs:75] Privacy mode: restored the gamma of CRTC 45
+[2026-12-18 14:41:22.375234 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-18 14:41:22.459589 +00:00] INFO [src/server/connection.rs:5121] Option update: OptionMessage { image_quality: NotSet, lock_after_session_end: NotSet, show_remote_cursor: NotSet, privacy_mode: NotSet, block_input: NotSet, custom_image_quality: 0, disable_audio: Yes, disable_clipboard: NotSet, enable_file_transfer: NotSet, supported_decoding: MessageField(Some(SupportedDecoding { ability_vp9: 0, ability_h264: 0, ability_h265: 0, prefer: VP8, ability_vp8: 1, ability_av1: 0, i444: MessageField(None), prefer_chroma: I420, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })), custom_fps: 0, disable_keyboard: NotSet, follow_remote_cursor: NotSet, follow_remote_window: NotSet, disable_camera: NotSet, terminal_persistent: NotSet, show_my_cursor: NotSet, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+[2026-12-18 14:44:17.644041 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-18 14:44:17.734760 +00:00] INFO [src/server/connection.rs:5121] Option update: OptionMessage { image_quality: NotSet, lock_after_session_end: NotSet, show_remote_cursor: NotSet, privacy_mode: NotSet, block_input: NotSet, custom_image_quality: 0, disable_audio: Yes, disable_clipboard: NotSet, enable_file_transfer: NotSet, supported_decoding: MessageField(Some(SupportedDecoding { ability_vp9: 0, ability_h264: 0, ability_h265: 0, prefer: VP8, ability_vp8: 1, ability_av1: 0, i444: MessageField(None), prefer_chroma: I420, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })), custom_fps: 0, disable_keyboard: NotSet, follow_remote_cursor: NotSet, follow_remote_window: NotSet, disable_camera: NotSet, terminal_persistent: NotSet, show_my_cursor: NotSet, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+[2026-12-18 14:45:00.156316 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-18 14:45:00.245389 +00:00] INFO [src/server/connection.rs:5121] Option update: OptionMessage { image_quality: NotSet, lock_after_session_end: NotSet, show_remote_cursor: NotSet, privacy_mode: NotSet, block_input: NotSet, custom_image_quality: 0, disable_audio: Yes, disable_clipboard: NotSet, enable_file_transfer: NotSet, supported_decoding: MessageField(Some(SupportedDecoding { ability_vp9: 0, ability_h264: 0, ability_h265: 0, prefer: VP8, ability_vp8: 1, ability_av1: 0, i444: MessageField(None), prefer_chroma: I420, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })), custom_fps: 0, disable_keyboard: NotSet, follow_remote_cursor: NotSet, follow_remote_window: NotSet, disable_camera: NotSet, terminal_persistent: NotSet, show_my_cursor: NotSet, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+[2026-12-18 14:45:44.306278 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-18 14:45:44.390506 +00:00] INFO [src/server/connection.rs:5121] Option update: OptionMessage { image_quality: NotSet, lock_after_session_end: NotSet, show_remote_cursor: NotSet, privacy_mode: NotSet, block_input: NotSet, custom_image_quality: 0, disable_audio: Yes, disable_clipboard: NotSet, enable_file_transfer: NotSet, supported_decoding: MessageField(Some(SupportedDecoding { ability_vp9: 0, ability_h264: 0, ability_h265: 0, prefer: VP8, ability_vp8: 1, ability_av1: 0, i444: MessageField(None), prefer_chroma: I420, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })), custom_fps: 0, disable_keyboard: NotSet, follow_remote_cursor: NotSet, follow_remote_window: NotSet, disable_camera: NotSet, terminal_persistent: NotSet, show_my_cursor: NotSet, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+[2026-12-18 14:47:00.592207 +00:00] INFO [src/platform/mod.rs:142] new wakelock, require display on: true
+[2026-12-18 14:47:00.675607 +00:00] INFO [src/server/connection.rs:5121] Option update: OptionMessage { image_quality: NotSet, lock_after_session_end: NotSet, show_remote_cursor: NotSet, privacy_mode: NotSet, block_input: NotSet, custom_image_quality: 0, disable_audio: Yes, disable_clipboard: NotSet, enable_file_transfer: NotSet, supported_decoding: MessageField(Some(SupportedDecoding { ability_vp9: 0, ability_h264: 0, ability_h265: 0, prefer: VP8, ability_vp8: 1, ability_av1: 0, i444: MessageField(None), prefer_chroma: I420, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } })), custom_fps: 0, disable_keyboard: NotSet, follow_remote_cursor: NotSet, follow_remote_window: NotSet, disable_camera: NotSet, terminal_persistent: NotSet, show_my_cursor: NotSet, special_fields: SpecialFields { unknown_fields: UnknownFields { fields: None }, cached_size: CachedSize { size: 0 } } }
+[2026-12-18 14:47:24.129093 +00:00] INFO [src/server/connection.rs:6969] drop wakelock
+exit=0 14:47:27

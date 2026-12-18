@@ -1,0 +1,15 @@
+[1797605220.68] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797605223.68] DONE 1 login
+[1797605225.24] FRAME base 1024x768 mean=0.2148 age=0.6s frames 31
+[1797605225.24] DONE 2 shot base
+[1797605225.69] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797605225.69] PRIVACY reply in 0.04s
+[1797605225.69] DONE 3 on
+[1797605230.00] FRAME on 1024x768 mean=0.2148 age=0.0s frames 79
+[1797605230.00] DONE 4 shot on
+[1797605237.33] PRIVACY PrvOffSucceeded '' privacy_mode_impl_linux
+[1797605237.33] PRIVACY reply in 0.01s
+[1797605237.33] DONE 5 off
+[1797605241.64] FRAME off 1024x768 mean=0.2148 age=0.0s frames 184
+[1797605241.64] DONE 6 shot off
+[1797605244.13] DONE 7 close
