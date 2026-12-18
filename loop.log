@@ -10,3 +10,5 @@
 == 050-stop-fix end 14:31:10
 == 060-basic start 14:31:12
 == 060-basic end 14:31:44
+== 070-killed start 14:31:46
+== 070-killed end 14:32:11
