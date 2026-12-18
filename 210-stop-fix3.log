@@ -1,0 +1,33 @@
+### fix (0bc4581f1), the PR unit: stop
+[1797606343.83] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797606346.84] DONE 1 login
+[1797606347.28] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797606347.28] PRIVACY reply in 0.04s
+[1797606347.28] DONE 2 on
+SCREEN fix3-stop-on BLACK CRC samples=108 unique=2 top=    108 0x4c4126bf       1  
+INPUT fix3-stop-on: 0 physical events reached a reader
+marker while on: /tmp/RustDesk-service/ipc_uinput_privacy
+ExecStopPost: argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+stop 15:05:53.202516367
+
+real	0m0.280s
+user	0m0.000s
+sys	0m0.003s
+stopped 15:05:53.483685423
+no rustdesk process left
+marker after stop: ls: cannot access '/tmp/RustDesk-service/ipc_uinput_privacy': No such file or directory
+INPUT fix3-stop-stopped: 2 physical events reached a reader
+SCREEN fix3-stop-stopped-1 SHOWN CRC samples=120 unique=7 top=     32 0x99887613      23 0x89db5a22      22 0x8ed3be9f 
+SCREEN fix3-stop-stopped-2 SHOWN CRC samples=120 unique=6 top=     35 0xc52fc663      30 0x2b378085      25 0x9c4207d6 
+SCREEN fix3-stop-stopped-3 SHOWN CRC samples=119 unique=7 top=     34 0xc2dee4ce      28 0x122f5b9c      27 0x3a052afe 
+SCREEN fix3-stop-stopped-4 SHOWN CRC samples=120 unique=6 top=     33 0xea9b67d2      27 0xfdc0af5e      23 0x4314d8c3 
+[1797606353.24] EOF peer closed the connection
+[1797606369.37] DONE 3 close
+start_time=[Fri 2026-12-18 15:05:53 UTC] ; stop_time=[Fri 2026-12-18 15:05:53 UTC] ; pid=19632 ; code=exited ; status=0 }
+argv[]=/usr/share/rustdesk/rustdesk --repair-privacy-mode 
+1db4712f031fdd13320bb0ba6d1e1b08c6601b0e1203a67face718146e25e5d6  /usr/share/rustdesk/lib/librustdesk.so
+listening after 1s
+20229 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+20231 /usr/share/rustdesk/rustdesk --server
+SCREEN restored-stop SHOWN CRC samples=120 unique=7 top=     38 0x8fe770b2      25 0x521c5d01      18 0x080f8cdd 
+exit=0 15:06:22
