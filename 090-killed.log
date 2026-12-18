@@ -1,0 +1,28 @@
+[1797604960.41] LOGIN ok Linux privacy_feature True impls [['privacy_mode_impl_linux', 'privacy_mode_impl_mag_tip']] displays ['1024x768']
+[1797604963.41] DONE 1 login
+[1797604963.84] PRIVACY PrvOnSucceeded '' privacy_mode_impl_linux
+[1797604963.84] PRIVACY reply in 0.03s
+[1797604963.84] DONE 2 on
+SCREEN killed-on BLACK CRC samples=105 unique=2 top=    105 0x4c4126bf       1  
+INPUT killed-on: 0 physical events reached a reader
+14:42:49.491969397
+[1797604969.49] EOF peer closed the connection
+[1797604969.50] DONE 3 pump 2
+INPUT killed-2s: 2 physical events reached a reader
+SCREEN killed-5s SHOWN CRC samples=106 unique=4 top=     53 0xfad85a3a      52 0x055f40fe       1 0x3df16253 
+[1797604979.00] DONE 4 close
+150342 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+150345 /usr/share/rustdesk/rustdesk --server
+[2026-12-18 14:35:34.074574 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:36:21.728577 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:39:22.228599 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:40:16.624614 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:41:12.258621 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:42:14.478645 +00:00] INFO [src/server/uinput/privacy.rs:66] Privacy mode: blocked 3 local input devices
+[2026-12-18 14:42:26.065329 +00:00] INFO [src/server/uinput/privacy.rs:84] Privacy mode: released local input
+[2026-12-18 14:34:48.282038 +00:00] WARN [src/privacy_mode/linux.rs:132] Privacy mode: stale state check failed: X11 setup failed: 'Authorization required, but no authorization protocol specified
+[2026-12-18 14:34:59.879885 +00:00] WARN [src/privacy_mode/linux.rs:132] Privacy mode: stale state check failed: X11 setup failed: 'Authorization required, but no authorization protocol specified
+[2026-12-18 14:36:08.019101 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:36:56.974718 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+[2026-12-18 14:42:50.038681 +00:00] INFO [src/privacy_mode/linux/x11.rs:46] Privacy mode: restored the gamma ramp of CRTC 62
+exit=0 14:43:02
