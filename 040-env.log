@@ -1,0 +1,7 @@
+140886 /usr/bin/rustdesk --service
+140934 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+140936 /usr/share/rustdesk/rustdesk --server
+140943 /usr/share/rustdesk/rustdesk --tray
+1
+WAYLAND_DISPLAY=wayland-1
+exit=0 14:30:27
