@@ -1,0 +1,11 @@
+restart, no marker: real	0m0.188s
+restart, no marker: real	0m0.147s
+restart, no marker: real	0m0.165s
+start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+restart, stale marker: real	0m0.215s
+ls: cannot access '/tmp/RustDesk-service/ipc_uinput_privacy': No such file or directory
+Dec 18 15:08:37.814423 archlinux sudo[19904]:     root : PWD=/ ; USER=alice ; ENV=XDG_RUNTIME_DIR=/run/user/1000 ; COMMAND=/usr/share/rustdesk/rustdesk --repair-privacy-mode --in-session
+Dec 18 15:08:37.850638 archlinux systemd[1]: Stopped RustDesk.
+Dec 18 15:08:50.105768 archlinux systemd[1]: Stopping RustDesk...
+Dec 18 15:08:50.688966 archlinux systemd[1]: Stopped RustDesk.
+exit=0 15:10:25
