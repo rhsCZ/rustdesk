@@ -33,10 +33,10 @@ function Shot($name) {
 }
 function Ms($n) { Start-Sleep -Milliseconds $n }
 # Scan codes keep left and right Alt apart; 1 = extended (Right Alt), 2 = key up.
-$K = @{ LAlt = @(0xA4, 0x38, 0); RAlt = @(0xA5, 0x38, 1); A = @(0x41, 0x1E, 0); B = @(0x42, 0x30, 0); Esc = @(0x1B, 0x01, 0); Ret = @(0x0D, 0x1C, 0) }
-function KD($k) { $v = $K[$k]; [W]::keybd_event($v[0], $v[1], $v[2], [UIntPtr]::Zero); Log "down $k" }
-function KU($k) { $v = $K[$k]; [W]::keybd_event($v[0], $v[1], $v[2] -bor 2, [UIntPtr]::Zero); Log "up $k" }
-function Tap($k) { $v = $K[$k]; [W]::keybd_event($v[0], $v[1], $v[2], [UIntPtr]::Zero); Ms 60; [W]::keybd_event($v[0], $v[1], $v[2] -bor 2, [UIntPtr]::Zero); Log "tap $k" }
+$Keys = @{ LAlt = @(0xA4, 0x38, 0); RAlt = @(0xA5, 0x38, 1); A = @(0x41, 0x1E, 0); B = @(0x42, 0x30, 0); Esc = @(0x1B, 0x01, 0); Ret = @(0x0D, 0x1C, 0) }
+function KD($name) { $v = $Keys[$name]; [W]::keybd_event($v[0], $v[1], $v[2], [UIntPtr]::Zero); Log "down $name" }
+function KU($name) { $v = $Keys[$name]; [W]::keybd_event($v[0], $v[1], $v[2] -bor 2, [UIntPtr]::Zero); Log "up $name" }
+function Tap($name) { $v = $Keys[$name]; [W]::keybd_event($v[0], $v[1], $v[2], [UIntPtr]::Zero); Ms 60; [W]::keybd_event($v[0], $v[1], $v[2] -bor 2, [UIntPtr]::Zero); Log "tap $name" }
 function Click($p, $what) { [W]::SetCursorPos($p[0], $p[1]) | Out-Null; Ms 100; [W]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Ms 80; [W]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Log "click $what" }
 function FindWin($match) {
   $script:found = [IntPtr]::Zero

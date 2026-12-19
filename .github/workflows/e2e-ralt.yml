@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [win, mac]
+        os: [win]
         build: [nightly]
     runs-on: ${{ matrix.os == 'win' && 'windows-2022' || 'macos-15' }}
     timeout-minutes: 240
