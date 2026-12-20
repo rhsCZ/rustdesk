@@ -1,0 +1,122 @@
++ source /home/runner/w/src/e2e/i17703/hypr/lib.sh
+++ W=/home/runner/w
+++ E=/home/runner/w/src/e2e/i17703
+++ F=/home/runner/w/src/e2e/i17703/hypr
+++ OUTD=/home/runner/w/out
+++ OSPW=e2epass1
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
+++ HY='H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
+++ SW=1600
+++ SH=1000
+++ DS='sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=$(cd /run/user/1000 && ls -d wayland-[0-9] | head -1) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus SWAYSOCK=$(ls /run/user/1000/sway-ipc.*.sock 2>/dev/null | head -1)'
++ cd /home/runner/w
++ R=
+++ seq 1 60
++ for i in $(seq 1 60)
+++ gh run list -R rustdesk/rustdesk --workflow e2e-i17703-build.yml --branch e2e/pr17714-edge-build --limit 1 --json databaseId --jq '.[0].databaseId'
++ R=50572955629
++ '[' -n 50572955629 ']'
+++ gh run view 50572955629 -R rustdesk/rustdesk --json status --jq .status
++ '[' completed = completed ']'
++ break
++ echo 'build run 50572955629'
+build run 50572955629
++ gh run view 50572955629 -R rustdesk/rustdesk --json conclusion,headSha
+{"conclusion":"success","headSha":"6c5d5f2fb753153cd409a912384ba00ab5414bf2"}
++ for v in base pr
++ gh run download 50572955629 -R rustdesk/rustdesk -n deb-base -D /home/runner/w/deb-base
++ cat /home/runner/w/deb-base/head.txt /home/runner/w/deb-base/blobs.txt /home/runner/w/deb-base/checks.txt
+6c5d5f2fb753153cd409a912384ba00ab5414bf2
+bd826368564761883dfd766f2e2ee5c6bd220cc1 flutter/lib/common.dart
+725be5890ffd7fe3e1255ff38162ca4972e78950 flutter/lib/desktop/widgets/remote_toolbar.dart
+76c931618cba03608173bced937fc1a454c39e23 flutter/lib/desktop/widgets/tabbar_widget.dart
+8d39ef6f9dbe4ff45d8cc8e13bc9e83dfab50966 flutter/lib/native/common.dart
+53e22cc1c1778f3823b14427eb192e986d855260 flutter/lib/web/common.dart
+fa4c451f6f228d286c8f684b7c58839a41b1a6dc flutter/pubspec.lock
+d50c5d10b77846225e76267d4dff0bc6ecb3c8ea flutter/pubspec.yaml
+970344fce7580dbccd5de1f0ce7164109ddd3ced flutter/test/linux_compositor_maximized_test.dart
+window_manager: /home/runner/.pub-cache/git/window_manager-cf4aef0512092fad9344a27ffe1c47ad83269dfc/
+119:    if (await isMaximized()) await unmaximize();
+flutter test test/linux_compositor_maximized_test.dart: exit 1
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  flutter/build/linux/x64/release/bundle/rustdesk
+5c2215d7576da0836ce6ffadce24bcd25df640d18111bff805ce3f53c3785327  flutter/build/linux/x64/release/bundle/lib/libapp.so
+0f7fec8ac9d2c6435dfdcc191e2c2303b01654088f06d32b9db4c24d05289478  /home/runner/work/_temp/debroot/usr/share/rustdesk/lib/librustdesk.so
+++ ls /home/runner/w/deb-base/rustdesk-base.deb
++ d=/home/runner/w/deb-base/rustdesk-base.deb
++ mkdir -p /home/runner/w/rd-base
++ dpkg-deb -x /home/runner/w/deb-base/rustdesk-base.deb /home/runner/w/rd-base
++ sha256sum /home/runner/w/rd-base/usr/share/rustdesk/rustdesk /home/runner/w/rd-base/usr/share/rustdesk/lib/libapp.so /home/runner/w/rd-base/usr/share/rustdesk/lib/librustdesk.so
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  /home/runner/w/rd-base/usr/share/rustdesk/rustdesk
+5c2215d7576da0836ce6ffadce24bcd25df640d18111bff805ce3f53c3785327  /home/runner/w/rd-base/usr/share/rustdesk/lib/libapp.so
+0f7fec8ac9d2c6435dfdcc191e2c2303b01654088f06d32b9db4c24d05289478  /home/runner/w/rd-base/usr/share/rustdesk/lib/librustdesk.so
++ tar -C /home/runner/w/rd-base -czf /home/runner/w/rd-base.tgz usr
++ vmcp /home/runner/w/rd-base.tgz root@127.0.0.1:/root/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/rd-base.tgz root@127.0.0.1:/root/
++ vm 'mkdir -p /opt/rd-base && tar -C /opt/rd-base -xzf /root/rd-base.tgz'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'mkdir -p /opt/rd-base && tar -C /opt/rd-base -xzf /root/rd-base.tgz'
++ for v in base pr
++ gh run download 50572955629 -R rustdesk/rustdesk -n deb-pr -D /home/runner/w/deb-pr
++ cat /home/runner/w/deb-pr/head.txt /home/runner/w/deb-pr/blobs.txt /home/runner/w/deb-pr/checks.txt
+6c5d5f2fb753153cd409a912384ba00ab5414bf2
+e1811d80753a254a9926bda32c3b6612515cfa62 flutter/lib/common.dart
+4a7fb6deabcc25951172167741821ba158d033b3 flutter/lib/desktop/widgets/remote_toolbar.dart
+fb0d12a43aab27bcd073ee323da653ee5f3372ad flutter/lib/desktop/widgets/tabbar_widget.dart
+2c5eda22737b06fbc2eb648f19a2e1ea77580b90 flutter/lib/native/common.dart
+414bb7dbe209a991d6f06f26db5ee85433be4792 flutter/lib/web/common.dart
+1449d51858afc4ba5f4323d4299764282ad25d2f flutter/pubspec.lock
+4bf1d28671eff63b578ddf6285729ee0a821e3b1 flutter/pubspec.yaml
+970344fce7580dbccd5de1f0ce7164109ddd3ced flutter/test/linux_compositor_maximized_test.dart
+window_manager: /home/runner/.pub-cache/git/window_manager-54c5b3ea01c6bfb01093c0bef4c55e8febaa4306/
+124:    if (!isHyprland && await isMaximized()) await unmaximize();
+flutter test test/linux_compositor_maximized_test.dart: exit 0
+flutter test (all): exit 0
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  flutter/build/linux/x64/release/bundle/rustdesk
+2bd86df89e58dd2390f4d87e421a7dfecc33be34ee5a873840539220d79588d1  flutter/build/linux/x64/release/bundle/lib/libapp.so
+0f7fec8ac9d2c6435dfdcc191e2c2303b01654088f06d32b9db4c24d05289478  /home/runner/work/_temp/debroot/usr/share/rustdesk/lib/librustdesk.so
+++ ls /home/runner/w/deb-pr/rustdesk-pr.deb
++ d=/home/runner/w/deb-pr/rustdesk-pr.deb
++ mkdir -p /home/runner/w/rd-pr
++ dpkg-deb -x /home/runner/w/deb-pr/rustdesk-pr.deb /home/runner/w/rd-pr
++ sha256sum /home/runner/w/rd-pr/usr/share/rustdesk/rustdesk /home/runner/w/rd-pr/usr/share/rustdesk/lib/libapp.so /home/runner/w/rd-pr/usr/share/rustdesk/lib/librustdesk.so
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  /home/runner/w/rd-pr/usr/share/rustdesk/rustdesk
+2bd86df89e58dd2390f4d87e421a7dfecc33be34ee5a873840539220d79588d1  /home/runner/w/rd-pr/usr/share/rustdesk/lib/libapp.so
+0f7fec8ac9d2c6435dfdcc191e2c2303b01654088f06d32b9db4c24d05289478  /home/runner/w/rd-pr/usr/share/rustdesk/lib/librustdesk.so
++ tar -C /home/runner/w/rd-pr -czf /home/runner/w/rd-pr.tgz usr
++ vmcp /home/runner/w/rd-pr.tgz root@127.0.0.1:/root/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/rd-pr.tgz root@127.0.0.1:/root/
++ vm 'mkdir -p /opt/rd-pr && tar -C /opt/rd-pr -xzf /root/rd-pr.tgz'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'mkdir -p /opt/rd-pr && tar -C /opt/rd-pr -xzf /root/rd-pr.tgz'
++ vm 'ldd /opt/rd-pr/usr/share/rustdesk/lib/librustdesk.so /opt/rd-pr/usr/share/rustdesk/rustdesk | grep "not found" || echo "all libs found"'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'ldd /opt/rd-pr/usr/share/rustdesk/lib/librustdesk.so /opt/rd-pr/usr/share/rustdesk/rustdesk | grep "not found" || echo "all libs found"'
+ldd: warning: you do not have execution permission for `/opt/rd-pr/usr/share/rustdesk/lib/librustdesk.so'
+all libs found
++ vm 'install -d -o alice -g alice -m 700 /tmp/e2e'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'install -d -o alice -g alice -m 700 /tmp/e2e'
++ vmcp /home/runner/w/src/e2e/i17703/hypr/files/e2e-launch root@127.0.0.1:/usr/local/bin/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/src/e2e/i17703/hypr/files/e2e-launch root@127.0.0.1:/usr/local/bin/
++ vm chmod 755 /usr/local/bin/e2e-launch
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 chmod 755 /usr/local/bin/e2e-launch
++ vmcp /home/runner/w/src/e2e/i17703/hypr/files/hyprland-float.lua root@127.0.0.1:/tmp/
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/src/e2e/i17703/hypr/files/hyprland-float.lua root@127.0.0.1:/tmp/
++ vm 'install -o alice -g alice -m 644 /tmp/hyprland-float.lua /home/alice/.config/hypr/hyprland.lua'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'install -o alice -g alice -m 644 /tmp/hyprland-float.lua /home/alice/.config/hypr/hyprland.lua'
++ hy hyprctl reload
++ vm 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl reload'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl reload'
+ok
++ sleep 2
++ hy hyprctl getoption general:resize_on_border
++ vm 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl getoption general:resize_on_border'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl getoption general:resize_on_border'
+bool: false
+set: false
++ hy hyprctl getoption general:border_size
++ vm 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl getoption general:border_size'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl getoption general:border_size'
+int: 1
+set: false
++ hy hyprctl clients -j
++ vm 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl clients -j'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl clients -j'
++ jq -c '.[]|{class,title,pid,at,size,floating,fullscreen}'
+exit=0 03:02:42
