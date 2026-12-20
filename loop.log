@@ -2,3 +2,5 @@
 == 010-setup end 02:59:23
 == 020-vm-pkgs start 02:59:25
 == 020-vm-pkgs end 02:59:59
+== 030-session start 03:00:01
+== 030-session end 03:02:19
