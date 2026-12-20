@@ -1,0 +1,67 @@
+--- edge base launch
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1598x998, 6 states
+--- edge-base-l0 left-edge press 3,500 drag 150,0
+--- edge-base-l0 bottom-right press 1596,996 drag -150,-100
+--- edge base click1 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- edge-base-c1 left-edge press 402,500 drag -150,0
+    toplevel 34 (RustDesk): configure 800x600, 7 states
+    toplevel 34 (RustDesk): configure 830x600, 7 states
+    toplevel 34 (RustDesk): configure 845x600, 7 states
+    toplevel 34 (RustDesk): configure 860x600, 7 states
+    toplevel 34 (RustDesk): configure 875x600, 7 states
+    toplevel 34 (RustDesk): configure 890x600, 7 states
+    toplevel 34 (RustDesk): configure 905x600, 7 states
+    toplevel 34 (RustDesk): configure 920x600, 7 states
+    toplevel 34 (RustDesk): configure 935x600, 7 states
+    toplevel 34 (RustDesk): configure 950x600, 7 states
+    toplevel 34 (RustDesk): configure 950x600, 6 states
+--- edge-base-c1 bottom-right press 1197,797 drag -150,-100
+    toplevel 34 (RustDesk): configure 950x600, 7 states
+    toplevel 34 (RustDesk): configure 935x590, 7 states
+    toplevel 34 (RustDesk): configure 920x580, 7 states
+    toplevel 34 (RustDesk): configure 905x570, 7 states
+    toplevel 34 (RustDesk): configure 890x560, 7 states
+    toplevel 34 (RustDesk): configure 875x550, 7 states
+    toplevel 34 (RustDesk): configure 860x540, 7 states
+    toplevel 34 (RustDesk): configure 845x530, 7 states
+    toplevel 34 (RustDesk): configure 830x520, 7 states
+    toplevel 34 (RustDesk): configure 815x510, 7 states
+    toplevel 34 (RustDesk): configure 800x500, 7 states
+    toplevel 34 (RustDesk): configure 800x500, 6 states
+--- edge base click2 at 1009,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- edge-base-c2 left-edge press 3,500 drag 150,0
+    toplevel 34 (RustDesk): configure 800x500, 7 states
+    toplevel 34 (RustDesk): configure 785x500, 7 states
+    toplevel 34 (RustDesk): configure 770x500, 7 states
+    toplevel 34 (RustDesk): configure 755x500, 7 states
+    toplevel 34 (RustDesk): configure 740x500, 7 states
+    toplevel 34 (RustDesk): configure 725x500, 7 states
+    toplevel 34 (RustDesk): configure 710x500, 7 states
+    toplevel 34 (RustDesk): configure 695x500, 7 states
+    toplevel 34 (RustDesk): configure 680x500, 7 states
+    toplevel 34 (RustDesk): configure 665x500, 7 states
+    toplevel 34 (RustDesk): configure 650x500, 7 states
+    toplevel 34 (RustDesk): configure 650x500, 6 states
+--- edge-base-c2 bottom-right press 400,747 drag -150,-100
+    toplevel 34 (RustDesk): configure 650x500, 7 states
+    toplevel 34 (RustDesk): configure 635x490, 7 states
+    toplevel 34 (RustDesk): configure 620x480, 7 states
+    toplevel 34 (RustDesk): configure 605x470, 7 states
+    toplevel 34 (RustDesk): configure 590x460, 7 states
+    toplevel 34 (RustDesk): configure 575x450, 7 states
+    toplevel 34 (RustDesk): configure 560x440, 7 states
+    toplevel 34 (RustDesk): configure 545x430, 7 states
+    toplevel 34 (RustDesk): configure 530x420, 7 states
+    toplevel 34 (RustDesk): configure 515x410, 7 states
+    toplevel 34 (RustDesk): configure 500x400, 7 states
+    toplevel 34 (RustDesk): configure 500x400, 6 states
+--- edge base kill
+
+total toplevel 34 (RustDesk): unset_maximized x3

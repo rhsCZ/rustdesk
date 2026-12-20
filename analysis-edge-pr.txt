@@ -1,0 +1,18 @@
+--- edge pr launch
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- edge-pr-l0 left-edge press 402,500 drag -150,0
+--- edge-pr-l0 bottom-right press 1197,797 drag -150,-100
+--- edge pr click1 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- edge-pr-c1 left-edge press 3,500 drag 150,0
+--- edge-pr-c1 bottom-right press 1596,996 drag -150,-100
+--- edge pr click2 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- edge-pr-c2 left-edge press 402,500 drag -150,0
+--- edge-pr-c2 bottom-right press 1197,797 drag -150,-100
+--- edge pr kill
+
+total toplevel 34 (RustDesk): unset_maximized x2

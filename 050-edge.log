@@ -1,0 +1,95 @@
+== edge base launch
+edge-base-l0 before: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== edge-base-l0 left-edge press 3,500 drag 150,0
+edge-base-l0 left-edge: resize requests 0, move requests 0
+edge-base-l0 after left-edge: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== edge-base-l0 bottom-right press 1596,996 drag -150,-100
+edge-base-l0 bottom-right: resize requests 0, move requests 0
+edge-base-l0 after bottom-right: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== edge base click1 at 1558,15
+edge base after click1: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+edge-base-c1 before: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge-base-c1 left-edge press 402,500 drag -150,0
+edge-base-c1 left-edge: resize requests 1, move requests 0
+    -> xdg_toplevel#34.resize(wl_seat#22, SERIAL, 4)
+edge-base-c1 after left-edge: [{"title":"RustDesk","at":[250,200],"size":[950,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge-base-c1 bottom-right press 1197,797 drag -150,-100
+edge-base-c1 bottom-right: resize requests 1, move requests 0
+    -> xdg_toplevel#34.resize(wl_seat#22, SERIAL, 10)
+edge-base-c1 after bottom-right: [{"title":"RustDesk","at":[250,200],"size":[800,500],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge base click2 at 1009,214
+edge base after click2: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+edge-base-c2 before: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== edge-base-c2 left-edge press 3,500 drag 150,0
+edge-base-c2 left-edge: resize requests 1, move requests 0
+    -> xdg_toplevel#34.resize(wl_seat#22, SERIAL, 4)
+edge-base-c2 after left-edge: [{"title":"RustDesk","at":[-247,250],"size":[650,500],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge-base-c2 bottom-right press 400,747 drag -150,-100
+edge-base-c2 bottom-right: resize requests 1, move requests 0
+    -> xdg_toplevel#34.resize(wl_seat#22, SERIAL, 10)
+edge-base-c2 after bottom-right: [{"title":"RustDesk","at":[-247,250],"size":[500,400],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+edge base whole run: resize requests 4, move requests 0
+    -> xdg_toplevel#34.resize(wl_seat#22, SERIAL, 4)
+    -> xdg_toplevel#34.resize(wl_seat#22, SERIAL, 10)
+    -> xdg_toplevel#34.resize(wl_seat#22, SERIAL, 4)
+== edge base kill
+--- edge base launch
+    toplevel 34 (rustdesk): -> unset_maximized
+--- edge-base-l0 left-edge press 3,500 drag 150,0
+--- edge-base-l0 bottom-right press 1596,996 drag -150,-100
+--- edge base click1 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+--- edge-base-c1 left-edge press 402,500 drag -150,0
+--- edge-base-c1 bottom-right press 1197,797 drag -150,-100
+--- edge base click2 at 1009,214
+    toplevel 34 (RustDesk): -> unset_maximized
+--- edge-base-c2 left-edge press 3,500 drag 150,0
+--- edge-base-c2 bottom-right press 400,747 drag -150,-100
+--- edge base kill
+
+total toplevel 34 (RustDesk): unset_maximized x3
+== edge pr launch
+edge-pr-l0 before: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge-pr-l0 left-edge press 402,500 drag -150,0
+edge-pr-l0 left-edge: resize requests 0, move requests 0
+edge-pr-l0 after left-edge: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge-pr-l0 bottom-right press 1197,797 drag -150,-100
+edge-pr-l0 bottom-right: resize requests 0, move requests 0
+edge-pr-l0 after bottom-right: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge pr click1 at 1159,214
+edge pr after click1: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+edge-pr-c1 before: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== edge-pr-c1 left-edge press 3,500 drag 150,0
+edge-pr-c1 left-edge: resize requests 0, move requests 0
+edge-pr-c1 after left-edge: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== edge-pr-c1 bottom-right press 1596,996 drag -150,-100
+edge-pr-c1 bottom-right: resize requests 0, move requests 0
+edge-pr-c1 after bottom-right: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== edge pr click2 at 1558,15
+edge pr after click2: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+edge-pr-c2 before: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge-pr-c2 left-edge press 402,500 drag -150,0
+edge-pr-c2 left-edge: resize requests 0, move requests 0
+edge-pr-c2 after left-edge: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== edge-pr-c2 bottom-right press 1197,797 drag -150,-100
+edge-pr-c2 bottom-right: resize requests 0, move requests 0
+edge-pr-c2 after bottom-right: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+edge pr whole run: resize requests 0, move requests 0
+== edge pr kill
+--- edge pr launch
+--- edge-pr-l0 left-edge press 402,500 drag -150,0
+--- edge-pr-l0 bottom-right press 1197,797 drag -150,-100
+--- edge pr click1 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+--- edge-pr-c1 left-edge press 3,500 drag 150,0
+--- edge-pr-c1 bottom-right press 1596,996 drag -150,-100
+--- edge pr click2 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+--- edge-pr-c2 left-edge press 402,500 drag -150,0
+--- edge-pr-c2 bottom-right press 1197,797 drag -150,-100
+--- edge pr kill
+
+total toplevel 34 (RustDesk): unset_maximized x2
+-rw-r--r-- 1 runner runner 788624 Dec 20 03:04 /home/runner/w/out/edge-050.bin
+-rw-r--r-- 1 runner runner    384 Dec 20 03:04 /home/runner/w/out/edge-050.key
+exit=0 03:04:59
