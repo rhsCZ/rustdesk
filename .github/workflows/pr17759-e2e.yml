@@ -1,0 +1,78 @@
+name: IP list end-to-end checks for PR 17759
+on:
+  push:
+    branches: [test/pr17759-ip-lists-def45670f]
+permissions:
+  contents: read
+env:
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_INCREMENTAL: '0'
+  VCPKG_COMMIT_ID: 9e593bb18ea69cc5095e012465dcd675a822ed0d
+jobs:
+  direct-ip:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            triplet: x64-linux
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            triplet: x64-windows-static
+          - os: macos-15
+            target: aarch64-apple-darwin
+            triplet: arm64-osx
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          submodules: recursive
+          fetch-depth: 2
+      - name: Verify PR revision
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = def45670f1d9f3b302362acddf8451a46f38d789
+          git diff --exit-code HEAD^ HEAD -- src libs Cargo.lock Cargo.toml build.rs
+          echo "$ImageOS $ImageVersion"
+          rustc -V
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get -y update
+          sudo apt-get install -y clang cmake curl gcc git g++ libasound2-dev libunwind-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgtk-3-dev libpulse-dev libva-dev libvdpau-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxdo-dev libxfixes-dev nasm wget xvfb xauth
+      - uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2
+        with:
+          vcpkgDirectory: ${{ runner.temp }}/vcpkg
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
+          doNotCache: true
+      - id: cache
+        uses: ./.github/actions/vcpkg-cache-restore
+        with:
+          name: ${{ matrix.target }}
+      - name: Native libraries
+        shell: bash
+        env:
+          VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
+          VCPKG_BINARY_SOURCES: ${{ steps.cache.outputs.binary-sources || 'clear' }}
+        run: '"$VCPKG_ROOT/vcpkg" install --triplet ${{ matrix.triplet }} --x-install-root="$VCPKG_ROOT/installed"'
+      - name: Compile the PR host
+        run: cargo build --locked --bin rustdesk
+      - name: Test direct IP and audits
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = Linux ]; then
+            xvfb-run -a python3 -u ip_list_e2e.py target/debug/rustdesk
+          else
+            python3 -u ip_list_e2e.py target/debug/rustdesk
+          fi
+      - name: Test direct IP and audits on Windows
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        if: runner.os == 'Windows'
+        run: python -u ip_list_e2e.py target/debug/rustdesk.exe
