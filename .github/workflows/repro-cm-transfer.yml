@@ -1,0 +1,171 @@
+# Throwaway: e2e of two connection manager fixes on a Windows host installed as a service:
+# fix/cm-read-error-log (a failed download shows as failed in the host's transfer list) and
+# fix/upload-rename-error (an upload whose final rename fails is reported). Each PR build is
+# tested against the official 1.5.5 host. The output is encrypted to a key held off the runner.
+name: Repro CM transfer
+on:
+  push:
+    branches: [test/cm-transfer-e2e]
+permissions:
+  contents: read
+  actions: read
+env:
+  # Full Flutter CI of #17767 (base bfd51e925); src/flutter_ffi.rs is unchanged up to a43ac7886.
+  BRIDGE_RUN: "50933036566"
+  LLVM_VERSION: "15.0.6"
+  FLUTTER_VERSION: "3.24.5"
+  VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: cmlog, sha: 438e4c9030bc9dbbf403793e61727f94268b9f93 }
+          - { name: rename, sha: 9ee47af02a8885eb18f37941560a00bbe9d43bce }
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+          submodules: recursive
+      - name: Restore bridge files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh run download "$BRIDGE_RUN" -R "$GITHUB_REPOSITORY" -n bridge-artifact -D .
+      - uses: KyleMayes/install-llvm-action@ebc0426251bc40c7cd31162802432c68818ab8f0
+        with:
+          version: ${{ env.LLVM_VERSION }}
+      - name: Ensure unzip is available for Flutter
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null; then
+            choco install unzip --yes --no-progress
+            echo "C:/ProgramData/chocolatey/bin" >> "$GITHUB_PATH"
+          fi
+      - uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225
+        with:
+          channel: "stable"
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: x64
+      - name: Replace engine with rustdesk custom flutter engine
+        run: |
+          flutter precache --windows
+          Invoke-WebRequest -Uri https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip -OutFile windows-x64-release.zip
+          if ((Get-FileHash windows-x64-release.zip -Algorithm SHA256).Hash -ne 'ec8cabf36ee4ff24c8d98de25b00e70781eb03876265aee84d0fe554a110036e') { throw 'windows-x64-release.zip: SHA-256 mismatch' }
+          Expand-Archive -Path windows-x64-release.zip -DestinationPath windows-x64-release
+          mv -Force windows-x64-release/*  C:/hostedtoolcache/windows/flutter/stable-${{ env.FLUTTER_VERSION }}-x64/bin/cache/artifacts/engine/windows-x64-release/
+      - name: Patch flutter
+        shell: bash
+        run: |
+          cp .github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff $(dirname $(dirname $(which flutter)))
+          cd $(dirname $(dirname $(which flutter)))
+          git apply flutter_3.24.4_dropdown_menu_enableFilter.diff
+      - name: Get Flutter packages
+        working-directory: flutter
+        run: flutter pub get --enforce-lockfile
+      - uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9
+        with:
+          toolchain: "1.75"
+          targets: x86_64-pc-windows-msvc
+          components: "rustfmt"
+      - uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2
+        with:
+          vcpkgDirectory: C:\vcpkg
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
+      - name: Restore vcpkg binary cache
+        id: vcpkg-cache
+        uses: ./.github/actions/vcpkg-cache-restore
+        with:
+          name: x86_64-pc-windows-msvc
+      - name: Install vcpkg dependencies
+        env:
+          VCPKG_BINARY_SOURCES: ${{ steps.vcpkg-cache.outputs.binary-sources }}
+          VCPKG_DEFAULT_HOST_TRIPLET: x64-windows-static
+        shell: bash
+        run: $VCPKG_ROOT/vcpkg install --triplet x64-windows-static --x-install-root="$VCPKG_ROOT/installed"
+      - name: Build rustdesk (release features as in flutter-build.yml)
+        run: |
+          git log -1 --format='%H %s'
+          python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
+          mv ./flutter/build/windows/x64/runner/Release ./Release
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: flutter-x64-${{ matrix.name }}
+          path: Release
+          retention-days: 2
+  test:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: cmlog, scenario: download, sha: 438e4c9030bc9dbbf403793e61727f94268b9f93 }
+          - { name: rename, scenario: upload, sha: 9ee47af02a8885eb18f37941560a00bbe9d43bce }
+    env:
+      CI: "true"
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+      SCENARIO: ${{ matrix.scenario }}
+      PR_SHA: ${{ matrix.sha }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.BRIDGE_RUN }}
+          name: bridge-artifact
+          path: ./
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: flutter-x64-${{ matrix.name }}
+          path: ${{ runner.temp }}/prbuild
+      - name: Ensure unzip is available for Flutter
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null; then
+            choco install unzip --yes --no-progress
+            echo "C:/ProgramData/chocolatey/bin" >> "$GITHUB_PATH"
+          fi
+      - uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: false
+      - name: Resolve the locked dependencies
+        working-directory: flutter
+        run: flutter pub get --enforce-lockfile
+      - name: Download the official Windows release
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\pkg" | Out-Null
+          Invoke-WebRequest -Uri https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe -OutFile "$env:RUNNER_TEMP\pkg\rustdesk.exe"
+          if ((Get-FileHash "$env:RUNNER_TEMP\pkg\rustdesk.exe" -Algorithm SHA256).Hash -ne '24102101febd3cecd44a31b015c36221bb21bd5369a580435252b43353888cd9') { throw 'SHA-256 mismatch' }
+      - name: Run the scenario on the 1.5.5 host, then on the PR host
+        working-directory: flutter
+        shell: pwsh
+        run: ..\e2e-cm\run.ps1
+      - name: Encrypt the output
+        if: always()
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          [ -d e2e-out ] || exit 0
+          tar -czf e2e-out.tgz e2e-out
+          key=$(openssl rand -hex 32); iv=$(openssl rand -hex 16)
+          openssl enc -aes-256-cbc -K "$key" -iv "$iv" -in e2e-out.tgz -out e2e-out.tgz.enc
+          printf '%s %s' "$key" "$iv" | openssl pkeyutl -encrypt -pubin -inkey "$GITHUB_WORKSPACE/e2e-cm/out.pub" \
+            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 -out e2e-out.key.enc
+          mkdir -p enc && mv e2e-out.tgz.enc e2e-out.key.enc enc/
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: e2e-${{ matrix.name }}-encrypted
+          path: ${{ runner.temp }}/enc
+          retention-days: 3
