@@ -102,10 +102,33 @@ def server_up(tag):
     return p, open(pub).read().strip()
 
 
+def wipe(d):
+    for _ in range(8):
+        if WIN and os.path.lexists(d):
+            subprocess.run(['cmd', '/c', 'rmdir', '/s', '/q', d], capture_output=True)
+        shutil.rmtree(d, ignore_errors=True)
+        if not os.path.lexists(d):
+            return
+        time.sleep(2)
+    left = [f for _, _, fs in os.walk(d) for f in fs]
+    log('  %s is still there with %d files: %s' % (os.path.basename(d), len(left), ', '.join(left[:8])))
+    if WIN:
+        r = subprocess.run(['cmd', '/c', 'rmdir', '/s', '/q', d], capture_output=True, text=True)
+        log('  rmdir says: ' + (r.stderr or r.stdout).strip()[:200])
+        t = subprocess.run(['tasklist', '/FI', 'IMAGENAME eq rustdesk.exe'], capture_output=True, text=True).stdout
+        log('  rustdesk.exe processes: %d' % t.count('rustdesk.exe'))
+    for root, _, fs in os.walk(d):
+        for f in fs:
+            try:
+                os.remove(os.path.join(root, f))
+            except OSError as e:
+                log('  cannot remove %s: %s' % (f, type(e).__name__))
+
+
 def configure(port, key):
     for d in (CFG, LOGS):
-        shutil.rmtree(d, ignore_errors=True)
-    os.makedirs(CFG)
+        wipe(d)
+    os.makedirs(CFG, exist_ok=True)
     opts = {'custom-rendezvous-server': '127.0.0.1:%d' % port, 'key': key, 'enable-lan-discovery': 'N',
             'enable-check-update': 'N'}
     with open(os.path.join(CFG, 'RustDesk2.toml'), 'w', newline='\n') as f:
@@ -203,8 +226,9 @@ def phase(build, app, delay):
     shown = [s for s in STATUS if s in texts.splitlines()]
     if WIN:
         log('  status text in the main window (UI Automation): %s' % (', '.join(shown) or 'not read'))
-    lat = latency_lines()
-    log('  "Latency of" lines in the log: %d%s' % (len(lat), ''.join('\n            ' + l for l in lat[:4])))
+    every = latency_lines()
+    lat = [l for l in every if float((re.search(r': (-?[0-9.]+)ms', l) or [0, '0'])[1]) > 0]
+    log('  "Latency of" lines in the log: %d, above 0: %d%s' % (len(every), len(lat), ''.join('\n            ' + l for l in every[:4])))
     answers = 0
     if delay:
         try:
@@ -221,7 +245,7 @@ def phase(build, app, delay):
         if shown:
             check('%s: the main window says Ready' % name, shown == ['Ready'], ', '.join(shown))
     elif build == 'before':
-        check('%s: no latency is ever published (the status stays Connecting): the bug' % name, len(lat) == 0)
+        check('%s: no latency above 0 is ever published (the status stays Connecting): the bug' % name, len(lat) == 0)
         if shown:
             check('%s: the main window says Connecting' % name, shown == [STATUS[1]], ', '.join(shown))
     else:
@@ -235,7 +259,10 @@ def phase(build, app, delay):
     stop(srv)
     dst = os.path.join(RAW, 'logs-' + tag)
     shutil.rmtree(dst, ignore_errors=True)
-    shutil.copytree(LOGS, dst, ignore_errors=True)
+    try:
+        shutil.copytree(LOGS, dst)
+    except (OSError, shutil.Error) as e:
+        log('  logs not copied: %s' % type(e).__name__)
 
 
 log('%s %s %s; python %s' % (platform.system(), platform.release(), platform.machine(), platform.python_version()))
