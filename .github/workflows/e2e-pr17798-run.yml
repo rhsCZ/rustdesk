@@ -1,0 +1,142 @@
+# Throwaway: runner e2e of PR #17798 on Windows and macOS. On each runner a host (`--server`) and a
+# controller (`--connect`), each a build of the PR head or the 1.5.5 release, meet through a
+# temporary rendezvous/relay server. Its address and key arrive encrypted and the results leave
+# encrypted (see e2e/pr17798/secret.sh). Nothing is signed or published.
+name: PR 17798 runner e2e
+
+on:
+  push:
+    branches: [e2e/pr17798-runner]
+    paths: [e2e/pr17798/RUN]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  OLD_BASE: https://github.com/rustdesk/rustdesk/releases/download/1.5.5
+  OLD_DMG_SHA256: 9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a
+  OLD_MSI_SHA256: ce62a2b8a9071c295eb7a8661854005caeca502a27d99fee377ebc5e775efa8b
+
+jobs:
+  win:
+    runs-on: windows-2022
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/pr17798
+
+      - name: Parse the script
+        shell: pwsh
+        run: |
+          $e = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path ./e2e/pr17798/win.ps1), [ref]$null, [ref]$e)
+          if ($e) { $e | ForEach-Object { Write-Host $_ }; exit 1 }
+
+      - name: Key for the secret
+        shell: bash
+        run: bash e2e/pr17798/secret.sh keygen "$(cygpath -u "$RUNNER_TEMP")/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-win
+          path: ${{ runner.temp }}/s/pub.pem
+          retention-days: 1
+
+      - name: Wait for the build
+        shell: bash
+        run: |
+          B=$(head -1 e2e/pr17798/RUN | tr -d '\r')
+          for _ in $(seq 720); do
+            c=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B/jobs" --jq '.jobs[] | select(.name == "windows") | .conclusion' 2>/dev/null || true)
+            [ -n "$c" ] && [ "$c" != null ] && break
+            sleep 10
+          done
+          echo "build run $B, windows job: $c"
+          test "$c" = success
+          T="$(cygpath -u "$RUNNER_TEMP")"
+          gh run download "$B" -R "$GITHUB_REPOSITORY" -n rustdesk-windows-x86_64-pr -D "$T/pr"
+          curl -fsSL -o "$T/old.msi" "$OLD_BASE/rustdesk-1.5.5-x86_64.msi"
+          echo "$OLD_MSI_SHA256  $T/old.msi" | sha256sum -c -
+
+      - name: Wait for the secret
+        shell: bash
+        run: |
+          S="$(cygpath -u "$RUNNER_TEMP")/s"
+          bash e2e/pr17798/secret.sh wait "$S" win
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$S/secret.txt"
+
+      - name: Sessions
+        shell: pwsh
+        run: ./e2e/pr17798/win.ps1 -Pr "${{ runner.temp }}\pr" -OldMsi "${{ runner.temp }}\old.msi" -Secret "${{ runner.temp }}\s\secret.txt" -Out "${{ runner.temp }}\out"
+
+      - name: Seal
+        if: always()
+        shell: bash
+        run: |
+          T="$(cygpath -u "$RUNNER_TEMP")"
+          mkdir -p "$T/out"
+          bash e2e/pr17798/secret.sh seal "$T/out" "$T/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-win
+          path: ${{ runner.temp }}/sealed
+          retention-days: 3
+
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: e2e/pr17798
+
+      - name: Key for the secret
+        run: bash e2e/pr17798/secret.sh keygen "$RUNNER_TEMP/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-mac
+          path: ${{ runner.temp }}/s/pub.pem
+          retention-days: 1
+
+      - name: Wait for the build
+        run: |
+          B=$(head -1 e2e/pr17798/RUN)
+          for _ in $(seq 1080); do
+            c=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B/jobs" --jq '.jobs[] | select(.name == "macos") | .conclusion' 2>/dev/null || true)
+            [ -n "$c" ] && [ "$c" != null ] && break
+            sleep 10
+          done
+          echo "build run $B, macos job: $c"
+          test "$c" = success
+          gh run download "$B" -R "$GITHUB_REPOSITORY" -n rustdesk-macos-aarch64-pr -D "$RUNNER_TEMP/pr"
+          curl -fsSL -o "$RUNNER_TEMP/old.dmg" "$OLD_BASE/rustdesk-1.5.5-aarch64.dmg"
+          echo "$OLD_DMG_SHA256  $RUNNER_TEMP/old.dmg" | shasum -a 256 -c -
+
+      - name: Wait for the secret
+        run: |
+          bash e2e/pr17798/secret.sh wait "$RUNNER_TEMP/s" mac
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$RUNNER_TEMP/s/secret.txt"
+
+      - name: Sessions
+        run: bash e2e/pr17798/mac.sh "$RUNNER_TEMP/pr/RustDesk.app.zip" "$RUNNER_TEMP/old.dmg" "$RUNNER_TEMP/s/secret.txt" "$RUNNER_TEMP/out"
+
+      - name: Seal
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          bash e2e/pr17798/secret.sh seal "$RUNNER_TEMP/out" "$RUNNER_TEMP/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-mac
+          path: ${{ runner.temp }}/sealed
+          retention-days: 3
