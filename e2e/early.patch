@@ -1,0 +1,20 @@
+--- a/src/macos/grab.rs
++++ b/src/macos/grab.rs
+@@ -23,6 +23,7 @@
+         return cg_event;
+     }
+ 
++    let started = std::time::Instant::now();
+     // println!("Event ref {:?}", cg_event_ptr);
+     // let cg_event: CGEvent = transmute_copy::<*mut c_void, CGEvent>(&cg_event_ptr);
+     if let Ok(mut state) = KEYBOARD_STATE.lock() {
+@@ -36,6 +37,9 @@
+             }
+         }
+     }
++    if started.elapsed().as_millis() > 800 {
++        CGEventTapEnable(*user_info.cast::<CFMachPortRef>(), true);
++    }
+     cg_event
+ }
+ 

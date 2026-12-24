@@ -1,0 +1,43 @@
+# Throwaway: rustdesk/rustdesk#17818, rdev grab around an event tap timeout. base = the pinned rdev,
+# pr29 = rustdesk-org/rdev#29, both = pr29 that also re-enables after TapDisabledByUserInput.
+name: e2e-17818-probe2
+on:
+  push:
+    branches: [e2e/i17818-probe]
+    paths: [e2e/PROBE2]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          set -eu
+          sw_vers; csrutil status || true
+          rustup toolchain install 1.81 --profile minimal >/dev/null 2>&1
+          clang -O1 -Wno-deprecated-declarations -framework ApplicationServices -framework Carbon -o ev e2e/ev.c
+          clang -O1 -Wno-deprecated-declarations -framework ApplicationServices -framework Carbon -o sem e2e/sem.c
+          git clone -q https://github.com/rustdesk-org/rdev rdev-src
+          cd rdev-src; git fetch -q origin pull/29/head
+          b() { (cd ../e2e/victim && cargo +1.81 build -q --release 2>/dev/null && cp target/release/victim ../../victim-$1); shasum -a 256 ../victim-$1; }
+          git checkout -q 1b0c85cbb4c197df2d4c4aa9f8d45732d4c2c1a9; b pr29
+          patch -s -p1 < ../e2e/early.patch; git diff | cat; test -n "$(git diff)"; b early
+      - name: Tap cleanup after the run loop stops
+        run: mkdir -p out && clang -Wno-deprecated-declarations -framework ApplicationServices -o ex e2e/exit.c && ./ex | tee out/exit.txt
+      - name: Scenarios
+        run: python3 -I e2e/run2.py out | tee out/report.txt
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: probe2-${{ matrix.os }}
+          path: out
+          retention-days: 3

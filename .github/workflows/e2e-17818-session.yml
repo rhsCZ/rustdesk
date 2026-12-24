@@ -1,0 +1,89 @@
+# Throwaway: rustdesk/rustdesk#17818, real macOS controller -> X11 Linux peers that run elsewhere.
+# Their address and passwords arrive RSA-encrypted per run; results leave encrypted too.
+name: e2e-17818-session
+on:
+  push:
+    branches: [e2e/i17818-probe]
+    paths: [e2e/session/RUN]
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+  BR: e2e/i17818-probe
+jobs:
+  ctl:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - name: Controllers
+        run: |
+          set -eu
+          sw_vers; csrutil status || true
+          BUILD_RUN=$(sed -n 1p e2e/session/RUN)
+          mkdir -p "$RUNNER_TEMP/rd" "$RUNNER_TEMP/k" "$RUNNER_TEMP/up"
+          get() { # tag sha name
+            gh release download "$1" -R rustdesk/rustdesk -p 'rustdesk-1.5.5-aarch64.dmg' -O "$RUNNER_TEMP/$3.dmg"
+            echo "$2  $RUNNER_TEMP/$3.dmg" | shasum -a 256 -c -
+            mkdir -p "$RUNNER_TEMP/mnt" "$RUNNER_TEMP/rd/$3"
+            hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/mnt" "$RUNNER_TEMP/$3.dmg" >/dev/null
+            ditto "$RUNNER_TEMP/mnt/RustDesk.app" "$RUNNER_TEMP/rd/$3/RustDesk.app"; hdiutil detach "$RUNNER_TEMP/mnt" >/dev/null
+          }
+          get 1.5.5 9ba7e31579d205f8e45aa2701f476f0bd42800f816a98167adec51202c98eb0a v155
+          get nightly 87de5605e64ea5503ef6993c720e1e5fb5a3ab2f057a60dbbfe67bbf4276a7ae nightly
+          gh run download "$BUILD_RUN" -R "$GITHUB_REPOSITORY" -n rustdesk-macos-aarch64-pr29 -D "$RUNNER_TEMP/fix"
+          mkdir -p "$RUNNER_TEMP/rd/pr29"; ditto -x -k "$RUNNER_TEMP/fix/RustDesk.app.zip" "$RUNNER_TEMP/rd/pr29"
+          for v in v155 nightly pr29; do
+            xattr -cr "$RUNNER_TEMP/rd/$v/RustDesk.app"
+            f=$(find "$RUNNER_TEMP/rd/$v" -name 'liblibrustdesk.dylib' | head -1); shasum -a 256 "$f"
+            strings -a "$f" | grep -oE 'rdev-[0-9a-f]+/[0-9a-f]{7}' | sort | uniq -c
+            strings -a "$f" | grep -oE 'macOS event tap disabled by timeout; (capture|requested)[a-z -]*' | sort | uniq -c
+          done
+          clang -O1 -Wno-deprecated-declarations -framework ApplicationServices -framework Carbon -o ev e2e/ev.c
+          swiftc -O e2e/session/geom.swift -o geom
+      - name: Key for the peer secret
+        run: |
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$RUNNER_TEMP/k/key.pem" 2>/dev/null
+          mkdir -p pub && openssl pkey -in "$RUNNER_TEMP/k/key.pem" -pubout -out pub/pub.pem
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pub
+          path: pub/pub.pem
+          retention-days: 2
+      - name: Wait for the peer secret
+        run: |
+          f="e2e/session/secret-$GITHUB_RUN_ID.b64"; k="$RUNNER_TEMP/k"
+          for i in $(seq 1 180); do
+            if gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=$BR" --jq .content 2>/dev/null | tr -d '\n' | base64 -d > "$k/s.b64" && test -s "$k/s.b64"; then break; fi
+            sleep 10
+          done
+          test -s "$k/s.b64"
+          base64 -d < "$k/s.b64" | openssl pkeyutl -decrypt -inkey "$k/key.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 > "$k/s.txt"
+          test "$(wc -l < "$k/s.txt" | tr -d ' ')" = 3
+          tr ' ' '\n' < "$k/s.txt" | while read -r w; do echo "::add-mask::$w"; done
+          echo "$(sed -n 1p "$k/s.txt") peer-a.test peer-b.test" | sudo tee -a /etc/hosts >/dev/null
+          for p in $(sed -n '2,3p' "$k/s.txt" | cut -d' ' -f1); do nc -z -G 10 peer-a.test "$p" && echo reachable; done
+      - name: Sessions
+        run: |
+          R="$RUNNER_TEMP/rd"
+          python3 -I e2e/session/session.py "$RUNNER_TEMP/k/s.txt" "$RUNNER_TEMP/out" "v155=$R/v155/RustDesk.app" "nightly=$R/nightly/RustDesk.app" "pr29=$R/pr29/RustDesk.app"
+      - name: Encrypt the results
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"; rm -f k/s.txt k/s.b64; mkdir -p out up && tar czf out.tgz out
+          K=$(openssl rand -hex 32); IV=$(openssl rand -hex 16)
+          openssl enc -aes-256-cbc -K "$K" -iv "$IV" -in out.tgz -out up/out.enc
+          printf '%s\n%s\n' "$K" "$IV" | openssl pkeyutl -encrypt -pubin -inkey "$GITHUB_WORKSPACE/e2e/session/me.pub.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 | base64 > up/out.key
+          rm -f out.tgz; ls -la up
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: out
+          path: ${{ runner.temp }}/up/
+          retention-days: 2
