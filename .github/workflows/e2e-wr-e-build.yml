@@ -1,0 +1,96 @@
+# Throwaway: Linux library builds of one master commit, with the WebRTC fork as pinned (base) and with one local
+# patch to it (fix). Nothing is signed or published; the libraries leave encrypted.
+name: wr-e build
+
+on:
+  push:
+    branches: [e2e/wr-e-runner]
+    paths: [e2e/wr-e/BUILD]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [base, fix]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          ref: 024d2def16a17e120197edcfcf7d0a4df330b253
+          submodules: recursive
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          path: harness
+
+      - name: Restore bridge files from the master CI run
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: bridge-artifact
+          path: ./
+          run-id: 51287508827
+          github-token: ${{ github.token }}
+
+      - name: Build dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends build-essential clang libclang-dev cmake nasm pkg-config git curl ca-certificates \
+            libgtk-3-dev libxdo-dev libpulse-dev libasound2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libva-dev libvdpau-dev \
+            libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxfixes-dev libxrandr-dev libxtst-dev \
+            libvpx-dev libyuv-dev libopus-dev libaom-dev libpam0g-dev libdbus-1-dev libssl-dev
+
+      - uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
+        with:
+          toolchain: "1.75"
+
+      - name: Patch
+        if: matrix.v == 'fix'
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/rustdesk-org/webrtc "$RUNNER_TEMP/wr"
+          cd "$RUNNER_TEMP/wr"
+          git checkout -q e4e17990ea8342192d7164d3a8cadc48ef083d5b
+          git apply "$GITHUB_WORKSPACE/harness/e2e/wr-e/fix-lib-only.patch"
+          git diff --stat
+          cd "$GITHUB_WORKSPACE"
+          for kv in webrtc:webrtc webrtc-util:util webrtc-sctp:sctp; do
+            sed -i -E "s#^${kv%%:*} = \{ git = \"https://github.com/rustdesk-org/webrtc\", rev = \"[0-9a-f]+\" \}#${kv%%:*} = { path = \"$RUNNER_TEMP/wr/${kv##*:}\" }#" Cargo.toml
+          done
+          test "$(grep -c "path = \"$RUNNER_TEMP/wr/" Cargo.toml)" = 3
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pc"
+          printf 'prefix=/usr\nlibdir=${prefix}/lib/x86_64-linux-gnu\nincludedir=${prefix}/include\nName: libyuv\nDescription: libyuv\nVersion: 0\nLibs: -L${libdir} -lyuv\nCflags: -I${includedir}\n' > "$RUNNER_TEMP/pc/libyuv.pc"
+          export PKG_CONFIG_PATH="$RUNNER_TEMP/pc" CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_INCREMENTAL=0
+          locked=--locked; [ "${{ matrix.v }}" = fix ] && locked=
+          cargo +1.75 build $locked --lib --release --features flutter,unix-file-copy-paste,linux-pkg-config 2>&1 | grep -v "^\s*Compiling\|Downloaded\|Downloading" | tail -40
+          ls -la target/release/liblibrustdesk.so
+          grep -A2 '^name = "webrtc-sctp"' Cargo.lock | cut -c1-90 || true
+
+      - name: Seal
+        run: |
+          set -euo pipefail
+          mkdir out sealed
+          cp target/release/liblibrustdesk.so out/librustdesk-${{ matrix.v }}.so
+          sha256sum out/*.so | cut -c1-16
+          tar -czf r.tgz -C out .
+          k=$(openssl rand -hex 32); iv=$(openssl rand -hex 16)
+          openssl enc -aes-256-cbc -K "$k" -iv "$iv" -in r.tgz -out sealed/results.tgz.enc
+          printf '%s\n%s\n' "$k" "$iv" | openssl pkeyutl -encrypt -pubin -inkey harness/e2e/wr-e/me.pub.pem -pkeyopt rsa_padding_mode:oaep \
+            -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 -out sealed/key.enc
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lib-${{ matrix.v }}
+          path: sealed
+          retention-days: 1
