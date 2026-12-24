@@ -1,0 +1,72 @@
+# Throwaway: the released 1.5.5 build, host and controller on this runner, one session over WebRTC, while the system
+# clock is set back in small steps. Only the rendezvous server is elsewhere; its address and key arrive encrypted and
+# the logs leave encrypted. Nothing is signed or published.
+name: wr-e clock step (windows)
+
+on:
+  push:
+    branches: [e2e/wr-e-runner]
+    paths: [e2e/wr-e/RUNWIN]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  OLD_MSI: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.msi
+  OLD_MSI_SHA256: ce62a2b8a9071c295eb7a8661854005caeca502a27d99fee377ebc5e775efa8b
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Key for the secret
+        run: bash e2e/wr-e/secret.sh keygen "$(cygpath -u "$RUNNER_TEMP")/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-windows
+          path: ${{ runner.temp }}/s/pub.pem
+          retention-days: 1
+
+      - name: Release package
+        run: |
+          T="$(cygpath -u "$RUNNER_TEMP")"
+          curl -fsSL -o "$T/old.msi" "$OLD_MSI"
+          echo "$OLD_MSI_SHA256  $T/old.msi" | sha256sum -c -
+
+      - name: Wait for the secret
+        run: |
+          S="$(cygpath -u "$RUNNER_TEMP")/s"
+          bash e2e/wr-e/secret.sh wait "$S" windows
+          while IFS= read -r l; do l=$(printf %s "$l" | tr -d '\r'); [ -n "$l" ] && echo "::add-mask::$l"; done < "$S/secret.txt"
+
+      - name: Session
+        run: |
+          S="$(cygpath -u "$RUNNER_TEMP")/s/secret.txt"
+          export RD_SERVER_IP="$(sed -n 1p "$S" | tr -d '\r')" RD_SERVER_KEY="$(sed -n 2p "$S" | tr -d '\r')"
+          export RD_MSI="$(cygpath -w "$(cygpath -u "$RUNNER_TEMP")/old.msi")"
+          powershell -NoProfile -ExecutionPolicy Bypass -File e2e/wr-e/win.ps1
+
+      - name: Seal
+        if: always()
+        run: |
+          T="$(cygpath -u "$RUNNER_TEMP")"
+          mkdir -p "$T/out"
+          bash e2e/wr-e/secret.sh seal "$T/out" "$T/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-windows
+          path: ${{ runner.temp }}/sealed
+          retention-days: 1
