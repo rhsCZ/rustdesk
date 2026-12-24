@@ -1,0 +1,14 @@
+[package]
+name = "victim"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+rdev = { path = "../../rdev-src" }
+log = "0.4"
+dispatch = "0.2"
+
+[profile.release]
+debug = false
+
+[workspace]
