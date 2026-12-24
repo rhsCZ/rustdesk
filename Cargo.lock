@@ -6746,7 +6746,7 @@ dependencies = [
 [[package]]
 name = "rdev"
 version = "0.5.0-2"
-source = "git+https://github.com/rustdesk-org/rdev#bfb285414f04be94a98063e645c334a9966758ea"
+source = "git+https://github.com/fufesou/rdev?rev=1b0c85cbb4c197df2d4c4aa9f8d45732d4c2c1a9#1b0c85cbb4c197df2d4c4aa9f8d45732d4c2c1a9"
 dependencies = [
  "cocoa 0.24.1",
  "core-foundation 0.9.4",
