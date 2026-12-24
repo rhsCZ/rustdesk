@@ -25,7 +25,7 @@ sleep 1
 X $HOST "/work/e2e/lg.sh mark m0"; X $CTL "/work/e2e/lg.sh mark m0"
 XD $HOST "cd \$HOME && exec env $FH $(app $V) --server >> \$HOME/logs/server.log 2>&1"
 sleep ${SRVWAIT:-5}
-XD $CTL "cd \$HOME && exec env $FC $(app $V) --connect $ID --password $PW >> \$HOME/logs/ctl.log 2>&1"
+XD $CTL "cd \$HOME && exec env $FC $(app ${CV:-$V}) --connect $ID --password $PW >> \$HOME/logs/ctl.log 2>&1"
 video=0; for i in $(seq 60); do [ "$(X $CTL "/work/e2e/lg.sh new m0 'Received first video frame'" | wc -l)" -gt 0 ] && { video=1; break; }; sleep 0.5; done
 TR=$(X $CTL "/work/e2e/lg.sh new m0 'used to establish [A-Za-z0-9/ ]* connection'" | tail -n 1 | grep -o 'establish [A-Za-z0-9/ ]* connection' | sed 's/establish //; s/ connection//; s/ /_/g')
 sleep $HOLD
@@ -66,6 +66,6 @@ X $CTL "pkill -9 -x rustdesk; true" 2>/dev/null
 if [ -n "$REALCLOCK" ]; then case $STEP in noft|0) ;; *) sudo date -u -s "@$(python3 -c "import time; print('%.3f' % (time.time() - ($STEP)))")" > /dev/null;; esac; fi
 sum=$(python3 $D/e2e/post.py $RUN $T1 $SIDE $STEP $SCREEN $POST $PSH 2>&1 | redact)
 ( flock 9
-  echo "tag=$TAG build=$V transport=${TR:-none} path=\"${NETEM:-lan}\" side=$SIDE step=$STEP screen=$SCREEN video=$video ctl_procs_end=$PROCS ft_skew=$FTCHK" >> $D/run/results.txt
+  echo "tag=$TAG build=$V${CV:+/ctl=$CV} transport=${TR:-none} path=\"${NETEM:-lan}\" side=$SIDE step=$STEP screen=$SCREEN video=$video ctl_procs_end=$PROCS ft_skew=$FTCHK" >> $D/run/results.txt
   echo "$sum" | sed 's/^/   /' >> $D/run/results.txt ) 9>$D/run/.lock
 echo "tag=$TAG transport=${TR:-none} video=$video procs=$PROCS skew=$FTCHK"; echo "$sum" | sed 's/^/   /'
