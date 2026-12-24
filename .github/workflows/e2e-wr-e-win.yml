@@ -55,7 +55,7 @@ jobs:
           S="$(cygpath -u "$RUNNER_TEMP")/s/secret.txt"
           export RD_SERVER_IP="$(sed -n 1p "$S" | tr -d '\r')" RD_SERVER_KEY="$(sed -n 2p "$S" | tr -d '\r')"
           export RD_MSI="$(cygpath -w "$(cygpath -u "$RUNNER_TEMP")/old.msi")"
-          powershell -NoProfile -ExecutionPolicy Bypass -File e2e/wr-e/win.ps1
+          powershell -NoProfile -ExecutionPolicy Bypass -File "e2e/wr-e/$(sed -n 2p e2e/wr-e/RUNWIN | tr -d '\r')"
 
       - name: Seal
         if: always()
