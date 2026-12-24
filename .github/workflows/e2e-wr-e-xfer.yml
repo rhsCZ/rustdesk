@@ -1,0 +1,88 @@
+# Throwaway: file transfers with one commit built with and without a library change. Both peers run in containers on this runner
+# with a fixed delay between them; only the rendezvous server is elsewhere. Its address and key arrive encrypted and the
+# results leave encrypted (see e2e/wr-e/secret.sh). Nothing is signed or published.
+name: wr-e transfers
+
+on:
+  push:
+    branches: [e2e/wr-e-runner]
+    paths: [e2e/wr-e/RUN3]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  OLD_DEB: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.deb
+  OLD_DEB_SHA256: 351ad84e10042e061170287ef5332c9fd8d2c8a41596441ea1fefbc452f4f26f
+  NEW_DEB: https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-x86_64.deb
+
+jobs:
+  linux3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Key for the secret
+        run: bash e2e/wr-e/secret.sh keygen "$RUNNER_TEMP/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-linux3
+          path: ${{ runner.temp }}/s/pub.pem
+          retention-days: 1
+
+      - name: Builds
+        run: |
+          set -euo pipefail
+          uname -r; nproc
+          W="$RUNNER_TEMP/w"; mkdir -p "$W/app-r155" "$W/app-m"
+          curl -fsSL -o "$W/old.deb" "$OLD_DEB"
+          echo "$OLD_DEB_SHA256  $W/old.deb" | sha256sum -c -
+          curl -fsSL -o "$W/new.deb" "$NEW_DEB"
+          sha256sum "$W/new.deb" | cut -c1-16
+          dpkg-deb -x "$W/old.deb" "$W/app-r155"
+          dpkg-deb -x "$W/new.deb" "$W/app-m"
+          gh run download 51287508827 -R "$GITHUB_REPOSITORY" -n rustdesk-1.5.5-x86_64.deb -D "$W/ci"
+          gh run download 51518178434 -R "$GITHUB_REPOSITORY" -n lib-base -D "$W/lb"
+          gh run download 51518178434 -R "$GITHUB_REPOSITORY" -n lib-fix -D "$W/lf"
+          mkdir -p "$W/app-base"; dpkg-deb -x "$(find "$W/ci" -name '*.deb' | head -1)" "$W/app-base"
+          sha256sum "$W"/app-*/usr/share/rustdesk/lib/librustdesk.so | cut -c1-16
+
+      - name: Wait for the secret
+        run: |
+          set -euo pipefail
+          S="$RUNNER_TEMP/s"; W="$RUNNER_TEMP/w"
+          bash e2e/wr-e/secret.sh wait "$S" linux3
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$S/secret.txt"
+          cp -a "$W/app-base" "$W/app-fix"
+          for v in base fix; do
+            mkdir -p "$S-$v" "$W/l$v-out"; cp "$S/priv.pem" "$S-$v/priv.pem"
+            bash e2e/wr-e/secret.sh wait "$S-$v" "linux3-k$v"
+            while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$S-$v/secret.txt"
+            d="$W/lb"; [ $v = fix ] && d="$W/lf"
+            openssl enc -d -aes-256-cbc -K "$(sed -n 1p "$S-$v/secret.txt")" -iv "$(sed -n 2p "$S-$v/secret.txt")" -in "$d/results.tgz.enc" | tar -xz -C "$W/l$v-out"
+            rm -f "$W/app-$v/usr/share/rustdesk/lib/librustdesk.so"
+            cp "$W/l$v-out/librustdesk-$v.so" "$W/app-$v/usr/share/rustdesk/lib/librustdesk.so"
+          done
+          sha256sum "$W"/app-*/usr/share/rustdesk/lib/librustdesk.so | cut -c1-16
+
+      - name: Sessions
+        run: bash e2e/wr-e/h/job3.sh "$RUNNER_TEMP/s/secret.txt" "$RUNNER_TEMP/w" "$RUNNER_TEMP/out"
+
+      - name: Seal
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          bash e2e/wr-e/secret.sh seal "$RUNNER_TEMP/out" "$RUNNER_TEMP/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-linux3
+          path: ${{ runner.temp }}/sealed
+          retention-days: 1
