@@ -7,6 +7,7 @@ use std::{io::{BufRead, Write}, sync::atomic::{AtomicU64, Ordering::SeqCst}, tim
 extern "C" { fn CFRunLoopRun(); }
 
 static CB_STALL: AtomicU64 = AtomicU64::new(0);
+static CB_SLOW: AtomicU64 = AtomicU64::new(0);
 
 fn out(s: &str) {
     let t = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).unwrap().as_millis();
@@ -27,6 +28,8 @@ fn spawn_grab() {
         rdev::set_is_main_thread(false);
         out("GRAB start");
         let r = rdev::grab(|e: Event| {
+            let ms = CB_SLOW.load(SeqCst);
+            if ms > 0 { std::thread::sleep(Duration::from_millis(ms)); }
             match e.event_type {
                 EventType::KeyPress(k) => {
                     out(&format!("DOWN {} {:?}", e.platform_code, k));
@@ -58,6 +61,7 @@ fn main() {
                     std::thread::sleep(Duration::from_millis(n));
                     out("MAIN resumed");
                 }),
+                "cbslow" => CB_SLOW.store(n, SeqCst),
                 "cbstall" => CB_STALL.store(n, SeqCst),
                 "exit" => out(&format!("EXIT {:?} grabbed={}", rdev::exit_grab(), rdev::is_grabbed())),
                 "grab" => spawn_grab(),

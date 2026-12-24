@@ -1,0 +1,18 @@
+--- a/src/macos/grab.rs
++++ b/src/macos/grab.rs
+@@ -10,6 +10,7 @@
+ extern "C" {
+     // core-foundation-sys 0.8.3 does not expose this function.
+     fn CFMachPortInvalidate(port: CFMachPortRef);
++    fn CGEventSourceFlagsState(state: i32) -> u64;
+ }
+ 
+ static mut GLOBAL_CALLBACK: Option<Box<dyn FnMut(Event) -> Option<Event>>> = None;
+@@ -24,6 +25,7 @@
+         // Only the grab run loop calls us, and it invalidates the tap before returning.
+         let tap = *user_info.cast::<CFMachPortRef>();
+         CGEventTapEnable(tap, true);
++        LAST_FLAGS = core_graphics::event::CGEventFlags::from_bits_truncate(CGEventSourceFlagsState(0));
+         log::warn!("macOS event tap disabled by timeout; requested re-enable, pending key-up events may be lost");
+         return cg_event;
+     }
