@@ -1,0 +1,289 @@
+# Throwaway: the Intel macOS build of the MCP branch, made with the steps of flutter-build.yml, then
+# its start modes against master's Intel nightly and `open -a` while `--mcp` runs. Nothing is signed
+# or published; the artifact expires after 3 days.
+name: e2e MCP Intel build
+
+on:
+  push:
+    branches: [e2e/mcp-stdio]
+    paths: [e2e/mcp/BUILD-intel]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SCITER_RUST_VERSION: "1.75"
+  RUST_VERSION: "1.75"
+  MAC_RUST_VERSION: "1.81"
+  LLVM_VERSION: "15.0.6"
+  FLUTTER_VERSION: "3.24.5"
+  FLUTTER_MACOS_ARM_VERSION: "3.44.9"
+  VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+  VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
+  VERSION: "1.5.5"
+
+jobs:
+  bridge:
+    uses: ./.github/workflows/bridge.yml
+    with:
+      use-cache: true
+
+  macos_intel:
+    name: ${{ matrix.job.target }}
+    runs-on: ${{ matrix.job.os }}
+    needs: bridge
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        job:
+          - {
+              target: x86_64-apple-darwin,
+              os: macos-26-intel, #macos-latest or macos-14 use M1 now, https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners#:~:text=14%20GB-,macos%2Dlatest%20or%20macos%2D14,-The%20macos%2Dlatestlabel
+              extra-build-args: "",
+              extra-cargo-features: "",
+              arch: x86_64,
+              vcpkg-triplet: x64-osx,
+            }
+    steps:
+      - name: Export GitHub Actions cache environment variables
+        if: ${{ true }}
+        uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
+        with:
+          script: |
+            core.exportVariable('ACTIONS_CACHE_URL', process.env.ACTIONS_CACHE_URL || '');
+            core.exportVariable('ACTIONS_RUNTIME_TOKEN', process.env.ACTIONS_RUNTIME_TOKEN || '');
+
+      - name: Checkout source code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Install build runtime
+        run: |
+          # No `llvm`: bindgen loads Xcode's libclang first, and Homebrew has no Intel bottles,
+          # so `brew install llvm` builds LLVM from source and times out the x86_64 job.
+          brew install create-dmg
+          # pkg-config is handled in a separate step, because it may be already installed by `macos-latest`(14.7.1) runner
+          if command -v pkg-config &>/dev/null; then
+              echo "pkg-config is already installed"
+          else
+              brew install pkg-config
+          fi
+
+      - name: Install NASM
+        run: |
+          # Install NASM 2.16.x from official release.
+          # Do NOT use `brew install nasm` which installs NASM 3.x.
+          # NASM 3.x is a complete rewrite with incompatible CLI options and removed features.
+          # aom and other multimedia libraries require NASM 2.x for x86/x86_64 assembly.
+          wget https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/macosx/nasm-2.16.03-macosx.zip
+          echo "0d29bcd8a5fc617333f4549c7c1f93d1866a4a0915c40359e0a8585bb1a5aa75  nasm-2.16.03-macosx.zip" | shasum -a 256 -c -
+          unzip nasm-2.16.03-macosx.zip
+          sudo cp nasm-2.16.03/nasm /usr/local/bin/nasm
+          nasm --version
+
+      - name: Install flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: "stable"
+          flutter-version: ${{ matrix.job.arch == 'aarch64' && env.FLUTTER_MACOS_ARM_VERSION || env.FLUTTER_VERSION }}
+
+      - name: Keep CocoaPods for Flutter 3.44 (arm64)
+        # 3.44 turns on Swift Package Manager by default, which would migrate Runner.xcodeproj and
+        # move some plugins off CocoaPods; every plugin still ships a podspec.
+        if: ${{ matrix.job.arch == 'aarch64' }}
+        run: flutter config --no-enable-swift-package-manager
+
+      - name: Patch flutter
+        # Flutter 3.44 (arm64) already has this dropdown fix.
+        if: ${{ matrix.job.arch == 'x86_64' }}
+        run: |
+          cd $(dirname $(dirname $(which flutter)))
+          if [[ "3.24.5" == ${{env.FLUTTER_VERSION}} ]]; then
+            git apply ${{ github.workspace }}/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff
+          fi
+
+      - name: Workaround for flutter issue
+        shell: bash
+        run: |
+          cd "$(dirname "$(which flutter)")"
+          # https://github.com/flutter/flutter/issues/133533
+          sed -i -e 's/_setFramesEnabledState(false);/\/\/_setFramesEnabledState(false);/g' ../packages/flutter/lib/src/scheduler/binding.dart
+          grep -n '_setFramesEnabledState(false);' ../packages/flutter/lib/src/scheduler/binding.dart
+
+      - name: Patch RustDesk sources for Flutter 3.44 (arm64)
+        # The script uses GNU `sed -i`, which macOS's BSD sed rejects.
+        if: ${{ matrix.job.arch == 'aarch64' }}
+        shell: bash
+        run: |
+          brew install gnu-sed
+          export PATH="$(brew --prefix gnu-sed)/libexec/gnubin:$PATH"
+          bash .github/patches/apply_flutter_3.44_source_patches.sh
+
+      - name: Get Flutter packages (lockfile enforced)
+        working-directory: flutter
+        run: flutter pub get --enforce-lockfile
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
+        with:
+          toolchain: ${{ env.MAC_RUST_VERSION }}
+          targets: ${{ matrix.job.target }}
+          components: "rustfmt"
+
+      - name: Restore bridge files
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          # arm64's *.freezed.dart must match the freezed it resolves under Flutter 3.44.
+          name: ${{ matrix.job.arch == 'aarch64' && 'bridge-artifact-flutter-3.44' || 'bridge-artifact' }}
+          path: ./
+
+      - name: Setup vcpkg with Github Actions binary cache
+        uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
+        with:
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
+          doNotCache: false
+
+      - name: Restore vcpkg binary cache
+        id: vcpkg-cache
+        if: ${{ true }}
+        uses: ./.github/actions/vcpkg-cache-restore
+        with:
+          name: ${{ matrix.job.target }}
+
+      - name: Install vcpkg dependencies
+        env:
+          VCPKG_BINARY_SOURCES: ${{ steps.vcpkg-cache.outputs.binary-sources || 'clear' }}
+        run: |
+          if ! $VCPKG_ROOT/vcpkg \
+            install \
+            --x-install-root="$VCPKG_ROOT/installed"; then
+            find "${VCPKG_ROOT}/" -name "*.log" | while read -r _1; do
+              echo "$_1:"
+              echo "======"
+              cat "$_1"
+              echo "======"
+              echo ""
+            done
+            exit 1
+          fi
+          head -n 100 "${VCPKG_ROOT}/buildtrees/ffmpeg/build-${{ matrix.job.vcpkg-triplet }}-rel-out.log" || true
+
+      - name: Save vcpkg binary cache
+        if: ${{ false }}
+        uses: ./.github/actions/vcpkg-cache-save
+        with:
+          name: ${{ matrix.job.target }}
+
+      - name: Show version information (Rust, cargo, Clang)
+        shell: bash
+        run: |
+          clang --version || true
+          rustup -V
+          rustup toolchain list
+          rustup default
+          cargo -V
+          rustc -V
+
+      - name: Build rustdesk
+        run: |
+          if [ "${{ matrix.job.target }}" = "aarch64-apple-darwin" ]; then
+            MIN_MACOS_VERSION="12.3"
+            sed -i -e "s/MACOSX_DEPLOYMENT_TARGET\=[0-9]*.[0-9]*/MACOSX_DEPLOYMENT_TARGET=${MIN_MACOS_VERSION}/" build.py
+            sed -i -e "s/platform :osx, '.*'/platform :osx, '${MIN_MACOS_VERSION}'/" flutter/macos/Podfile
+            sed -i -e "s/osx_minimum_system_version = \"[0-9]*.[0-9]*\"/osx_minimum_system_version = \"${MIN_MACOS_VERSION}\"/" Cargo.toml
+            sed -i -e "s/MACOSX_DEPLOYMENT_TARGET = [0-9]*.[0-9]*;/MACOSX_DEPLOYMENT_TARGET = ${MIN_MACOS_VERSION};/" flutter/macos/Runner.xcodeproj/project.pbxproj
+            echo "MACOSX_DEPLOYMENT_TARGET=${MIN_MACOS_VERSION}" >> "$GITHUB_ENV"
+          fi
+          ./build.py --flutter --hwcodec --unix-file-copy-paste ${{ matrix.job.extra-build-args }}
+
+      - name: Pack the app
+        run: |
+          file ./flutter/build/macos/Build/Products/Release/RustDesk.app/Contents/MacOS/RustDesk
+          # ditto keeps the bundle's symlinks, which upload-artifact would flatten.
+          ditto -c -k --keepParent ./flutter/build/macos/Build/Products/Release/RustDesk.app RustDesk.app.zip
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: rustdesk-macos-x86_64
+          path: RustDesk.app.zip
+          retention-days: 3
+
+
+  checks:
+    needs: macos_intel
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: rustdesk-macos-x86_64
+          path: ${{ runner.temp }}/pr
+      - name: Start modes
+        run: |
+          set +e; set +o pipefail; set -u
+          sw_vers
+          T="$RUNNER_TEMP"
+          mkdir -p "$T/pr/app" "$T/nightly/app"
+          ditto -x -k "$T/pr/RustDesk.app.zip" "$T/pr/app"
+          curl -fsSL -o "$T/n.dmg" https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-x86_64.dmg
+          hdiutil attach -nobrowse -mountpoint "$T/nm" "$T/n.dmg" > /dev/null
+          ditto "$T/nm/RustDesk.app" "$T/nightly/app/RustDesk.app"
+          for b in pr nightly; do
+            xattr -cr "$T/$b/app/RustDesk.app"
+            echo "$b binary $(shasum -a 256 "$T/$b/app/RustDesk.app/Contents/MacOS/RustDesk" | cut -c1-16)"
+          done
+          C="$HOME/Library/Preferences/com.carriez.RustDesk"; mkdir -p "$C"
+          printf "[options]\ncustom-rendezvous-server = '127.0.0.1'\nenable-lan-discovery = 'N'\n" > "$C/RustDesk2.toml"
+          P="RustDesk.app/Contents/MacOS/RustDesk"
+          apps() { lsappinfo list | grep -c 'bundleID="com.carriez.rustdesk"'; }
+          k() { pkill -9 -f "$P" 2>/dev/null; sleep 4; }
+          n() { pgrep -f "$1" | wc -l | tr -d ' '; }
+          smoke() {
+            b=$1; app="$T/$b/app/RustDesk.app"; exe="$app/Contents/MacOS/RustDesk"; o="$T/$b.txt"; : > "$o"
+            k
+            perl -e 'alarm 40; exec @ARGV' "$exe" --version > "$T/out" 2>/dev/null; c=$?
+            echo "--version: exit $c, prints $(head -1 "$T/out" | tr -cd '0-9.' | cut -c1-12)" >> "$o"
+            k
+            perl -e 'alarm 40; exec @ARGV' "$exe" --get-id > "$T/out" 2>/dev/null; c=$?
+            echo "--get-id: exit $c, prints $(tail -1 "$T/out" | tr -cd '0-9' | wc -c | tr -d ' ') digits" >> "$o"
+            for a in --tray --server --cm; do
+              k
+              "$exe" $a > /dev/null 2>&1 &
+              sleep 12
+              echo "$a: processes started with it $(n "$P $a\$"), still alive after 12 s" >> "$o"
+            done
+            k
+            open -a "$app"; c1=$?; sleep 15
+            g1=$(n "$P\$"); r1=$(apps)
+            open -a "$app"; c2=$?; sleep 6
+            echo "open -a: exit $c1, window processes $g1, registered apps $r1; open -a again: exit $c2, window processes $(n "$P\$"), registered apps $(apps)" >> "$o"
+            k
+            "$exe" > /dev/null 2>&1 &
+            sleep 15
+            echo "run the binary without arguments: window processes $(n "$P\$"), registered apps $(apps)" >> "$o"
+            k
+            sed "s/^/SMOKE $b | /" "$o"
+          }
+          file "$T/pr/app/RustDesk.app/Contents/MacOS/RustDesk" | sed 's/.*: //'; uname -m
+          # `open -a` while `rustdesk --mcp` runs, and what `--mcp` does on its own.
+          mcp_round() {
+            n=$1; app="$T/pr/app/RustDesk.app"; exe="$app/Contents/MacOS/RustDesk"
+            k
+            before=$(apps)
+            ( printf '{"jsonrpc":"2.0","id":1,"method":"ping"}\n'; sleep 60 ) | "$exe" --mcp > "$T/mcp.out" 2>/dev/null &
+            sleep 10
+            reg=$(apps)
+            perl -e 'alarm 90; exec @ARGV' open -a "$app" 2> "$T/open.err"; code=$?
+            sleep 20
+            echo "MCP round $n | apps registered before $before, with --mcp running $reg, after open $(apps) | open -a exit $code $(tr '\n' ' ' < "$T/open.err" | cut -c1-140)| RustDesk window processes $(n "$P\$"), --mcp processes $(n "$P --mcp") | --mcp answered: $(head -c 60 "$T/mcp.out")"
+          }
+          mcp_round 1; mcp_round 2; mcp_round 3
+          k
+          printf '{"jsonrpc":"2.0","id":1,"method":"ping"}\n' | perl -e 'alarm 40; exec @ARGV' "$T/pr/app/RustDesk.app/Contents/MacOS/RustDesk" --mcp > "$T/mcp.out" 2>/dev/null; echo "MCP alone | exit $? when stdin closes | answered: $(head -c 60 "$T/mcp.out")"
+          smoke pr; smoke nightly; smoke pr; smoke nightly
+          if diff "$T/pr.txt" "$T/nightly.txt" > "$T/d.txt"; then echo "COMPARE: every line is the same for the PR build and the nightly"; else echo "COMPARE: differences"; cat "$T/d.txt"; fi
+          exit 0
