@@ -1,0 +1,71 @@
+# Throwaway: what a step of the system clock does to a running session. Both peers run in containers on this runner
+# with a fixed delay between them; only the rendezvous server is elsewhere. Its address and key arrive encrypted and the
+# results leave encrypted (see e2e/wr-e/secret.sh). Nothing is signed or published.
+name: wr-e clock step
+
+on:
+  push:
+    branches: [e2e/wr-e-runner]
+    paths: [e2e/wr-e/RUN]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  OLD_DEB: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.deb
+  OLD_DEB_SHA256: 351ad84e10042e061170287ef5332c9fd8d2c8a41596441ea1fefbc452f4f26f
+  NEW_DEB: https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-x86_64.deb
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Key for the secret
+        run: bash e2e/wr-e/secret.sh keygen "$RUNNER_TEMP/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-linux
+          path: ${{ runner.temp }}/s/pub.pem
+          retention-days: 1
+
+      - name: Builds
+        run: |
+          set -euo pipefail
+          uname -r; nproc
+          W="$RUNNER_TEMP/w"; mkdir -p "$W/app-r155" "$W/app-m"
+          curl -fsSL -o "$W/old.deb" "$OLD_DEB"
+          echo "$OLD_DEB_SHA256  $W/old.deb" | sha256sum -c -
+          curl -fsSL -o "$W/new.deb" "$NEW_DEB"
+          sha256sum "$W/new.deb" | cut -c1-16
+          dpkg-deb -x "$W/old.deb" "$W/app-r155"
+          dpkg-deb -x "$W/new.deb" "$W/app-m"
+          sha256sum "$W"/app-*/usr/share/rustdesk/lib/librustdesk.so | cut -c1-16
+
+      - name: Wait for the secret
+        run: |
+          bash e2e/wr-e/secret.sh wait "$RUNNER_TEMP/s" linux
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$RUNNER_TEMP/s/secret.txt"
+
+      - name: Sessions
+        run: ROUNDS=$(sed -n 2p e2e/wr-e/RUN) BUILDS="$(sed -n 3p e2e/wr-e/RUN)" bash e2e/wr-e/h/job.sh "$RUNNER_TEMP/s/secret.txt" "$RUNNER_TEMP/w" "$RUNNER_TEMP/out"
+
+      - name: Seal
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          bash e2e/wr-e/secret.sh seal "$RUNNER_TEMP/out" "$RUNNER_TEMP/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-linux
+          path: ${{ runner.temp }}/sealed
+          retention-days: 1
