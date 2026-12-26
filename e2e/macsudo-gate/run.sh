@@ -3,7 +3,7 @@
 # plain sudo, which keeps the caller's HOME, in four states of the root service.
 #   base: the nightly build of master.
 #   pr:   master with PR #17600 applied, built in this workflow. The CLI process keeps no copy of
-#         what the process behind the main IPC stores, when HOME belongs to another user.
+#         what the process behind the main IPC stores, when it would store into that user's profile.
 # States: no service with the app open, no service before the first launch, no service with a
 # changed ID, the service installed, the documentation's macOS deployment script followed by the
 # service install, the service installed and then removed as the app's "Stop service" does, and a
@@ -379,7 +379,7 @@ get_id_no_peer() {
 }
 
 installed() {
-  local out id0 id1 upw rpw
+  local out id0 id1 upw rpw t0
   step "[$V] service installed"
   reset_all
   write_user_prefs
@@ -393,9 +393,11 @@ installed() {
   sleep 5
   say "[$V] 5 s later            : user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | sync errors logged: $(sync_errors)"
 
+  t0=$("$PY" -c 'import time; print(time.time())')
   out=$(cli --option whitelist 127.0.0.9 2>&1 | clean)
+  t0=$("$PY" -c "import time; print('%.2f' % (time.time() - $t0))")
   sleep 5
-  say "[$V] --option whitelist   : output=[$out] | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | server holds:$(holds)"
+  say "[$V] --option whitelist   : output=[$out] in $t0 s | user file:$(opts_of "$USER_PREFS") | root file:$(opts_of "$ROOT_PREFS") | $(owners) | server holds:$(holds)"
 
   upw=$(pw_of "$USER_PREFS")
   rpw=$(pw_of "$ROOT_PREFS")
@@ -824,7 +826,7 @@ sudo_h() {
 # An administrator other than the user at the console: the caller's HOME is another profile, with
 # its own ID and options, owned by uid 599.
 other_caller() {
-  local h p out cmd
+  local h p out cmd n
   step "[$V] the caller is not the user whose RustDesk answers"
   reset_all
   write_user_prefs "$CUSTOM_ID"
@@ -845,6 +847,20 @@ other_caller() {
     say "[$V] $cmd: output=[$out] | the caller's files: $(sudo sh -c "cd '$p' && /usr/bin/stat -f '%N=%u:%Lp' RustDesk.toml RustDesk2.toml" | tr '\n' ' ') whitelist=[$(sudo sed -n "s/^whitelist = ['\"]\(.*\)['\"]$/\1/p" "$p/RustDesk2.toml")] | console user's: $(owners)"
     sudo rm -rf "$h"
   done
+  # Two commands in a row, as in a deployment script: the second must reach the server set by the first.
+  h=$(mktemp -d "$WORK/other.XXXXXX")
+  p="$h/Library/Preferences/com.carriez.RustDesk"
+  mkdir -p "$p"
+  echo "id = '123454321'" >"$p/RustDesk.toml"
+  printf "[options]\nwhitelist = '127.0.0.77'\n" >"$p/RustDesk2.toml"
+  chmod 600 "$p"/*.toml
+  sudo chown -R 599 "$h"
+  sudo env HOME="$h" "$BIN" --config "$CFG" >/dev/null 2>&1
+  sleep 2
+  n=$(mock_lines)
+  out=$(sudo env HOME="$h" "$BIN" --assign --token "$TOKEN" --user_name e2e 2>&1 | clean)
+  say "[$V] --config, then --assign: output=[$out] | $(mock_report "$n") | the caller's files: $(sudo sh -c "cd '$p' && /usr/bin/stat -f '%N=%u:%Lp' RustDesk.toml RustDesk2.toml" | tr '\n' ' ') | console user's file:$(opts_of "$USER_PREFS") | $(owners)"
+  sudo rm -rf "$h"
   save_logs "other-$V"
 }
 
