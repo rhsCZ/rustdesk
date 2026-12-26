@@ -1,0 +1,149 @@
+# Throwaway: one master commit built with the WebRTC fork at two revisions, then sessions and 256 MiB transfers between
+# two peers in containers on one runner, builds alternating. Only the rendezvous server is elsewhere; its address and
+# key arrive encrypted and the results leave encrypted (see e2e/p4/secret.sh). Nothing is signed or published.
+name: p4 transfer comparison
+
+on:
+  push:
+    branches: [e2e/p4-runner]
+    paths: [e2e/p4/RUN]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  RD_REF: "1037c225a18fc903b8c1e4fd46cf2b5effaf16e2"
+  CI_RUN: "51957250595"
+  OLD_REV: "e4e17990ea8342192d7164d3a8cadc48ef083d5b"
+  BASE_REV: "4d90f48a4531dbb78a05709949c1377422c9b83f"
+  P4_REV: "bbd546b73ca190fbf7f03b4b62c693ace6fb2c54"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [base, p4]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ env.RD_REF }}
+          submodules: recursive
+
+      - name: Restore bridge files from the master CI run
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: bridge-artifact
+          path: ./
+          run-id: ${{ env.CI_RUN }}
+          github-token: ${{ github.token }}
+
+      - name: Build dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends build-essential clang libclang-dev cmake nasm pkg-config git curl ca-certificates \
+            libgtk-3-dev libxdo-dev libpulse-dev libasound2-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libva-dev libvdpau-dev \
+            libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxfixes-dev libxrandr-dev libxtst-dev \
+            libvpx-dev libyuv-dev libopus-dev libaom-dev libpam0g-dev libdbus-1-dev libssl-dev
+
+      - uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
+        with:
+          toolchain: "1.75"
+
+      - name: Pin the fork revision
+        run: |
+          set -euo pipefail
+          rev=$P4_REV; [ "${{ matrix.v }}" = base ] && rev=$BASE_REV
+          sed -i "s/$OLD_REV/$rev/g" Cargo.toml Cargo.lock
+          echo "Cargo.toml: $(grep -c "rev = \"$rev\"" Cargo.toml) lines, Cargo.lock: $(grep -c "$rev" Cargo.lock) entries, old left: $(cat Cargo.toml Cargo.lock | grep -c "$OLD_REV" || true)"
+          test "$(grep -c "rev = \"$rev\"" Cargo.toml)" = 3
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pc"
+          printf 'prefix=/usr\nlibdir=${prefix}/lib/x86_64-linux-gnu\nincludedir=${prefix}/include\nName: libyuv\nDescription: libyuv\nVersion: 0\nLibs: -L${libdir} -lyuv\nCflags: -I${includedir}\n' > "$RUNNER_TEMP/pc/libyuv.pc"
+          export PKG_CONFIG_PATH="$RUNNER_TEMP/pc" CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_INCREMENTAL=0
+          cargo +1.75 build --locked --lib --release --features flutter,unix-file-copy-paste,linux-pkg-config 2>&1 | grep -v "^\s*Compiling\|Downloaded\|Downloading" | tail -40
+          ls -la target/release/liblibrustdesk.so
+          grep -A2 '^name = "webrtc-sctp"' Cargo.lock | cut -c1-110 || true
+          mkdir out
+          cp target/release/liblibrustdesk.so out/librustdesk-${{ matrix.v }}.so
+          sha256sum out/*.so | cut -c1-16
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lib-${{ matrix.v }}
+          path: out
+          retention-days: 1
+
+  run:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Key for the secret
+        run: bash e2e/p4/secret.sh keygen "$RUNNER_TEMP/s"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pubkey-run
+          path: ${{ runner.temp }}/s/pub.pem
+          retention-days: 1
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: lib-base
+          path: ${{ runner.temp }}/w/lb
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: lib-p4
+          path: ${{ runner.temp }}/w/lp
+
+      - name: Builds
+        run: |
+          set -euo pipefail
+          uname -r; nproc
+          W="$RUNNER_TEMP/w"; mkdir -p "$W/app-base"
+          gh run download "$CI_RUN" -R "$GITHUB_REPOSITORY" -n rustdesk-1.5.5-x86_64.deb -D "$W/ci"
+          dpkg-deb -x "$(find "$W/ci" -name '*.deb' | head -1)" "$W/app-base"
+          cp -a "$W/app-base" "$W/app-p4"
+          rm -f "$W/app-base/usr/share/rustdesk/lib/librustdesk.so" "$W/app-p4/usr/share/rustdesk/lib/librustdesk.so"
+          cp "$W/lb/librustdesk-base.so" "$W/app-base/usr/share/rustdesk/lib/librustdesk.so"
+          cp "$W/lp/librustdesk-p4.so" "$W/app-p4/usr/share/rustdesk/lib/librustdesk.so"
+          sha256sum "$W"/app-*/usr/share/rustdesk/lib/librustdesk.so | cut -c1-16
+          test "$(sha256sum "$W"/app-*/usr/share/rustdesk/lib/librustdesk.so | cut -c1-64 | sort -u | wc -l)" = 2
+
+      - name: Wait for the secret
+        run: |
+          set -euo pipefail
+          S="$RUNNER_TEMP/s"
+          bash e2e/p4/secret.sh wait "$S" run
+          while IFS= read -r l; do [ -n "$l" ] && echo "::add-mask::$l"; done < "$S/secret.txt"
+
+      - name: Sessions and transfers
+        run: bash e2e/p4/h/job.sh "$RUNNER_TEMP/s/secret.txt" "$RUNNER_TEMP/w" "$RUNNER_TEMP/out"
+
+      - name: Seal
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          bash e2e/p4/secret.sh seal "$RUNNER_TEMP/out" "$RUNNER_TEMP/sealed"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: results-run
+          path: ${{ runner.temp }}/sealed
+          retention-days: 1

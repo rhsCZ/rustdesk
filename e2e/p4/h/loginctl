@@ -1,0 +1,35 @@
+#!/bin/sh
+if [ $# -eq 0 ] || [ "$1" = "list-sessions" ]; then
+  echo "SESSION  UID USER   SEAT  TTY"
+  echo "      2 1000 ubuntu seat0 tty2"
+  echo
+  echo "1 sessions listed."
+  exit 0
+fi
+props="Id=2
+User=1000
+Name=ubuntu
+Seat=seat0
+TTY=tty2
+Type=x11
+Class=user
+State=active
+Active=yes
+Remote=no
+Display=:99
+LockedHint=no
+Leader=1"
+want=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -p) shift; want="$want $1";;
+    --property=*) want="$want ${1#--property=}";;
+    -p*) want="$want ${1#-p}";;
+    --value) value=1;;
+  esac
+  shift
+done
+if [ -z "$want" ]; then echo "$props"; exit 0; fi
+for w in $want; do
+  echo "$props" | grep "^$w=" | { if [ -n "$value" ]; then sed "s/^[^=]*=//"; else cat; fi; }
+done
