@@ -188,6 +188,35 @@ def upload():
     print(f'upload: {r}, manager kept: {kept} | next sessions {b} | manager afterwards: {"there" if managers() else "gone"}', flush=True)
 
 
+def audio(rounds, gaps=(0, 0.01, 0.02, 0.03, 0.05, 0.08), load=0):
+    """Linux: does the new manager serve the audio socket, too? load = busy processes in the background."""
+    import subprocess, glob
+    busy = [subprocess.Popen([sys.executable, '-c', 'while True: pass']) for _ in range(load)]
+    path = glob.glob('/tmp/RustDesk-*')[0] + '/ipc_pa'
+    def served():
+        """Pids of the managers that listen on the socket file that is there now."""
+        out = subprocess.run(['ss', '-lxpH'], capture_output=True, text=True).stdout
+        return [int(p) for l in out.splitlines() if l.split()[4] == path for p in __import__('re').findall(r'pid=(\d+)', l)]
+    def reachable():
+        s = socket.socket(socket.AF_UNIX)
+        try: s.connect(path); return True
+        except OSError: return False
+        finally: s.close()
+    res = collections.Counter(); over = []
+    for _ in range(rounds):
+        for gap in gaps:
+            a = first('desktop'); old = set(managers()); a.close(); t = time.time(); time.sleep(gap)
+            b = Session('desktop', 'viewer-b'); both = 0
+            while time.time() - t < 6:
+                m = set(managers())
+                if m & old and m - old: both += 1
+                b.hold(0.05)
+            now = set(managers()); res[f'manager {"same" if now & old else "new" if now else "NO"}, audio socket {"answers" if now & set(served()) and reachable() else "MISSING"}'] += 1; over.append(both)
+            b.close()
+    for b in busy: b.kill()
+    print(f'audio, {load} busy processes | {dict(res)} | old and new manager seen at the same time in {sum(1 for x in over if x)} of {len(over)}', flush=True)
+
+
 if __name__ == '__main__':
     for call in sys.argv[1:]:
         try: eval(call)

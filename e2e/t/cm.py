@@ -124,7 +124,7 @@ def clip(rounds, gaps=(0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0), use=True, second
         for _ in range(rounds):
             try:
                 a = first(); got = copied(a) if use else None; old = set(managers()); a.close(); time.sleep(gap)
-                b = Conn(); b.log_in('desktop', 'viewer-b'); end = b.hold(4); early = set(managers()); end = end or b.hold(seconds - 4); now = set(managers()); total += 1
+                b = Conn(); b.log_in('desktop', 'viewer-b'); end = b.hold(4); early = set(managers()); end = end or (None if early else b.hold(seconds - 4)); now = set(managers()); total += 1
                 r = ('LOST: ' + end[0]) if end else ('stays, ' + ('same' if now & old else 'new' if now else 'NO') + ' manager')
                 if end: notes.add(f'ended {end[1]} s after the login, manager there after 4 s: {bool(early)}')
                 bad += bool(end) or not now

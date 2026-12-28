@@ -42,7 +42,7 @@ $ErrorActionPreference = 'Continue'
 if ($Part -eq 'pairs') {
   python e2e\t\stypes.py "pairs(4)" 2>&1 | Tee-Object "$out\pairs.txt"
 } elseif ($Part -eq 'clip') {
-  python e2e\t\cm.py "clip(4)" "clip(3, gaps=(0, 0.1, 0.2), use=False)" 2>&1 | Tee-Object "$out\clip.txt"
+  python e2e\t\cm.py "clip(10, gaps=(0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.5))" "clip(5, gaps=(0, 0.1, 0.2), use=False)" 2>&1 | Tee-Object "$out\clip.txt"
 } elseif ($Part -eq 'types') {
   python e2e\t\stypes.py "together()" "gone()" "upload()" 2>&1 | Tee-Object "$out\types.txt"
   Reconfigure 'password' ''

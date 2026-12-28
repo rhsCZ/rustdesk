@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [master]
+        variant: [master, fix]
         part: [clip]
         os: [windows-2022]
     env: { PLAT: x64, CAMERA: "1", OUT: out }
