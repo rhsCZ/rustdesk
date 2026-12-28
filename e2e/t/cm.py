@@ -93,6 +93,47 @@ def types_closed():
         b = Session('desktop', 'viewer-b'); e = b.hold(4); print(f'window closed, {k}: worked before: {ok}, session {"ended: " + end[0] + f" after {took} s" if end else "STAYS"}, manager gone {gone} s later; next session: {e or b.works()}', flush=True); b.close(); time.sleep(3)
 
 
+def copy(text):
+    """The user at the host copies some text."""
+    data = text.encode('utf-16-le') + b'\0\0'; k = ctypes.windll.kernel32
+    k.GlobalAlloc.restype = k.GlobalLock.restype = ctypes.c_void_p; k.GlobalLock.argtypes = k.GlobalUnlock.argtypes = [ctypes.c_void_p]; u.SetClipboardData.argtypes = [wt.UINT, ctypes.c_void_p]
+    h = k.GlobalAlloc(2, len(data)); ctypes.memmove(k.GlobalLock(h), data, len(data)); k.GlobalUnlock(h)
+    while not u.OpenClipboard(None): time.sleep(0.02)
+    u.EmptyClipboard(); u.SetClipboardData(13, h); u.CloseClipboard()
+
+
+def copied(c, seconds=10):
+    """Copies a new text on the host. True when the client gets it."""
+    import zstandard
+    text = 'copy-' + os.urandom(6).hex(); copy(text); until = time.time() + seconds
+    while time.time() < until:
+        try: m = c.recv(min(0.5, max(0.05, until - time.time())))
+        except TimeoutError: continue
+        k = m.WhichOneof('union')
+        for x in ([m.clipboard] if k == 'clipboard' else m.multi_clipboards.clipboards if k == 'multi_clipboards' else []):
+            d = zstandard.ZstdDecompressor().decompressobj().decompress(x.content) if x.compress else x.content
+            if text.encode() in d: return True
+    return False
+
+
+def clip(rounds, gaps=(0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0), use=True, seconds=32):
+    """The user at the host copies something during the first session. Then the client reconnects."""
+    total = bad = 0
+    for gap in gaps:
+        res = collections.Counter(); notes = set()
+        for _ in range(rounds):
+            try:
+                a = first(); got = copied(a) if use else None; old = set(managers()); a.close(); time.sleep(gap)
+                b = Conn(); b.log_in('desktop', 'viewer-b'); end = b.hold(4); early = set(managers()); end = end or b.hold(seconds - 4); now = set(managers()); total += 1
+                r = ('LOST: ' + end[0]) if end else ('stays, ' + ('same' if now & old else 'new' if now else 'NO') + ' manager')
+                if end: notes.add(f'ended {end[1]} s after the login, manager there after 4 s: {bool(early)}')
+                bad += bool(end) or not now
+                res[f'{r}; copy in the first session arrived: {got}' + ('' if end else f', in the second: {copied(b)}')] += 1; b.close()
+            except Exception as e: res[f'{type(e).__name__}: {e}'] += 1; time.sleep(3)
+        print(f'copied={use} gap {gap:.2f} s | {dict(res)} | {"; ".join(sorted(notes)[:4])}', flush=True)
+    print(f'TOTAL copied={use}: {bad} of {total} sessions lost or without a manager', flush=True)
+
+
 def refuse():
     """Needs approve-mode = click."""
     if wait(lambda: not managers(), 30) is None: print('   a connection manager is still running')

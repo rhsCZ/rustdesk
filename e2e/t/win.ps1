@@ -32,13 +32,17 @@ $p = Start-Process "$PWD\native\rustdesk.exe" -ArgumentList '--silent-install' -
 if (-not $p.WaitForExit(240000)) { 'silent install still running after 240 s' }
 WaitPort
 (New-Object -ComObject Shell.Application).MinimizeAll()
+if (Test-Path C:\vcam\start.exe) {
 Remove-Item C:\vcam\stop -ErrorAction SilentlyContinue
 $cam = Start-Process C:\vcam\start.exe -ArgumentList 'C:\vcam\stop', 'all' -PassThru -NoNewWindow -RedirectStandardOutput "$out\vcam.txt"
 Start-Sleep 6; "virtual camera: $(if ($cam.HasExited) { 'NOT RUNNING' } else { 'up' })"
+}
 $ErrorActionPreference = 'Continue'
 "=== $Part, $((Get-CimInstance Win32_OperatingSystem).Caption), installed service, librustdesk $((Get-FileHash "$env:ProgramFiles\RustDesk\librustdesk.dll").Hash.Substring(0,12))"
 if ($Part -eq 'pairs') {
   python e2e\t\stypes.py "pairs(4)" 2>&1 | Tee-Object "$out\pairs.txt"
+} elseif ($Part -eq 'clip') {
+  python e2e\t\cm.py "clip(4)" "clip(3, gaps=(0, 0.1, 0.2), use=False)" 2>&1 | Tee-Object "$out\clip.txt"
 } elseif ($Part -eq 'types') {
   python e2e\t\stypes.py "together()" "gone()" "upload()" 2>&1 | Tee-Object "$out\types.txt"
   Reconfigure 'password' ''
@@ -56,6 +60,6 @@ if ($Part -eq 'pairs') {
   python e2e\t\cm.py "two_factor()" "two_factor()" 2>&1 | Tee-Object "$out\2fa.txt"
 }
 "=== why the host closed connections"
-Get-ChildItem "$sysRoot\log" -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object { Select-String -LiteralPath $_.FullName -Pattern '(Connection closed|ipc to connection manager exit|PTY read error|panicked)[^,]*' } | ForEach-Object { $_.Matches[0].Value } | Group-Object | Sort-Object Count -Descending | Select-Object -First 15 | ForEach-Object { "$($_.Count) x $($_.Name)" }
+Get-ChildItem "$sysRoot\log" -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object { Select-String -LiteralPath $_.FullName -Pattern '(Connection closed|ipc to connection manager exit|Failed to start cm ipc|PTY read error|panicked)[^,]*' } | ForEach-Object { $_.Matches[0].Value } | Group-Object | Sort-Object Count -Descending | Select-Object -First 15 | ForEach-Object { "$($_.Count) x $($_.Name)" }
 Get-ChildItem "$sysRoot\log", "$env:APPDATA\RustDesk\log" -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName "$out\$($_.Directory.Name)-$($_.Name)" }
 exit 0
