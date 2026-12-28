@@ -1,0 +1,221 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 9c4424a..44f929a 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -39,6 +39,8 @@ chrono = "0.4"
+ libc = "0.2"
+ dlopen = "0.1"
+ toml = "0.7"
++# The version confy reads and writes the config files with; 0.7 formats them differently.
++toml_05 = { package = "toml", version = "0.5" }
+ uuid = { version = "1.16", features = ["v4"] }
+ # new sysinfo issue: https://github.com/rustdesk/rustdesk/pull/6330#issuecomment-2270871442
+ sysinfo = { git = "https://github.com/rustdesk-org/sysinfo", branch = "rlim_max" }
+diff --git a/src/config.rs b/src/config.rs
+index 3a84920..2fe9826 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -736,6 +736,12 @@ pub fn store_path<T: serde::Serialize>(path: PathBuf, cfg: T) -> crate::ResultTy
+     #[cfg(not(windows))]
+     {
+         use std::os::unix::fs::PermissionsExt;
++        #[cfg(any(target_os = "linux", target_os = "macos"))]
++        if let (Some(parent), Some(name)) = (path.parent(), path.file_name()) {
++            if let Some(dir) = crate::user_dir::UserDir::open(parent)? {
++                return Ok(dir.store(name, toml_05::to_string_pretty(&cfg)?.as_bytes())?);
++            }
++        }
+         Ok(confy::store_path_perms(
+             path,
+             cfg,
+@@ -982,6 +988,7 @@ impl Config {
+         {
+             let mut path = Self::get_home();
+             path.push(format!(".local/share/logs/{}", *APP_NAME.read().unwrap()));
++            crate::user_dir::UserDir::open(&path).ok();
+             std::fs::create_dir_all(&path).ok();
+             return path;
+         }
+@@ -3155,6 +3162,33 @@ mod tests {
+         test()
+     }
+ 
++    // Only a run as root covers the difference; for any other user both owners are its own.
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
++    #[test]
++    fn test_store_path_keeps_the_owner_of_the_directory() {
++        use std::os::unix::fs::{chown, MetadataExt};
++
++        let home = std::env::temp_dir().join(format!("hbb_common_owner_{}", std::process::id()));
++        fs::create_dir_all(&home).unwrap();
++        if unsafe { libc::geteuid() } == 0 {
++            chown(&home, Some(4321), Some(4321)).unwrap();
++        }
++        let owner = fs::metadata(&home).unwrap().uid();
++        let dir = home.join("config/app");
++        let file = dir.join("test.toml");
++        for value in ["first", "second"] {
++            let stored = HashMap::from([("key".to_owned(), value.to_owned())]);
++            store_path(file.clone(), &stored).unwrap();
++            assert_eq!(load_path::<HashMap<String, String>>(file.clone()), stored);
++        }
++        for path in [home.join("config"), dir.clone(), file.clone()] {
++            assert_eq!(fs::metadata(&path).unwrap().uid(), owner, "{path:?}");
++        }
++        assert_eq!(fs::metadata(&file).unwrap().mode() & 0o777, 0o600);
++        assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
++        fs::remove_dir_all(&home).unwrap();
++    }
++
+     #[test]
+     fn test_serialize() {
+         let cfg: Config = Default::default();
+diff --git a/src/lib.rs b/src/lib.rs
+index 5039545..89efcfa 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -58,6 +58,8 @@ pub use flexi_logger;
+ pub mod log_throttle;
+ pub mod rx_probe;
+ pub mod stream;
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++mod user_dir;
+ pub mod websocket;
+ #[cfg(feature = "webrtc")]
+ pub mod webrtc;
+@@ -451,6 +453,9 @@ pub fn init_log(_is_async: bool, _name: &str) -> Option<flexi_logger::LoggerHand
+             if !_name.is_empty() {
+                 path.push(_name);
+             }
++            // Otherwise the logger creates it, which leaves it root-owned in another user's home.
++            #[cfg(any(target_os = "linux", target_os = "macos"))]
++            user_dir::UserDir::open(&path).ok();
+             use flexi_logger::*;
+             if let Ok(x) = Logger::try_with_env_or_str("debug,reqwest=warn,hyper_util=warn,rustls=warn,webrtc-sctp=warn,webrtc=warn,webrtc_ice::agent::agent_internal=error,webrtc::peer_connection=error,smithay_client_toolkit=warn") {
+                 logger_holder = x
+diff --git a/src/user_dir.rs b/src/user_dir.rs
+new file mode 100644
+index 0000000..a4dbe7c
+--- /dev/null
++++ b/src/user_dir.rs
+@@ -0,0 +1,120 @@
++//! Keeps what root stores below another user's directory that user's own. macOS `sudo` and Linux
++//! `sudo -E` keep the caller's HOME, so root resolves the config and log directories there, and
++//! the user's own process can neither read a root-owned file nor write to a root-owned directory.
++
++use std::{
++    ffi::{CStr, CString, OsStr},
++    fs::{File, OpenOptions},
++    io::{self, Write},
++    os::unix::{
++        ffi::OsStrExt,
++        fs::{fchown, MetadataExt, OpenOptionsExt},
++        io::{AsRawFd, FromRawFd},
++    },
++    path::Path,
++};
++
++/// An open directory that belongs to a user other than root. Everything goes through its
++/// descriptor: the user can replace any part of the path meanwhile, and root must not hand over
++/// a file or directory created elsewhere.
++pub(crate) struct UserDir {
++    dir: File,
++    uid: u32,
++    gid: u32,
++}
++
++impl UserDir {
++    /// Opens `path` and creates what is missing of it for its user. `None` when this process is
++    /// not root, or the directory is root's.
++    pub(crate) fn open(path: &Path) -> io::Result<Option<Self>> {
++        if unsafe { libc::geteuid() } != 0 {
++            return Ok(None);
++        }
++        let mut missing = Vec::new();
++        let mut existing = path;
++        let dir = loop {
++            let opened = OpenOptions::new()
++                .read(true)
++                .custom_flags(libc::O_DIRECTORY)
++                .open(existing);
++            match opened {
++                Ok(dir) => break dir,
++                Err(err) if err.kind() == io::ErrorKind::NotFound => {
++                    let (Some(parent), Some(name)) = (existing.parent(), existing.file_name())
++                    else {
++                        return Ok(None);
++                    };
++                    missing.push(name);
++                    existing = parent;
++                }
++                Err(err) => return Err(err),
++            }
++        };
++        let meta = dir.metadata()?;
++        if meta.uid() == 0 {
++            return Ok(None);
++        }
++        let mut this = Self {
++            dir,
++            uid: meta.uid(),
++            gid: meta.gid(),
++        };
++        for name in missing.into_iter().rev() {
++            this.dir = this.create_dir(name)?;
++        }
++        Ok(Some(this))
++    }
++
++    /// Replaces the file `name` as a whole, readable by the user only.
++    pub(crate) fn store(&self, name: &OsStr, content: &[u8]) -> io::Result<()> {
++        let nanos = std::time::SystemTime::now()
++            .duration_since(std::time::UNIX_EPOCH)
++            .map_or(0, |x| x.as_nanos());
++        let mut tmp = name.as_bytes().to_vec();
++        tmp.extend(format!(".{}_{}", std::process::id(), nanos).as_bytes());
++        let (name, tmp) = (CString::new(name.as_bytes())?, CString::new(tmp)?);
++        let fd = self.dir.as_raw_fd();
++        let mut file = self.open_at(&tmp, libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL)?;
++        self.own(&file);
++        let result = file.write_all(content).and_then(|_| {
++            check(unsafe { libc::renameat(fd, tmp.as_ptr(), fd, name.as_ptr()) }).map(|_| ())
++        });
++        if result.is_err() {
++            unsafe { libc::unlinkat(fd, tmp.as_ptr(), 0) };
++        }
++        result
++    }
++
++    fn create_dir(&self, name: &OsStr) -> io::Result<File> {
++        let name = CString::new(name.as_bytes())?;
++        match check(unsafe { libc::mkdirat(self.dir.as_raw_fd(), name.as_ptr(), 0o777) }) {
++            Err(err) if err.kind() != io::ErrorKind::AlreadyExists => return Err(err),
++            _ => {}
++        }
++        let dir = self.open_at(&name, libc::O_RDONLY | libc::O_DIRECTORY)?;
++        self.own(&dir);
++        Ok(dir)
++    }
++
++    fn open_at(&self, name: &CStr, flags: libc::c_int) -> io::Result<File> {
++        let flags = flags | libc::O_NOFOLLOW | libc::O_CLOEXEC;
++        let mode: libc::c_uint = 0o600;
++        let fd = check(unsafe { libc::openat(self.dir.as_raw_fd(), name.as_ptr(), flags, mode) })?;
++        Ok(unsafe { File::from_raw_fd(fd) })
++    }
++
++    fn own(&self, file: &File) {
++        // Some file systems have a fixed owner and refuse this; the content still has to be stored.
++        if let Err(err) = fchown(file, Some(self.uid), Some(self.gid)) {
++            log::warn!("Failed to keep the owner of a stored file or directory: {err}");
++        }
++    }
++}
++
++fn check(result: libc::c_int) -> io::Result<libc::c_int> {
++    if result < 0 {
++        Err(io::Error::last_os_error())
++    } else {
++        Ok(result)
++    }
++}
