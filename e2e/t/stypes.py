@@ -135,9 +135,9 @@ def second(kind, old, seconds=5):
     b.close(); return r
 
 
-def pairs(rounds, gaps=(0, 0.02, 0.05), kinds=KINDS):
+def pairs(rounds, gaps=(0, 0.02, 0.05), kinds=KINDS, combos=None):
     """One session ends, the next one of another or the same type starts <gap> seconds later."""
-    combos = [(a, b) for a in kinds for b in kinds if 'desktop' in (a, b) or a == b]
+    combos = combos or [(a, b) for a in kinds for b in kinds if 'desktop' in (a, b) or a == b]
     total = bad = 0
     for a_kind, b_kind in combos:
         res = collections.Counter()
