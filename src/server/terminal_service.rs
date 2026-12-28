@@ -199,10 +199,14 @@ fn get_or_create_service(
     // Ensure cleanup task is running
     ensure_cleanup_task();
 
-    service.lock().unwrap().reset_status(is_persistent);
+    let current = {
+        let mut service = service.lock().unwrap();
+        service.reset_status(is_persistent);
+        service.output_reader.clone()
+    };
 
     // With the registry locked, so that the connection before does not remove the service now.
-    Ok(OutputReader::new(service))
+    Ok(OutputReader::new(service, current))
 }
 
 /// Remove a service from the global registry
@@ -218,8 +222,8 @@ fn remove_service(
         // Every other service would be locked while this one stops.
         drop(services);
         log::info!("Removed service: {}", service_id);
-        // Close all terminals in the service
-        let sessions = service.lock().unwrap().sessions.clone();
+        // Close all terminals in the service. An older connection can still hold the service.
+        let sessions = std::mem::take(&mut service.lock().unwrap().sessions);
         for (_, session) in sessions.iter() {
             let mut session = session.lock().unwrap();
             session.stop();
@@ -441,6 +445,26 @@ fn close_pty(pty_pair: portable_pty::PtyPair) -> bool {
     state.revents & POLLHUP == 0
 }
 
+/// Closes the PTY once the writer thread has ended. Linux does not end a blocked write to a PTY that
+/// nobody reads any more, so the input is discarded.
+#[cfg(target_os = "linux")]
+fn close_pty_after(writer_thread: thread::JoinHandle<()>, pty_pair: portable_pty::PtyPair) {
+    use hbb_common::libc::{close, ioctl, tcflush, O_NOCTTY, O_RDWR, TCIFLUSH, TIOCGPTPEER};
+    thread::spawn(move || {
+        let Some(fd) = pty_pair.master.as_raw_fd() else {
+            return;
+        };
+        let slave = unsafe { ioctl(fd, TIOCGPTPEER, O_RDWR | O_NOCTTY) };
+        if slave < 0 {
+            return;
+        }
+        while !writer_thread.is_finished() && unsafe { tcflush(slave, TCIFLUSH) } == 0 {
+            thread::sleep(Duration::from_millis(10));
+        }
+        unsafe { close(slave) };
+    });
+}
+
 pub fn new(
     service_id: String,
     is_persistent: bool,
@@ -469,10 +493,9 @@ struct OutputReader {
 }
 
 impl OutputReader {
-    fn new(service: Arc<Mutex<PersistentTerminalService>>) -> Self {
+    fn new(service: Arc<Mutex<PersistentTerminalService>>, current: Arc<AtomicU64>) -> Self {
         static LAST_ID: AtomicU64 = AtomicU64::new(0);
         let id = LAST_ID.fetch_add(1, Ordering::SeqCst) + 1;
-        let current = service.lock().unwrap().output_reader.clone();
         current.store(id, Ordering::SeqCst);
         Self {
             service,
@@ -488,23 +511,20 @@ impl OutputReader {
 
 impl Drop for OutputReader {
     fn drop(&mut self) {
-        // 0 is "nobody". Fails when a newer connection has taken over, which still uses the terminals.
-        let was_current = self
-            .current
-            .compare_exchange(self.id, 0, Ordering::SeqCst, Ordering::SeqCst)
-            .is_ok();
         // Clean up non-persistent service. Not at the end of `run`, which is never called for a
-        // connection that ends at once.
-        if was_current {
-            let service = self.service.lock().unwrap();
-            let (service_id, is_persistent) = (service.service_id.clone(), service.is_persistent);
-            drop(service);
-            if !is_persistent {
-                remove_service(&service_id, |service| {
-                    Arc::ptr_eq(service, &self.service) && self.current.load(Ordering::SeqCst) == 0
-                });
-            }
+        // connection that ends at once. A newer connection that has taken over still uses it.
+        let service = self.service.lock().unwrap();
+        let (service_id, is_persistent) = (service.service_id.clone(), service.is_persistent);
+        drop(service);
+        if !is_persistent {
+            remove_service(&service_id, |service| {
+                Arc::ptr_eq(service, &self.service) && self.is_current()
+            });
         }
+        // 0 is "nobody". Fails when a newer connection has taken over, which then stays.
+        let _ = self
+            .current
+            .compare_exchange(self.id, 0, Ordering::SeqCst, Ordering::SeqCst);
     }
 }
 
@@ -855,6 +875,8 @@ pub struct TerminalSession {
     exiting: Arc<AtomicBool>,
     // Thread handles
     reader_thread: Option<thread::JoinHandle<()>>,
+    #[cfg(target_os = "linux")]
+    writer_thread: Option<thread::JoinHandle<()>>,
     output_buffer: OutputBuffer,
     title: String,
     pid: u32,
@@ -885,6 +907,8 @@ impl TerminalSession {
             output_rx: None,
             exiting: Arc::new(AtomicBool::new(false)),
             reader_thread: None,
+            #[cfg(target_os = "linux")]
+            writer_thread: None,
             output_buffer: OutputBuffer::new(),
             title: format!("Terminal {}", terminal_id),
             pid: 0,
@@ -995,7 +1019,13 @@ impl TerminalSession {
         //    We can also call the drop method first. https://github.com/rustdesk-org/wezterm/blob/80174f8009f41565f0fa8c66dab90d4f9211ae16/pty/src/unix.rs#L352
         // 3. macOS
         //    No stuck cases have been found so far, more testing is needed.
-        #[cfg(any(target_os = "windows", target_os = "linux"))]
+        #[cfg(target_os = "linux")]
+        if let (Some(writer_thread), Some(pty_pair)) =
+            (self.writer_thread.take(), self.pty_pair.take())
+        {
+            close_pty_after(writer_thread, pty_pair);
+        }
+        #[cfg(target_os = "windows")]
         {
             self.pty_pair = None;
         }
@@ -1372,7 +1402,7 @@ impl TerminalServiceProxy {
 
         // Spawn writer thread
         let terminal_id = open.terminal_id;
-        thread::spawn(move || {
+        let _writer_thread = thread::spawn(move || {
             let mut writer = writer;
             while let Ok(data) = input_rx.recv() {
                 if let Err(e) = writer.write_all(&data) {
@@ -1471,6 +1501,10 @@ impl TerminalServiceProxy {
         session.input_tx = Some(input_tx);
         session.output_rx = Some(output_rx);
         session.reader_thread = Some(reader_thread);
+        #[cfg(target_os = "linux")]
+        {
+            session.writer_thread = Some(_writer_thread);
+        }
         session.state = SessionState::Active {
             pending_buffer: None,
             sigwinch: SigwinchPhase::Idle,
