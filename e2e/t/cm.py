@@ -82,6 +82,17 @@ def user_closes():
     ends('Disconnect clicked', lambda: click(150, 459))
 
 
+def types_closed():
+    """The user closes the manager's window: the session of each type ends and the manager goes away."""
+    from stypes import Session, KINDS
+    for k in KINDS:
+        if wait(lambda: not managers(), 40) is None: print('   a connection manager is still running', flush=True)
+        a = Session(k, 'viewer-a'); wait(managers, 15); a.hold(5); ok = a.works(); h = window()[0]; u.ShowWindow(h, 9); time.sleep(1); t = time.time()
+        u.PostMessageW(h, 0x10, 0, 0); end = a.hold(12); took = round(time.time() - t, 2)
+        gone = wait(lambda: not managers(), 20); a.close()
+        b = Session('desktop', 'viewer-b'); e = b.hold(4); print(f'window closed, {k}: worked before: {ok}, session {"ended: " + end[0] + f" after {took} s" if end else "STAYS"}, manager gone {gone} s later; next session: {e or b.works()}', flush=True); b.close(); time.sleep(3)
+
+
 def refuse():
     """Needs approve-mode = click."""
     if wait(lambda: not managers(), 30) is None: print('   a connection manager is still running')

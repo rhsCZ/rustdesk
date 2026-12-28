@@ -50,7 +50,7 @@ class Conn:
     def send(self, msg):
         self.sock.sendall(enc(msg.SerializeToString()))
 
-    def log_in(self, kind='desktop', my_id='e2eprobe'):
+    def log_in(self, kind='desktop', my_id='e2eprobe', port=0):
         while True:
             msg = self.recv(20)
             if msg.WhichOneof('union') == 'hash':
@@ -62,7 +62,11 @@ class Conn:
             option=pb.OptionMessage(supported_decoding=pb.SupportedDecoding(ability_vp8=1, prefer=pb.SupportedDecoding.VP8),
                                     disable_audio=pb.OptionMessage.Yes))
         if kind == 'file':
-            lr.file_transfer.dir = ''
+            lr.file_transfer.SetInParent()
+        elif kind == 'camera':
+            lr.view_camera.SetInParent()
+        elif kind == 'forward':
+            lr.port_forward.host = '127.0.0.1'; lr.port_forward.port = port
         self.send(pb.Message(login_request=lr))
         while True:
             msg = self.recv(40)

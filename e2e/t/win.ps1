@@ -9,7 +9,7 @@ function Configure([string]$approve, [string]$twofa) {
   foreach ($cfg in "$sysRoot\config", "$env:APPDATA\RustDesk\config") {
     New-Item -ItemType Directory -Force $cfg | Out-Null
     [IO.File]::WriteAllText("$cfg\RustDesk.toml", "password = '$env:RD_PW'`n", $utf8)
-    $o = "[options]`ndirect-server = 'Y'`ncustom-rendezvous-server = '127.0.0.1'`nverification-method = 'use-permanent-password'`napprove-mode = '$approve'`nenable-lan-discovery = 'N'`n"
+    $o = "[options]`ndirect-server = 'Y'`ncustom-rendezvous-server = '127.0.0.1'`nverification-method = 'use-permanent-password'`napprove-mode = '$approve'`nenable-lan-discovery = 'N'`nenable-camera = 'Y'`nenable-terminal = 'Y'`nenable-file-transfer = 'Y'`nenable-tunnel = 'Y'`n"
     if ($twofa) { $o += "2fa = '$twofa'`n" }
     [IO.File]::WriteAllText("$cfg\RustDesk2.toml", $o, $utf8)
   }
@@ -32,9 +32,19 @@ $p = Start-Process "$PWD\native\rustdesk.exe" -ArgumentList '--silent-install' -
 if (-not $p.WaitForExit(240000)) { 'silent install still running after 240 s' }
 WaitPort
 (New-Object -ComObject Shell.Application).MinimizeAll()
+Remove-Item C:\vcam\stop -ErrorAction SilentlyContinue
+$cam = Start-Process C:\vcam\start.exe -ArgumentList 'C:\vcam\stop', 'all' -PassThru -NoNewWindow -RedirectStandardOutput "$out\vcam.txt"
+Start-Sleep 6; "virtual camera: $(if ($cam.HasExited) { 'NOT RUNNING' } else { 'up' })"
 $ErrorActionPreference = 'Continue'
 "=== $Part, $((Get-CimInstance Win32_OperatingSystem).Caption), installed service, librustdesk $((Get-FileHash "$env:ProgramFiles\RustDesk\librustdesk.dll").Hash.Substring(0,12))"
-if ($Part -eq 'term') {
+if ($Part -eq 'pairs') {
+  python e2e\t\stypes.py "pairs(4)" 2>&1 | Tee-Object "$out\pairs.txt"
+} elseif ($Part -eq 'types') {
+  python e2e\t\stypes.py "together()" "gone()" "upload()" 2>&1 | Tee-Object "$out\types.txt"
+  Reconfigure 'password' ''
+  python e2e\t\cm.py "types_closed()" 2>&1 | Tee-Object "$out\closed.txt"
+  python e2e\t\stypes.py "chain(300)" 2>&1 | Tee-Object "$out\chain.txt"
+} elseif ($Part -eq 'term') {
   python e2e\t\cases.py "exits()" "exit_codes(10)" "half('leave')" "half('kill')" "half('vanish')" "loss(5)" "loss(1, n=60000, rate=512*1024, rcvbuf=8192, label='client reads 512 KiB/s')" "reconnect(3)" "reconnect(1, 'kill')" "wedge('kill')" "wedge('leave')" "wedge('vanish')" "interrupt()" "ctrlc()" "takeover()" "reopen()" "flood_close()" "background()" "held()" 2>&1 | Tee-Object "$out\term.txt"
 } elseif ($Part -eq 'chain') {
   python e2e\t\cm.py "user_closes()" "chain(300)" 2>&1 | Tee-Object "$out\cm.txt"

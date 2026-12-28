@@ -1,8 +1,8 @@
-# Throwaway: terminal and connection manager fixes on macOS. "master" is the nightly of the same commit.
+# Throwaway: every type of session through the connection manager on macOS, against the nightly of master.
 name: e2e unix
 on:
   push:
-    branches: [e2e/term-next-17870]
+    branches: [e2e/cm-types-17883]
     paths: [e2e/t/RUNUNIX]
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          ref: b5af78deea7bee2e2781c32c4f14b2d75ac9bb08
           persist-credentials: false
           submodules: recursive
 
@@ -107,21 +108,28 @@ jobs:
           path: RustDesk.app.zip
           retention-days: 3
 
-  fix:
-    name: ${{ matrix.part }} fix
+  run:
+    name: ${{ matrix.variant }}, ${{ matrix.part }}
     needs: build
     runs-on: macos-15
-    timeout-minutes: 100
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        part: [term]
+        variant: [master, fix]
+        part: [pairs, types]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with: { persist-credentials: false }
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        if: matrix.variant == 'fix'
         with: { name: macos-fix, path: dl }
-      - run: mkdir app; ditto -x -k dl/RustDesk.app.zip app; ls app
+      - name: App
+        run: |
+          mkdir app; if [ "${{ matrix.variant }}" = fix ]; then ditto -x -k dl/RustDesk.app.zip app; else
+          curl -fsSL -o n.dmg https://github.com/rustdesk/rustdesk/releases/download/nightly/rustdesk-1.5.5-aarch64.dmg
+          echo "14456c71eb9abc71eb61ea53d191a440ad8751b8a452df3978396d24d50546fe  n.dmg" | shasum -a 256 -c -
+          hdiutil attach -nobrowse -readonly -mountpoint "$PWD/mnt" n.dmg > /dev/null; ditto mnt/RustDesk.app app/RustDesk.app; hdiutil detach mnt > /dev/null; fi; ls app
       - name: Python
         run: |
           python3 -m venv pv; PY=$PWD/pv/bin/python
@@ -134,4 +142,4 @@ jobs:
         run: rm -rf res; bash e2e/t/pack.sh
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
-        with: { name: "results-mac-fix-${{ matrix.part }}", path: res, retention-days: 2 }
+        with: { name: "results-mac-${{ matrix.variant }}-${{ matrix.part }}", path: res, retention-days: 2 }
