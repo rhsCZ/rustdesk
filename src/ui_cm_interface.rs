@@ -2105,10 +2105,17 @@ mod tests {
             }
         })
         .await?;
-        assert!(
-            Endpoint::connect(&endpoint).await.is_err(),
-            "the next session needs another manager"
-        );
+        // The next session needs another manager. Windows closes the pipe a moment after the answer.
+        let t0 = std::time::Instant::now();
+        let mut n = 0;
+        time::timeout(time::Duration::from_secs(10), async {
+            while Endpoint::connect(&endpoint).await.is_ok() {
+                n += 1;
+                time::sleep(time::Duration::from_millis(1)).await;
+            }
+        })
+        .await?;
+        println!("GAP connects {n}, last one refused after {} ms", t0.elapsed().as_millis());
         #[cfg(unix)]
         fs::remove_file(endpoint)?;
         Ok(())

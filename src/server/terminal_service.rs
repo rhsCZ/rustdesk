@@ -441,28 +441,13 @@ fn close_pty(pty_pair: portable_pty::PtyPair) -> bool {
         events: 0,
         revents: 0,
     };
-    unsafe { poll(&mut state, 1, 0) };
+    if unsafe { poll(&mut state, 1, 0) } < 0 {
+        log::warn!(
+            "Failed to poll the PTY: {}",
+            std::io::Error::last_os_error()
+        );
+    }
     state.revents & POLLHUP == 0
-}
-
-/// Closes the PTY once the writer thread has ended. Linux does not end a blocked write to a PTY that
-/// nobody reads any more, so the input is discarded.
-#[cfg(target_os = "linux")]
-fn close_pty_after(writer_thread: thread::JoinHandle<()>, pty_pair: portable_pty::PtyPair) {
-    use hbb_common::libc::{close, ioctl, tcflush, O_NOCTTY, O_RDWR, TCIFLUSH, TIOCGPTPEER};
-    thread::spawn(move || {
-        let Some(fd) = pty_pair.master.as_raw_fd() else {
-            return;
-        };
-        let slave = unsafe { ioctl(fd, TIOCGPTPEER, O_RDWR | O_NOCTTY) };
-        if slave < 0 {
-            return;
-        }
-        while !writer_thread.is_finished() && unsafe { tcflush(slave, TCIFLUSH) } == 0 {
-            thread::sleep(Duration::from_millis(10));
-        }
-        unsafe { close(slave) };
-    });
 }
 
 pub fn new(
@@ -875,8 +860,6 @@ pub struct TerminalSession {
     exiting: Arc<AtomicBool>,
     // Thread handles
     reader_thread: Option<thread::JoinHandle<()>>,
-    #[cfg(target_os = "linux")]
-    writer_thread: Option<thread::JoinHandle<()>>,
     output_buffer: OutputBuffer,
     title: String,
     pid: u32,
@@ -907,8 +890,6 @@ impl TerminalSession {
             output_rx: None,
             exiting: Arc::new(AtomicBool::new(false)),
             reader_thread: None,
-            #[cfg(target_os = "linux")]
-            writer_thread: None,
             output_buffer: OutputBuffer::new(),
             title: format!("Terminal {}", terminal_id),
             pid: 0,
@@ -1019,13 +1000,7 @@ impl TerminalSession {
         //    We can also call the drop method first. https://github.com/rustdesk-org/wezterm/blob/80174f8009f41565f0fa8c66dab90d4f9211ae16/pty/src/unix.rs#L352
         // 3. macOS
         //    No stuck cases have been found so far, more testing is needed.
-        #[cfg(target_os = "linux")]
-        if let (Some(writer_thread), Some(pty_pair)) =
-            (self.writer_thread.take(), self.pty_pair.take())
-        {
-            close_pty_after(writer_thread, pty_pair);
-        }
-        #[cfg(target_os = "windows")]
+        #[cfg(any(target_os = "windows", target_os = "linux"))]
         {
             self.pty_pair = None;
         }
@@ -1402,7 +1377,7 @@ impl TerminalServiceProxy {
 
         // Spawn writer thread
         let terminal_id = open.terminal_id;
-        let _writer_thread = thread::spawn(move || {
+        thread::spawn(move || {
             let mut writer = writer;
             while let Ok(data) = input_rx.recv() {
                 if let Err(e) = writer.write_all(&data) {
@@ -1501,10 +1476,6 @@ impl TerminalServiceProxy {
         session.input_tx = Some(input_tx);
         session.output_rx = Some(output_rx);
         session.reader_thread = Some(reader_thread);
-        #[cfg(target_os = "linux")]
-        {
-            session.writer_thread = Some(_writer_thread);
-        }
         session.state = SessionState::Active {
             pending_buffer: None,
             sigwinch: SigwinchPhase::Idle,

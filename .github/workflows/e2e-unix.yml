@@ -3,7 +3,7 @@ name: e2e unix
 on:
   push:
     branches: [e2e/term-next-17870]
-    paths: [e2e/t/RUN]
+    paths: [e2e/t/RUNUNIX]
 permissions:
   contents: read
   actions: read
