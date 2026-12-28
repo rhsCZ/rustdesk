@@ -39,7 +39,7 @@ const MAX_SIGWINCH_PHASE_ATTEMPTS: u8 = 3; // Max attempts per SIGWINCH phase be
 /// Output waiting in the connection above which the terminals are not read, so that a program
 /// printing faster than the link waits instead of filling the memory.
 const MAX_UNSENT_BYTES: usize = 64 * 1024;
-/// Rounds in which a terminal is still read when only one of the two ends that close it has come:
+/// Rounds in which a terminal is still read when only one of the two ends that close it can come:
 /// on Linux a background job can keep the output open after the shell exited.
 const EXIT_DRAIN_ROUNDS: u8 = 10;
 
@@ -422,6 +422,24 @@ pub fn get_service_name(source: VideoSource, idx: usize) -> String {
     format!("{}{}", source.service_name_prefix(), idx)
 }
 
+/// Whether a job that the shell has left keeps the terminal open, once it is closed here.
+#[cfg(target_os = "linux")]
+fn is_open_elsewhere(pty_pair: portable_pty::PtyPair) -> bool {
+    use hbb_common::libc::{poll, pollfd, POLLHUP};
+    let portable_pty::PtyPair { slave, master } = pty_pair;
+    drop(slave);
+    let Some(fd) = master.as_raw_fd() else {
+        return true;
+    };
+    let mut state = pollfd {
+        fd,
+        events: 0,
+        revents: 0,
+    };
+    unsafe { poll(&mut state, 1, 0) };
+    state.revents & POLLHUP == 0
+}
+
 pub fn new(
     service_id: String,
     is_persistent: bool,
@@ -494,10 +512,16 @@ fn run(sp: TerminalService, service_id: String, reader: Option<&OutputReader>) -
     }
 
     // Clean up non-persistent service when loop exits
-    // A newer connection that has taken over still uses the terminals.
-    remove_service(&service_id, |service| {
-        !service.is_persistent && reader.map_or(true, |r| r.is_current())
-    });
+    if let Some(service) = get_service(&service_id) {
+        let should_remove = !service.lock().unwrap().is_persistent;
+        if should_remove {
+            // A newer connection that has taken over still uses the terminals.
+            remove_service(&service_id, |service| {
+                let current = service.output_reader.load(Ordering::SeqCst);
+                !service.is_persistent && (current == 0 || reader.is_some_and(|r| r.id == current))
+            });
+        }
+    }
 
     Ok(())
 }
@@ -831,7 +855,7 @@ pub struct TerminalSession {
     cols: u16,
     // Track if we've already sent the closed message
     closed_message_sent: bool,
-    // Counts down from `EXIT_DRAIN_ROUNDS` when the shell exited or the output ended, but not both
+    // Counts down from `EXIT_DRAIN_ROUNDS`
     exit_drain_rounds: Option<u8>,
     // Session state machine for reconnection handling
     state: SessionState,
@@ -1990,16 +2014,22 @@ impl TerminalServiceProxy {
                     let exited = session.exit_code().is_some();
                     if exited {
                         // On Linux and Windows the output does not end while the PTY is open here.
-                        // On a thread: Windows closes it only after the last output is read.
                         if let Some(pty_pair) = session.pty_pair.take() {
+                            // macOS and Windows end the output of the jobs that are left, too.
+                            #[cfg(target_os = "linux")]
+                            if is_open_elsewhere(pty_pair) {
+                                session.exit_drain_rounds = Some(EXIT_DRAIN_ROUNDS);
+                            }
+                            // On a thread: Windows closes it only after the last output is read.
+                            #[cfg(not(target_os = "linux"))]
                             thread::spawn(move || drop(pty_pair));
                         }
+                    } else if output_ended {
+                        session.exit_drain_rounds.get_or_insert(EXIT_DRAIN_ROUNDS);
                     }
                     should_send_closed = output_ended && exited;
-                    // macOS and Windows end the output of the jobs that are left, too.
-                    if output_ended != exited && (output_ended || cfg!(target_os = "linux")) {
-                        let rounds = session.exit_drain_rounds.get_or_insert(EXIT_DRAIN_ROUNDS);
-                        should_send_closed = *rounds == 0;
+                    if let Some(rounds) = &mut session.exit_drain_rounds {
+                        should_send_closed |= *rounds == 0;
                         *rounds = rounds.saturating_sub(1);
                     }
                     if should_send_closed {
