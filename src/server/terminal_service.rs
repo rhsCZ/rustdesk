@@ -199,21 +199,22 @@ fn get_or_create_service(
     // Ensure cleanup task is running
     ensure_cleanup_task();
 
-    let mut service = service.lock().unwrap();
-    service.reset_status(is_persistent);
+    service.lock().unwrap().reset_status(is_persistent);
 
     // With the registry locked, so that the connection before does not remove the service now.
-    Ok(OutputReader::new(&service))
+    Ok(OutputReader::new(service))
 }
 
 /// Remove a service from the global registry
-fn remove_service(service_id: &str, condition: impl FnOnce(&PersistentTerminalService) -> bool) {
+fn remove_service(
+    service_id: &str,
+    condition: impl FnOnce(&Arc<Mutex<PersistentTerminalService>>) -> bool,
+) {
     let mut services = TERMINAL_SERVICES.lock().unwrap();
-    let Some(service) = services.get(service_id).cloned() else {
+    if !services.get(service_id).is_some_and(condition) {
         return;
-    };
-    if condition(&service.lock().unwrap()) {
-        services.remove(service_id);
+    }
+    if let Some(service) = services.remove(service_id) {
         // Every other service would be locked while this one stops.
         drop(services);
         log::info!("Removed service: {}", service_id);
@@ -422,9 +423,9 @@ pub fn get_service_name(source: VideoSource, idx: usize) -> String {
     format!("{}{}", source.service_name_prefix(), idx)
 }
 
-/// Whether a job that the shell has left keeps the terminal open, once it is closed here.
+/// Closes the PTY here and returns whether a job that the shell has left still holds the terminal.
 #[cfg(target_os = "linux")]
-fn is_open_elsewhere(pty_pair: portable_pty::PtyPair) -> bool {
+fn close_pty(pty_pair: portable_pty::PtyPair) -> bool {
     use hbb_common::libc::{poll, pollfd, POLLHUP};
     let portable_pty::PtyPair { slave, master } = pty_pair;
     drop(slave);
@@ -462,17 +463,22 @@ pub fn new(
 /// takes it over: a vanished client keeps its connection until the timeout, and would otherwise
 /// get part of the output of the terminals that its successor has reopened.
 struct OutputReader {
+    service: Arc<Mutex<PersistentTerminalService>>,
     current: Arc<AtomicU64>,
     id: u64,
 }
 
 impl OutputReader {
-    fn new(service: &PersistentTerminalService) -> Self {
+    fn new(service: Arc<Mutex<PersistentTerminalService>>) -> Self {
         static LAST_ID: AtomicU64 = AtomicU64::new(0);
         let id = LAST_ID.fetch_add(1, Ordering::SeqCst) + 1;
-        let current = service.output_reader.clone();
+        let current = service.lock().unwrap().output_reader.clone();
         current.store(id, Ordering::SeqCst);
-        Self { current, id }
+        Self {
+            service,
+            current,
+            id,
+        }
     }
 
     fn is_current(&self) -> bool {
@@ -482,10 +488,23 @@ impl OutputReader {
 
 impl Drop for OutputReader {
     fn drop(&mut self) {
-        // 0 is "nobody". Fails when a newer connection has taken over, which then stays.
-        let _ = self
+        // 0 is "nobody". Fails when a newer connection has taken over, which still uses the terminals.
+        let was_current = self
             .current
-            .compare_exchange(self.id, 0, Ordering::SeqCst, Ordering::SeqCst);
+            .compare_exchange(self.id, 0, Ordering::SeqCst, Ordering::SeqCst)
+            .is_ok();
+        // Clean up non-persistent service. Not at the end of `run`, which is never called for a
+        // connection that ends at once.
+        if was_current {
+            let service = self.service.lock().unwrap();
+            let (service_id, is_persistent) = (service.service_id.clone(), service.is_persistent);
+            drop(service);
+            if !is_persistent {
+                remove_service(&service_id, |service| {
+                    Arc::ptr_eq(service, &self.service) && self.current.load(Ordering::SeqCst) == 0
+                });
+            }
+        }
     }
 }
 
@@ -509,18 +528,6 @@ fn run(sp: TerminalService, service_id: String, reader: Option<&OutputReader>) -
         }
 
         thread::sleep(Duration::from_millis(30)); // Read at ~33fps for responsive terminal
-    }
-
-    // Clean up non-persistent service when loop exits
-    if let Some(service) = get_service(&service_id) {
-        let should_remove = !service.lock().unwrap().is_persistent;
-        if should_remove {
-            // A newer connection that has taken over still uses the terminals.
-            remove_service(&service_id, |service| {
-                let current = service.output_reader.load(Ordering::SeqCst);
-                !service.is_persistent && (current == 0 || reader.is_some_and(|r| r.id == current))
-            });
-        }
     }
 
     Ok(())
@@ -2017,7 +2024,7 @@ impl TerminalServiceProxy {
                         if let Some(pty_pair) = session.pty_pair.take() {
                             // macOS and Windows end the output of the jobs that are left, too.
                             #[cfg(target_os = "linux")]
-                            if is_open_elsewhere(pty_pair) {
+                            if close_pty(pty_pair) {
                                 session.exit_drain_rounds = Some(EXIT_DRAIN_ROUNDS);
                             }
                             // On a thread: Windows closes it only after the last output is read.

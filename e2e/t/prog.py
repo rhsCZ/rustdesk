@@ -33,3 +33,5 @@ elif what == 'gaps':     # prints for the given time and writes to a file how lo
         if now - last > 2: gaps.append(round(now - last, 1)); open(path, 'w').write(f'{gaps}')
         last = now
     open(path, 'w').write(f'{gaps} ended, {i} lines')
+elif what == 'sleep30':
+    time.sleep(30)
