@@ -1,0 +1,208 @@
+# Throwaway: terminal (#17870, #17872-#17874) and connection manager (#17871) fixes against master.
+name: e2e terminal and cm
+on:
+  push:
+    branches: [e2e/term-next-17870]
+    paths: [e2e/t/RUN]
+permissions:
+  contents: read
+  actions: read
+env:
+  LLVM_VERSION: "15.0.6"
+  FLUTTER_VERSION: "3.24.5"
+  VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
+jobs:
+  bridge:
+    uses: ./.github/workflows/bridge.yml
+  build:
+    needs: bridge
+    runs-on: windows-2022
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { variant: term, sha: "" }
+    name: build ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: recursive
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: bridge-artifact
+          path: ./
+
+      - uses: KyleMayes/install-llvm-action@ebc0426251bc40c7cd31162802432c68818ab8f0 # v2.0.9
+        with:
+          version: ${{ env.LLVM_VERSION }}
+
+      - name: Ensure unzip is available for Flutter
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null; then
+            choco install unzip --yes --no-progress
+            echo "C:/ProgramData/chocolatey/bin" >> "$GITHUB_PATH"
+          fi
+
+      - uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225 # v2.12.0
+        with:
+          channel: "stable"
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: x64
+
+      - name: Replace engine with rustdesk custom flutter engine
+        run: |
+          flutter precache --windows
+          Invoke-WebRequest -Uri https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip -OutFile windows-x64-release.zip
+          if ((Get-FileHash windows-x64-release.zip -Algorithm SHA256).Hash -ne 'ec8cabf36ee4ff24c8d98de25b00e70781eb03876265aee84d0fe554a110036e') { throw 'windows-x64-release.zip: SHA-256 mismatch' }
+          Expand-Archive -Path windows-x64-release.zip -DestinationPath windows-x64-release
+          mv -Force windows-x64-release/*  C:/hostedtoolcache/windows/flutter/stable-${{ env.FLUTTER_VERSION }}-x64/bin/cache/artifacts/engine/windows-x64-release/
+
+      - name: Patch flutter
+        shell: bash
+        run: |
+          cp .github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff $(dirname $(dirname $(which flutter)))
+          cd $(dirname $(dirname $(which flutter)))
+          git apply flutter_3.24.4_dropdown_menu_enableFilter.diff
+
+      - name: Get Flutter packages
+        working-directory: flutter
+        run: flutter pub get --enforce-lockfile
+
+      - uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
+        with:
+          toolchain: "1.75"
+          targets: x86_64-pc-windows-msvc
+          components: "rustfmt"
+
+      - uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
+        with:
+          vcpkgDirectory: C:\vcpkg
+          vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
+
+      - name: Restore vcpkg binary cache
+        id: vcpkg-cache
+        uses: ./.github/actions/vcpkg-cache-restore
+        with:
+          name: x86_64-pc-windows-msvc
+
+      - name: Install vcpkg dependencies
+        env:
+          VCPKG_BINARY_SOURCES: ${{ steps.vcpkg-cache.outputs.binary-sources }}
+          VCPKG_DEFAULT_HOST_TRIPLET: x64-windows-static
+        shell: bash
+        run: $VCPKG_ROOT/vcpkg install --triplet x64-windows-static --x-install-root="$VCPKG_ROOT/installed"
+
+      - name: Build rustdesk (release features as in flutter-build.yml)
+        run: |
+          git log -1 --format='%H %s'
+          python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
+          mv ./flutter/build/windows/x64/runner/Release ./Release
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: flutter-x64-${{ matrix.variant }}
+          path: Release
+          retention-days: 3
+
+      - name: Unit tests of the terminal, and the one of the connection manager 400 times
+        continue-on-error: true
+        shell: bash
+        run: |
+          cargo test --locked --release --lib --features flutter,hwcodec,vram terminal_service 2>&1 | grep -E '^error|^test |panicked|test result'
+          cargo test --locked --release --lib --features flutter,hwcodec,vram --no-run 2>&1 | tail -2
+          b=$(ls -t target/release/deps/librustdesk-*.exe | head -1); echo "$b"; export PATH="$PWD/flutter/build/windows/x64/runner/Release:$PWD/Release:$PATH"
+          for i in $(seq 50); do for j in 1 2 3 4 5 6 7 8; do "$b" --exact ui_cm_interface::tests::manager_closes_only_without_a_session > t$j.txt 2>&1 & done; wait; cat t?.txt | grep -E 'panicked|test result'; done | sort | uniq -c
+
+  run:
+    name: ${{ matrix.host }}, ${{ matrix.part }} ${{ matrix.n }}
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: windows-2022
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: term, part: term }
+          - { host: term, part: portable }
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: flutter-x64-${{ matrix.host }}
+          path: native
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Python
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check -q psutil==7.1.3 grpcio-tools==1.76.0 protobuf==6.33.0 zstandard pillow pynacl
+          python -m grpc_tools.protoc -Ilibs/base/protos --python_out=e2e/t libs/base/protos/message.proto
+      - name: Run
+        shell: powershell
+        run: .\e2e\t\win.ps1 -Part ${{ matrix.part }}
+      - name: Encrypt the logs
+        if: always()
+        shell: bash
+        run: rm -rf res; bash e2e/t/pack.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with: { name: "results-${{ matrix.host }}-${{ matrix.part }}", path: res, retention-days: 2 }
+  win10:
+    name: Windows 10 VM, ${{ matrix.host }}
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [term]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: flutter-x64-${{ matrix.host }}
+          path: native
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Tools
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q > /dev/null; sudo apt-get install -y -q qemu-system-x86 qemu-utils genisoimage > /dev/null
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc; sudo mkdir -p /mnt/vm; sudo chown "$(id -u)" /mnt/vm; df -h / /mnt; nproc
+      - name: Windows 10 Enterprise 22H2 evaluation
+        run: |
+          curl -fsSL -o /mnt/vm/win.iso "https://software-static.download.prss.microsoft.com/dbazure/988969d5-f34g-4e03-ac9d-1f9786c66750/19045.2006.220908-0225.22h2_release_svc_refresh_CLIENTENTERPRISEEVAL_OEMRET_x64FRE_en-us.iso"
+          sha256sum /mnt/vm/win.iso
+      - name: Tools image
+        run: |
+          mkdir -p iso/e2e; cp e2e/vm/setup.ps1 iso/; cp -r e2e/t iso/e2e/t; cp -r libs/base/protos iso/protos
+          PW="Aa1!$(openssl rand -hex 10)"; echo "::add-mask::$PW"; sed "s/__PW__/$PW/g" e2e/vm/autounattend.xml > iso/autounattend.xml
+          (cd native && zip -q -r ../iso/native.zip .)
+          curl -fsSL -o iso/python.exe.setup.exe https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+          curl -fsSL -o iso/vc_redist.x64.exe https://aka.ms/vs/17/release/vc_redist.x64.exe
+          genisoimage -quiet -iso-level 4 -J -joliet-long -r -V TOOLS -o /mnt/vm/tools.iso iso; rm iso/autounattend.xml
+      - name: Install and test
+        run: |
+          qemu-img create -q -f qcow2 /mnt/vm/win.qcow2 40G
+          qemu-system-x86_64 -machine pc,accel=kvm -cpu host -smp 4 -m 8G -rtc base=utc -drive file=/mnt/vm/win.qcow2,if=ide,index=0,cache=unsafe \
+            -drive file=/mnt/vm/win.iso,media=cdrom,index=2 -drive file=/mnt/vm/tools.iso,media=cdrom,index=3 -boot order=dc \
+            -netdev user,id=n0 -device e1000e,netdev=n0 -vga std -display none -qmp unix:/tmp/qmp.sock,server=on,wait=off 2> qemu.log &
+          sleep 3; python3 e2e/vm/drive.py /tmp/qmp.sock out
+      - name: Results
+        if: always()
+        run: |
+          tail -5 qemu.log; mkdir -p x; for p in portable term; do unzip -q -o out/$p.zip -d x/$p || true; echo "== $p"; iconv -f utf-16 -t utf-8 x/$p/term.txt | tr -d '\r' | grep -E '^(exit|command|loss|reconn|unread|Ctrl|tab|non-p|opened)' | cut -c1-240 | sed 's/| tail.*//'; done || true
+          rm -rf res; bash e2e/t/pack.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with: { name: "results-win10-${{ matrix.host }}", path: res, retention-days: 2 }
