@@ -1,0 +1,18 @@
+/usr/lib/libxdo.so
+/usr/lib/libxdo.so.4
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1
+ 1: +Virtual-2 1280/325x800/203+1280+0  Virtual-2
+
+################ 1.4.0
+install=0
+LISTEN 0      128                *:21118            *:*    u
+0x02200062  0 1330 60   1000 650  archlinux 127.0.0.1 - Remote Desktop - RustDesk
+screen 1.4.0-11867-1: 1280x800 5736 colours mean=0.305609
+0x02200062  0 1280 0    1280 800  archlinux 127.0.0.1 - Remote Desktop - RustDesk
+1.4.0-11867-head1-full.png 1280x800 17351 colours
+1.4.0-11867-head1.png 1280x800 14091 colours
+Xorg before 471, after 471; session: 2
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[2026-12-29 02:35:25] (EE) Failed to load module "fbdev" (module does not exist, 0)
+exit=0 03:55:59
