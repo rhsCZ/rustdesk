@@ -1,0 +1,40 @@
+bash: line 1: xset: command not found
+
+## nightly: two 1280x800 side by side
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1
+ 1: +Virtual-2 1280/325x800/203+1280+0  Virtual-2
+Screen 0: minimum 320 x 200, current 2560 x 800, maximum 8192 x 8192
+  LOGIN FAILED: EOFError() 
+screen nightly-plain-head0: 1280x800 3242 colours mean=0.29932
+
+## nightly: second one left of the primary and lower
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+1024+0  Virtual-1
+ 1: +Virtual-2 1024/325x768/203+0+200  Virtual-2
+Screen 0: minimum 320 x 200, current 2304 x 968, maximum 8192 x 8192
+  LOGIN FAILED: EOFError() 
+screen nightly-left-head0: 1280x800 3638 colours mean=0.295095
+
+## nightly: second one scaled 1.5
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1
+ 1: +Virtual-2 1920/325x1200/203+1280+0  Virtual-2
+Screen 0: minimum 320 x 200, current 4000 x 2000, maximum 8192 x 8192
+  LOGIN FAILED: EOFError() 
+screen nightly-scaled-head0: 1280x800 5469 colours mean=0.303442
+
+## nightly: a viewport: 1600x1000 shown on 1280x800
+Monitors: 1
+ 0: +*Virtual-1 1600/325x1000/203+0+0  Virtual-1
+Screen 0: minimum 320 x 200, current 1600 x 1000, maximum 8192 x 8192
+  LOGIN FAILED: EOFError() 
+screen nightly-viewport-head0: 1280x800 8025 colours mean=0.298247
+
+## nightly: panning in 2560x1440
+Monitors: 1
+ 0: +*Virtual-1 2560/325x1440/203+0+0  Virtual-1
+Screen 0: minimum 320 x 200, current 2560 x 1440, maximum 8192 x 8192
+  LOGIN FAILED: EOFError() 
+screen nightly-panning-head0: 1280x800 2287 colours mean=0.264603
+exit=0 03:47:09
