@@ -1,0 +1,26 @@
+()
+
+################ 1.2.0
+install=0
+LISTEN    0         128                      *:21118                  *:*       
+16540 /usr/bin/rustdesk --service
+16620 /usr/lib/rustdesk/rustdesk --server
+  displays [(1280, 800)]
+  picture 1.2.0-7289-a 1280x800 29100 colours mean=0.317562 frames 21
+  picture 1.2.0-7289-b 1280x800 10499 colours mean=0.132196 frames 25
+  picture 1.2.0-7289-c 1280x800 29445 colours mean=0.295276 frames 32
+screen 1.2.0-7289-local: 1280x800 7394 colours mean=0.132345
+
+################ nightly
+install=0
+LISTEN    0         128                      *:21118                  *:*       
+19068 /usr/bin/rustdesk --service
+19105 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+19106 /usr/share/rustdesk/rustdesk --server
+19113 /usr/share/rustdesk/rustdesk --tray
+  displays [(1280, 800)]
+  picture nightly-7289-a 1280x800 30433 colours mean=0.295509 frames 37
+  picture nightly-7289-b 1280x800 10575 colours mean=0.127652 frames 66
+  picture nightly-7289-c 1280x800 29279 colours mean=0.295551 frames 99
+screen nightly-7289-local: 1280x800 7468 colours mean=0.132372
+exit=0 03:45:08
