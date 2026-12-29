@@ -1,0 +1,43 @@
+79ce6a056e5f9a840d8bdba1d78c25405c3a34cfe25d61eb49189a401eb5408c  pkg/1.4.0.zst
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1
+ 1: +Virtual-2 1280/325x800/203+1280+0  Virtual-2
+
+################ 1.4.0
+install=0
+Failed to load "librustdesk.so"
+libxdo.so.3: cannot open shared object file: No such file or directory
+Please run "pacman -Qo libxdo.so.3" to search and install the pkg.
+Failed to load "librustdesk.so"
+libxdo.so.3: cannot open shared object file: No such file or directory
+Please run "pacman -Qo libxdo.so.3" to search and install the pkg.
+Failed to load "librustdesk.so"
+libxdo.so.3: cannot open shared object file: No such file or directory
+Please run "pacman -Qo libxdo.so.3" to search and install the pkg.
+Failed to load "librustdesk.so"
+libxdo.so.3: cannot open shared object file: No such file or directory
+Please run "pacman -Qo libxdo.so.3" to search and install the pkg.
+Failed to load "librustdesk.so"
+libxdo.so.3: cannot open shared object file: No such file or directory
+Please run "pacman -Qo libxdo.so.3" to search and install the pkg.
+screen 1.4.0-11867-1: 1280x800 2 colours mean=0.000445313
+1.4.0-11867-head1-full.png 1280x800 2 colours
+1.4.0-11867-head1.png 1280x800 2 colours
+Xorg before 471, after 471; session: 2
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[2026-12-29 02:35:25] (EE) Failed to load module "fbdev" (module does not exist, 0)
+
+################ nightly
+install=0
+LISTEN 0      128                *:21118            *:*    u
+0x01e0006b  0 1330 60   1000 650  archlinux 127.0.0.1 - Remote Desktop - RustDesk
+0x03800003  0 2260 0    300  490  archlinux 1951866698 - RustDesk
+screen nightly-11867-1: 1280x800 12668 colours mean=0.326973
+0x01e0006b  0 1280 0    1280 800  archlinux 127.0.0.1 - Remote Desktop - RustDesk
+0x03800003  0 2260 0    300  490  archlinux 1951866698 - RustDesk
+nightly-11867-head1-full.png 1280x800 15742 colours
+nightly-11867-head1.png 1280x800 12640 colours
+Xorg before 471, after 471; session: 2
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[2026-12-29 02:35:25] (EE) Failed to load module "fbdev" (module does not exist, 0)
+exit=0 03:46:32
