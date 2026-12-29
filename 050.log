@@ -1,0 +1,81 @@
+bash: line 1: xset: command not found
+1
+
+## nightly: two 1280x800 side by side
+Monitors: 2
+ 0: +*Virtual-1 2560/325x1440/203+0+0  Virtual-1
+ 1: +Virtual-2 1280/325x800/203+1280+0  Virtual-2
+Screen 0: minimum 320 x 200, current 2560 x 1440, maximum 8192 x 8192
+  displays [(0, 0, 2560, 1440, 'Virtual-1', 1.0), (1280, 0, 1280, 800, 'Virtual-2', 1.0)]
+  display 0: sent (256, 144), pointer at x:256 y:144, host reports None
+  display 0: sent (1280, 720), pointer at x:1280 y:720, host reports None
+  display 0: sent (2304, 1152), pointer at x:2304 y:799, host reports None
+  picture nightly-plain-d0 2560x1440 27414 colours mean=0.244048 frames 56
+  display 1: sent (1408, 80), pointer at x:1408 y:80, host reports None
+  display 1: sent (1920, 400), pointer at x:1920 y:400, host reports None
+  display 1: sent (2432, 640), pointer at x:2432 y:640, host reports None
+  picture nightly-plain-d1 1280x800 15118 colours mean=0.295074 frames 21
+  moved on the host to (853, 720) host reports None
+  moved on the host to (1706, 400) host reports None
+screen nightly-plain-head0: 1280x800 2402 colours mean=0.266201
+
+## nightly: second one left of the primary and lower
+Monitors: 2
+ 0: +*Virtual-1 2560/325x1440/203+0+0  Virtual-1
+ 1: +Virtual-2 1024/325x768/203+0+200  Virtual-2
+Screen 0: minimum 320 x 200, current 2560 x 1440, maximum 8192 x 8192
+  displays [(0, 0, 2560, 1440, 'Virtual-1', 1.0), (0, 200, 1024, 768, 'Virtual-2', 1.0)]
+  display 0: sent (256, 144), pointer at x:1024 y:144, host reports None
+  display 0: sent (1280, 720), pointer at x:1280 y:720, host reports None
+  display 0: sent (2304, 1152), pointer at x:2303 y:799, host reports None
+  picture nightly-left-d0 2560x1440 29031 colours mean=0.261377 frames 57
+  display 1: sent (102, 276), pointer at x:102 y:276, host reports None
+  display 1: sent (512, 584), pointer at x:512 y:584, host reports None
+  display 1: sent (921, 814), pointer at x:921 y:814, host reports None
+  picture nightly-left-d1 1024x768 12601 colours mean=0.289061 frames 21
+  moved on the host to (853, 720) host reports None
+  moved on the host to (341, 584) host reports None
+screen nightly-left-head0: 1280x800 2908 colours mean=0.326291
+
+## nightly: second one scaled 1.5
+Monitors: 2
+ 0: +*Virtual-1 4000/325x2000/203+0+0  Virtual-1
+ 1: +Virtual-2 1920/325x1200/203+1280+0  Virtual-2
+Screen 0: minimum 320 x 200, current 4000 x 2000, maximum 8192 x 8192
+  displays [(0, 0, 4000, 2000, 'Virtual-1', 1.0), (1280, 0, 1920, 1200, 'Virtual-2', 1.0)]
+  display 0: sent (400, 200), pointer at x:400 y:200, host reports None
+  display 0: sent (2000, 1000), pointer at x:2000 y:1000, host reports None
+  display 0: sent (3600, 1600), pointer at x:3199 y:1199, host reports None
+  picture nightly-scaled-d0 4000x2000 33825 colours mean=0.219465 frames 58
+  display 1: sent (1472, 120), pointer at x:1472 y:120, host reports None
+  display 1: sent (2240, 600), pointer at x:2240 y:600, host reports None
+  display 1: sent (3008, 960), pointer at x:3008 y:960, host reports None
+  picture nightly-scaled-d1 1920x1200 16025 colours mean=0.246353 frames 21
+  moved on the host to (1333, 1000) host reports None
+  moved on the host to (1920, 600) host reports None
+screen nightly-scaled-head0: 1280x800 1826 colours mean=0.255523
+
+## nightly: a viewport: 1600x1000 shown on 1280x800
+Monitors: 1
+ 0: +*Virtual-1 4000/325x2000/203+0+0  Virtual-1
+Screen 0: minimum 320 x 200, current 4000 x 2000, maximum 8192 x 8192
+  displays [(0, 0, 4000, 2000, 'Virtual-1', 1.0)]
+  display 0: sent (400, 200), pointer at x:400 y:200, host reports None
+  display 0: sent (2000, 1000), pointer at x:2000 y:1000, host reports None
+  display 0: sent (3600, 1600), pointer at x:3600 y:1600, host reports None
+  picture nightly-viewport-d0 4000x2000 33394 colours mean=0.229787 frames 54
+  moved on the host to (1333, 1000) host reports None
+screen nightly-viewport-head0: 1280x800 3261 colours mean=0.254445
+
+## nightly: panning in 2560x1440
+Monitors: 1
+ 0: +*Virtual-1 2560/325x1440/203+0+0  Virtual-1
+Screen 0: minimum 320 x 200, current 2560 x 1440, maximum 8192 x 8192
+  displays [(0, 0, 2560, 1440, 'Virtual-1', 1.0)]
+  display 0: sent (256, 144), pointer at x:256 y:144, host reports None
+  display 0: sent (1280, 720), pointer at x:1280 y:720, host reports None
+  display 0: sent (2304, 1152), pointer at x:2304 y:1152, host reports None
+  picture nightly-panning-d0 2560x1440 26091 colours mean=0.250912 frames 58
+  moved on the host to (853, 720) host reports None
+screen nightly-panning-head0: 1280x800 2402 colours mean=0.266201
+exit=0 03:54:51
