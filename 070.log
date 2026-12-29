@@ -1,0 +1,32 @@
+
+################ 1.4.3
+Failed to stop rustdesk.service: Unit rustdesk.service not loaded.
+install=0
+LISTEN 0      128                *:21118            *:*    u
+# 4. first connected at the login screen, then logged in
+ls: cannot access '/tmp/RustDesk*/cliprdr*': No such file or directory
+drwxrwxrwx 2 root root 4096 Dec 29 03:43 /tmp/RustDesk
+lightdm  /usr/share/rustdesk/rustdesk --server
+screen 1.4.3-greeter: 1280x800 1026 colours mean=0.0141678
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 3 root root 4096 Dec 29 03:43 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+lightdm  /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 3 root root 4096 Dec 29 03:44 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+alice    /usr/share/rustdesk/rustdesk --server
+ls: cannot access '/tmp/RustDesk/cliprdr-server': Permission denied
+drwxrwxrwx 3 root root 4096 Dec 29 03:44 /tmp/RustDesk
+rustdesk-cliprdr-fs on /tmp/RustDesk/cliprdr-server type fuse (ro,nosuid,nodev,noatime,user_id=111,group_id=113)
+alice    /usr/share/rustdesk/rustdesk --server
+b92cbad0dbd40a0f
+offered: Error: target x-special/gnome-copied-files not available 
+pasted: sha256sum: '/home/alice/dst/*': No such file or directory
+screen 1.4.3-13463b-4: 1280x800 4469 colours mean=0.453657
+58b7cdb4522507d3
+pasted on the controlling side: 58b7cdb4522507d3d650f0d88c1a668c5372cc7af2a31cfe5eca1f39c486
+server: [2026-12-29 03:44:46.665857 +00:00] ERROR [libs/clipboard/src/platform/unix/fuse/mod.rs:84] failed to mount cliprdr fuse: Os { code: 13, kind: PermissionDenied, message: "Permission denied" }
+server: [2026-12-29 03:44:46.760487 +00:00] ERROR [src/server/service.rs:308] Error of audio service: Connection refused (os error 111)
+server: [2026-12-29 03:45:17.163452 +00:00] ERROR [src/clipboard_file.rs:349] failed to parse file descriptors: CliprdrInit
+exit=0 03:46:16
