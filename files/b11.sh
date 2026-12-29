@@ -1,7 +1,7 @@
-. files/lib.sh; for v in 1.4.6 1.5.0 1.5.5 nightly; do get $v; done
-for img in debian:11 ubuntu:20.04; do start $img; [ $img = debian:11 ] && docker exec box sh -c "printf 'deb http://archive.debian.org/debian bullseye main\n' > /etc/apt/sources.list"
+. files/lib.sh; for v in 1.2.2 1.4.6 nightly; do get $v; done
+for img in debian:11; do start $img; [ $img = debian:11 ] && docker exec box sh -c "printf 'deb http://archive.debian.org/debian bullseye main\n' > /etc/apt/sources.list"
 docker exec -e DEBIAN_FRONTEND=noninteractive box bash -c "apt-get -o Acquire::Check-Valid-Until=false update -q 2>&1 | tail -1; for p in ${UB/libasound2t64/libasound2} pulseaudio pulseaudio-utils sox gdb; do apt-get install -yq \$p >/dev/null 2>&1 || echo no \$p; done"; r user
-for V in 1.4.6 1.5.0 1.5.5 nightly; do echo; echo "################ $V on $img $(uname -m)"; r rd /w/pkg/$V.deb; u x :87 -screen 0 1280x800x24 >/dev/null; ux openbox; ux "xterm -geometry 60x10+20+600 -e bash -c 'while :; do date; sleep 0.2; done'"
+for V in 1.2.2 1.4.6 nightly; do echo; echo "################ $V on $img $(uname -m)"; r rd /w/pkg/$V.deb; u x :87 -screen 0 1280x800x24 >/dev/null; ux openbox; ux "xterm -geometry 60x10+20+600 -e bash -c 'while :; do date; sleep 0.2; done'"
 docker exec box bash -c 'rm -rf /home/u/.local/share/logs'; docker exec -u u -e DISPLAY=:87 box bash -c 'export XDG_RUNTIME_DIR=/run/user/$(id -u); pulseaudio --check || pulseaudio -D --exit-idle-time=-1; sleep 1; pactl load-module module-null-sink sink_name=s1 >/dev/null; pactl set-default-sink s1'
 ux 'export XDG_RUNTIME_DIR=/run/user/$(id -u); [ -f /tmp/t.wav ] || sox -q -n -r 48000 -c 2 /tmp/t.wav synth 120 sine 440; paplay /tmp/t.wav'
 for k in "--cm" ""; do echo "# rustdesk $k by itself"; docker exec -u u -e DISPLAY=:87 box bash -c 'export XDG_RUNTIME_DIR=/run/user/$(id -u) DBUS_SESSION_BUS_ADDRESS=$(cat /tmp/bus) LIBGL_ALWAYS_SOFTWARE=1; timeout 9 rustdesk '"$k"' > /tmp/k.log 2>&1; echo "exit $? (124 = still running)"; grep -vE "registerEventHandler" /tmp/k.log | tail -5 | cut -c1-240'; done

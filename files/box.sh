@@ -9,7 +9,7 @@ rd) # root: put the release $2 in place
   ls -l /usr/bin/rustdesk; ldd $(ls /usr/share/rustdesk/lib/librustdesk.so /usr/lib/rustdesk/lib/librustdesk.so 2>/dev/null) | grep "not found" ;;
 user) # root
   id u >/dev/null 2>&1 || useradd -m -u 1777 -s /bin/bash u
-  cp /w/files/loginctl /usr/bin/loginctl; chmod +x /usr/bin/loginctl; echo "c2 $(id -u u) u x11 ${2:-:87}" > /tmp/sess; chmod 666 /tmp/sess
+  cp /w/files/loginctl /usr/bin/loginctl; chmod +x /usr/bin/loginctl; [ -L /bin ] || cp -f /usr/bin/loginctl /bin/loginctl; echo "c2 $(id -u u) u x11 ${2:-:87}" > /tmp/sess; chmod 666 /tmp/sess
   for h in /home/u /root; do mkdir -p $h/.config/rustdesk
     printf "password = '%s'\n" "$RD_PW" > $h/.config/rustdesk/RustDesk.toml
     printf "[options]\ndirect-server = 'Y'\ncustom-rendezvous-server = '127.0.0.1'\nallow-auto-update = 'N'\nverification-method = 'use-permanent-password'\n" > $h/.config/rustdesk/RustDesk2.toml; done

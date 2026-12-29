@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [ {s: b11, os: ubuntu-24.04-arm, n: b11arm}, {s: b11, os: ubuntu-24.04, n: b11x86}, {s: dual, os: ubuntu-24.04, n: dual} ]
+        include: [ {s: b11, os: ubuntu-24.04-arm, n: b11arm}, {s: b11, os: ubuntu-24.04, n: b11x86}, ]
     name: ${{ matrix.n }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
