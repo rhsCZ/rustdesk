@@ -1,5 +1,0 @@
-. $W/src/files/wl.sh
-host; arch_vm "hyprland foot grim xdg-desktop-portal-hyprland xorg-xwayland mesa uwsm"
-vm 'install -d -o alice -g alice /home/alice/.config/hypr; printf "#!/bin/sh\necho \"[SELECTION]/screen:Virtual-1\"\n" > /usr/local/bin/pick; chmod 755 /usr/local/bin/pick; printf "screencopy {\n  custom_picker_binary = /usr/local/bin/pick\n}\n" > /home/alice/.config/hypr/xdph.conf; printf "hl.config({ misc = { disable_hyprland_logo = true, disable_splash_rendering = true } })\nhl.on(\"hyprland.start\", function()\n hl.exec_cmd(\"dbus-update-activation-environment --systemd --all\")\nend)\n" > /home/alice/.config/hypr/hyprland.lua; chown -R alice: /home/alice/.config; ls /usr/share/wayland-sessions'
-autologin hyprland; reboot 30; vm 'pacman -Q hyprland xdg-desktop-portal-hyprland uwsm'; screen boot; sess 'systemctl --user show-environment | grep -E "WAYLAND|DISPLAY|XDG_CURRENT|HYPR"'
-rd nightly; pat; ctl h0 "login wait=40; sleep 3; check; shot a; click 300 200; click 1800 900; map 38,56,54; android aZ9!; clip from-controller; sleep 1; close"; patlog; sess 'timeout 3 wl-paste'; rlogs; screen h0

@@ -2,20 +2,20 @@ name: e2e-lc-wl
 # throwaway: Wayland hosts, nightly (master c3ba6f9b8) against older releases
 on:
   push:
-    branches: ['e2e/lc-wl-loop']
+    branches: ['e2e/lc-wl-j']
     paths: ['.github/workflows/e2e-lc-wl.yml']
 permissions: { contents: write }
 jobs:
   vm:
     strategy:
       fail-fast: false
-      matrix: { de: [kde, gnome, sway, hyprland, jammy] }
+      matrix: { de: [jammy2] }
     name: ${{ matrix.de }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 330
+    timeout-minutes: 200
     steps:
       - name: command loop
-        env: { GH_TOKEN: '${{ github.token }}', BR: e2e/lc-wl-loop, DE: '${{ matrix.de }}' }
+        env: { GH_TOKEN: '${{ github.token }}', BR: e2e/lc-wl-j, DE: '${{ matrix.de }}' }
         run: |
           set +e -u
           export W=$HOME/w; mkdir -p $W/out; cd $W
@@ -29,7 +29,7 @@ jobs:
             git -C outrepo checkout -q --orphan n$RANDOM$RANDOM; git -C outrepo add -A; git -C outrepo commit -qm "out $(date -u +%T)"
             git -C outrepo push -qf origin HEAD:refs/heads/e2e/lc-wl-out-${DE}
           }
-          end=$((SECONDS + 320*60))
+          end=$((SECONDS + 190*60))
           while [ $SECONDS -lt $end ]; do
             git -C src fetch -q origin "$BR" && git -C src checkout -q -f FETCH_HEAD
             for f in $(ls src/cmd/$DE/*.sh 2>/dev/null | sort); do
