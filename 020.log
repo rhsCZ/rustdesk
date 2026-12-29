@@ -1,0 +1,29 @@
+14bf556eca9ab0e6af62766e37d1d951b599757d4057ce26ea16a251bc251d54  pkg/1.2.0.deb
+true
+
+################ 1.2.0
+install=0
+Unable to init server: Could not connect: Connection refused
+
+(rustdesk:7748): Gtk-WARNING **: 03:33:11.838: cannot open display: 
+Unable to init server: Could not connect: Connection refused
+
+(rustdesk:7753): Gtk-WARNING **: 03:33:11.851: cannot open display: 
+Unable to init server: Could not connect: Connection refused
+
+(rustdesk:7757): Gtk-WARNING **: 03:33:11.862: cannot open display: 
+Unable to init server: Could not connect: Connection refused
+
+(rustdesk:7761): Gtk-WARNING **: 03:33:11.873: cannot open display: 
+  LOGIN FAILED: EOFError() 
+screen 1.2.0-7289-local: 1280x800 2 colours mean=0.000445313
+
+################ nightly
+install=0
+LISTEN    0         128                      *:21118        
+  displays [(1280, 800)]
+  picture nightly-7289-a 1280x800 8650 colours mean=0.128371 frames 22
+  picture nightly-7289-b 1280x800 4530 colours mean=0.0915298 frames 46
+  picture nightly-7289-c 1280x800 8556 colours mean=0.128301 frames 70
+screen nightly-7289-local: 1280x800 2298 colours mean=0.0974363
+exit=0 03:34:21
