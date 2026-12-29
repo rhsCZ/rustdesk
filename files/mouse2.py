@@ -2,7 +2,7 @@
 import act, message_pb2 as pb, sys
 c = act.connect()
 if c:
-    c.hold(3); ds = [(d.x, d.y, d.width, d.height, d.name, d.scale) for d in c.info.displays]; print('  displays', ds)
+    c.send(pb.Message(misc=pb.Misc(option=pb.OptionMessage(show_remote_cursor=pb.OptionMessage.Yes)))); c.hold(3); ds = [(d.x, d.y, d.width, d.height, d.name, d.scale) for d in c.info.displays]; print('  displays', ds)
     for i, (x, y, w, h, *_ ) in enumerate(ds):
         n = len(c.data) if i != c.info.current_display else 0
         if i != c.info.current_display: c.send(pb.Message(misc=pb.Misc(switch_display=pb.SwitchDisplay(display=i))))
