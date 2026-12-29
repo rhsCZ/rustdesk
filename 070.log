@@ -1,0 +1,25 @@
+
+################ 1.2.2
+install=0
+LISTEN 0      128                *:21118            *:*    u
+screen 1.2.2-5565-login: 1280x800 25586 colours mean=0.289174
+   1.2 s after login: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_FOCUSED
+   2.7 s after login: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_FOCUSED
+   4.2 s after login: e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Iconic _NET_WM_STATE(ATOM) = _NET_WM_STATE_HIDDEN | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found.
+   9.5 s after login: e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Iconic _NET_WM_STATE(ATOM) = _NET_WM_STATE_HIDDEN | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found.
+  12.9 s after a chat message: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 700x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_FOCUSED | rustdesk  Map State: IsUnMapped  -geometry 10x10+-100+-100   _NET_WM_STATE:  
+  22.5 s after a chat message: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 700x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_FOCUSED | rustdesk  Map State: IsUnMapped  -geometry 10x10+-100+-100   _NET_WM_STATE:  
+screen 1.2.2-5565-chat: 1280x800 17990 colours mean=0.51052
+
+################ nightly
+install=0
+LISTEN 0      128                *:21118            *:*    u
+screen nightly-5565-login: 1280x800 25686 colours mean=0.289352
+   1.2 s after login: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_A
+   2.7 s after login: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_A
+   4.3 s after login: e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Iconic _NET_WM_STATE(ATOM) = _NET_WM_STATE_HIDDEN, _NET_WM_STATE_ABOVE | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   
+   9.6 s after login: e2eprobe - RustDesk  Map State: IsViewable  -geometry 300x490-0+27  		window state: Iconic _NET_WM_STATE(ATOM) = _NET_WM_STATE_HIDDEN, _NET_WM_STATE_ABOVE | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   
+  12.9 s after a chat message: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 700x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_A
+  22.5 s after a chat message: rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | rustdesk  Map State: IsUnMapped  -geometry 10x10+10+10   _NET_WM_STATE:  not found. | e2eprobe - RustDesk  Map State: IsViewable  -geometry 700x490-0+27  		window state: Normal _NET_WM_STATE(ATOM) = _NET_WM_STATE_A
+screen nightly-5565-chat: 1280x800 19135 colours mean=0.508892
+exit=0 03:36:09
