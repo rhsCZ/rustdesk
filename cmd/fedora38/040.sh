@@ -1,0 +1,6 @@
+. $W/src/files/wl.sh
+# 10328: the reporter's 1.3.5 and the nightly on Plasma 5.27, characters sent the way Android sends them
+clicks() { rm -f /tmp/share.txt; ( for i in $(seq 9); do sleep 1.5; sess 'python3 /usr/local/bin/share.py dump' > /tmp/s1.txt 2>&1; grep -q "'Screen Sharing'" /tmp/s1.txt && { sleep 1; vm 'python3 /usr/local/bin/absclick.py 1330 557'; screen $1-dlg; vm 'python3 /usr/local/bin/absclick.py 1369 827'; echo "dialog answered at round $i" >> /tmp/share.txt; break; }; done ) & }
+vm 'setenforce 0; getenforce'
+for v in 1.3.5 nightly; do echo "##### $v"; rdpkg $v rpm | tail -6; pat; clicks f40-$v; ctl f40-$v "login android wait=30; sleep 5; check; shot a; click 300 200; click 1800 900; click 900 500; android $CHARS; sleep 1; enter; close" | grep -v PEERINFO; share_log | tail -1; patlog BTN; echo "typed: $CHARS"; echo -n "seen:  "; keys_seen; screen f40-$v; done
+echo "##### 1.2.3 with DISPLAY problems? log of the login that never came"; rdpkg 1.2.3 rpm | tail -1; sleep 8; pat; clicks f40-1.2.3; ctl f40-1.2.3 "login wait=30; close" | grep -v PEERINFO; share_log | tail -1; screen f40-1.2.3; vm 'tail -25 /home/alice/.local/share/logs/RustDesk/server/rustdesk_rCURRENT.log | cut -c1-260; coredumpctl list 2>/dev/null | tail -2'; vm 'setenforce 1'
