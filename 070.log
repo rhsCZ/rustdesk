@@ -1,0 +1,60 @@
+(2/2) Updating icon theme caches...
+LISTEN 0      128                *:21118            *:*    u
+Screen 0: minimum 320 x 200, current 4000 x 2000, maximum 8192 x 8192
+Virtual-1 connected primary 1280x800+0+0 (normal left inverted right x axis y axis) 325mm x 203mm
+   1280x800      74.99*+
+
+## nightly: two 1280x800 side by side
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1
+ 1: +Virtual-2 1280/325x800/203+1280+0  Virtual-2
+Screen 0: minimum 320 x 200, current 2560 x 800, maximum 8192 x 8192
+  displays [(0, 0, 1280, 800, 'Virtual-1', 1.0), (1280, 0, 1280, 800, 'Virtual-2', 1.0)]
+  display 0: sent (128, 80), pointer at x:128 y:80, host reports None
+  display 0: sent (640, 400), pointer at x:640 y:400, host reports None
+  display 0: sent (1152, 640), pointer at x:1152 y:640, host reports None
+  picture nightly-plain-d0 1280x800 22349 colours mean=0.301004 frames 59
+  display 1: sent (1408, 80), pointer at x:1408 y:80, host reports None
+  display 1: sent (1920, 400), pointer at x:1920 y:400, host reports None
+  display 1: sent (2432, 640), pointer at x:2432 y:640, host reports None
+  picture nightly-plain-d1 1280x800 13861 colours mean=0.294191 frames 21
+  moved on the host to (426, 400) host reports (426, 400)
+  moved on the host to (1706, 400) host reports (1706, 400)
+screen nightly-plain-head0: 1280x800 5706 colours mean=0.305274
+
+## nightly: second one left of the primary and lower
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+1024+0  Virtual-1
+ 1: +Virtual-2 1024/325x768/203+0+200  Virtual-2
+Screen 0: minimum 320 x 200, current 2304 x 968, maximum 8192 x 8192
+  displays [(1024, 0, 1280, 800, 'Virtual-1', 1.0), (0, 200, 1024, 768, 'Virtual-2', 1.0)]
+  display 0: sent (1152, 80), pointer at x:1152 y:80, host reports None
+  display 0: sent (1664, 400), pointer at x:1664 y:400, host reports None
+  display 0: sent (2176, 640), pointer at x:2176 y:640, host reports None
+  picture nightly-left-d0 1280x800 15548 colours mean=0.290338 frames 50
+  display 1: sent (102, 276), pointer at x:102 y:276, host reports None
+  display 1: sent (512, 584), pointer at x:512 y:584, host reports None
+  display 1: sent (921, 814), pointer at x:921 y:814, host reports None
+  picture nightly-left-d1 1024x768 18472 colours mean=0.283073 frames 42
+  moved on the host to (1450, 400) host reports (1450, 400)
+  moved on the host to (341, 584) host reports (341, 584)
+screen nightly-left-head0: 1280x800 3700 colours mean=0.29365
+
+## nightly: second one scaled 1.5
+Monitors: 2
+ 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1
+ 1: +Virtual-2 1920/325x1200/203+1280+0  Virtual-2
+Screen 0: minimum 320 x 200, current 4000 x 2000, maximum 8192 x 8192
+  displays [(0, 0, 1280, 800, 'Virtual-1', 1.0), (1280, 0, 1920, 1200, 'Virtual-2', 1.0)]
+  display 0: sent (128, 80), pointer at x:128 y:80, host reports None
+  display 0: sent (640, 400), pointer at x:640 y:400, host reports None
+  display 0: sent (1152, 640), pointer at x:1152 y:640, host reports None
+  picture nightly-scaled-d0 1280x800 21851 colours mean=0.301107 frames 61
+  display 1: sent (1472, 120), pointer at x:1472 y:120, host reports None
+  display 1: sent (2240, 600), pointer at x:2240 y:600, host reports None
+  display 1: sent (3008, 960), pointer at x:3008 y:960, host reports None
+  picture nightly-scaled-d1 1920x1200 15259 colours mean=0.245576 frames 21
+  moved on the host to (426, 400) host reports (426, 400)
+  moved on the host to (1920, 600) host reports (1920, 600)
+screen nightly-scaled-head0: 1280x800 5563 colours mean=0.305171
+exit=0 03:59:43
