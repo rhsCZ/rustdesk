@@ -11,10 +11,12 @@ mainwin_setup() {
 . /tmp/env.sh; export $(cut -d= -f1 /tmp/env.sh | sed 's/^export //'); cd /home/alice
 kw() { # kwin script text
   printf '%s' "$1" > /tmp/k.js; id=$(busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting loadScript ss /tmp/k.js k$RANDOM | awk '{print $2}'); busctl --user call org.kde.KWin /Scripting/Script$id org.kde.kwin.Script run >/dev/null; sleep 1; busctl --user call org.kde.KWin /Scripting/Script$id org.kde.kwin.Script stop >/dev/null; }
-list() { T=$(date '+%F %T'); kw 'workspace.windowList().forEach(w=>{if((w.resourceClass+"").match(/rustdesk/i)) print("WIN|"+w.caption+"|"+w.frameGeometry.width+"x"+w.frameGeometry.height+"|"+w.hidden+"|"+w.minimized)})'; journalctl --user --since "$T" --no-pager 2>/dev/null | grep -o "WIN|.*"; journalctl --since "$T" --no-pager 2>/dev/null | grep -o "WIN|.*" | sort -u; }
+list() { kw 'workspace.windowList().forEach(w=>{if((w.resourceClass+"").match(/rustdesk/i)) print("WIN|"+w.caption+"|"+w.frameGeometry.width+"x"+w.frameGeometry.height+"|hidden "+w.hidden+"|minimized "+w.minimized)})'; }
 closew() { kw "workspace.windowList().filter(w=>(w.resourceClass+'').match(/rustdesk/i) && (w.caption+'').match(/$1/)).slice(0,${2:-9}).forEach(w=>w.closeWindow())"; }
 "$@"
 X
   vmcp /tmp/mw.sh root@$G:/tmp/; vm 'chmod a+r /tmp/mw.sh /tmp/env.sh'
 }
 mw() { vm "runuser -u alice -- bash /tmp/mw.sh $*"; }
+wins() { local t=$(vm 'date "+%F %T"'); mw list; vm "journalctl --since '$t' --no-pager | grep -o 'WIN|.*' | sort | uniq -c"; }
+awake() { vm "runuser -u alice -- bash -c '. /tmp/env.sh; kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false; kwriteconfig6 --file powerdevilrc --group AC --group Display --key TurnOffDisplayWhenIdle false; kwriteconfig6 --file powerdevilrc --group AC --group SuspendAndShutdown --key AutoSuspendAction 0'"; }
