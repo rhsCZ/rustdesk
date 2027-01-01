@@ -1,0 +1,62 @@
+a16de567163c34f0
+49cc122c5c028c1e
+##### h1 mode=q
+client screen h1-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 03:05:12
+client screen h1-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen h1-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen h1-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen h1-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen h1-guest: 1280x800 6463 colours
+11 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+12 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+   1538 root     Fri Jan  1 03:04:02 2027 /usr/bin/rustdesk --service
+   5611 root     Fri Jan  1 03:05:18 2027 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.D9XB13 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SES
+   5618 alice    Fri Jan  1 03:05:18 2027 /usr/share/rustdesk/rustdesk --server
+   5646 alice    Fri Jan  1 03:05:18 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 03:05:19.221329 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:05:20.226043 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+03:04:51.888853 IP 10.77.0.1.42177 > 10.77.0.2.21118: Flags [S],  
+03:04:51.889105 IP 10.77.0.2.21118 > 10.77.0.1.42177: Flags [S.],  ack <num>, 
+03:05:19.221235 IP 10.77.0.2.21118 > 10.77.0.1.42177: Flags [F.],  ack 209, 
+03:05:19.221508 IP 10.77.0.1.42177 > 10.77.0.2.21118: Flags [F.],  ack 160, 
+03:05:20.224717 IP 10.77.0.1.39143 > 10.77.0.2.21118: Flags [S],  
+03:05:20.225574 IP 10.77.0.2.21118 > 10.77.0.1.39143: Flags [R.],  ack <num>, 
+-- guest processes
+03:04:49.980 2901:gdm-greeter:--server 
+03:05:16.512 2901:gdm-greeter:--server 4910:gdm-greeter:--cm 
+03:05:18.536 
+03:05:19.140 5618:alice:--server 
+##### h2 mode=q
+client screen h2-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 03:09:40
+client screen h2-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen h2-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen h2-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen h2-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen h2-guest: 1280x800 6407 colours
+11 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+12 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+   1544 root     Fri Jan  1 03:08:29 2027 /usr/bin/rustdesk --service
+   5577 root     Fri Jan  1 03:09:45 2027 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.QHHY03 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SES
+   5586 alice    Fri Jan  1 03:09:45 2027 /usr/share/rustdesk/rustdesk --server
+   5602 alice    Fri Jan  1 03:09:45 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 03:09:46.414823 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:09:47.419835 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+03:09:19.159538 IP 10.77.0.1.41673 > 10.77.0.2.21118: Flags [S],  
+03:09:19.161720 IP 10.77.0.2.21118 > 10.77.0.1.41673: Flags [S.],  ack <num>, 
+03:09:46.414720 IP 10.77.0.2.21118 > 10.77.0.1.41673: Flags [F.],  ack 207, 
+03:09:46.414985 IP 10.77.0.1.41673 > 10.77.0.2.21118: Flags [F.],  ack 158, 
+03:09:47.418406 IP 10.77.0.1.43593 > 10.77.0.2.21118: Flags [S],  
+03:09:47.419737 IP 10.77.0.2.21118 > 10.77.0.1.43593: Flags [R.],  ack <num>, 
+-- guest processes
+03:09:17.542 2872:gdm-greeter:--server 
+03:09:44.190 2872:gdm-greeter:--server 4920:gdm-greeter:--cm 
+03:09:46.569 4920:gdm-greeter:--cm 
+03:09:46.547 4920:gdm-greeter:--cm 5586:alice:--server 
+03:09:47.748 5586:alice:--server 
+--- end 03:10:41
