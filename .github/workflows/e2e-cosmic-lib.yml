@@ -1,0 +1,56 @@
+name: e2e-cosmic-lib
+# throwaway: the Linux library with and without the connection manager change, libdrmtap with the EGL change
+on:
+  push:
+    branches: ['e2e/cosmic-lib']
+permissions: { contents: read, actions: read }
+env:
+  BASE: f534c927637dd40fb66d932a0291f33e2dae97f4
+  CI_RUN: "53060630891"
+  VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
+jobs:
+  drmtap:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -q >/dev/null; sudo apt-get install -yq meson ninja-build pkg-config libdrm-dev libegl1-mesa-dev libgles2-mesa-dev >/dev/null 2>&1
+          git init -q d; git -C d remote add origin https://github.com/rustdesk-org/libdrmtap; git -C d fetch -q --depth 1 origin 7cb07f45fb3a59037e9f4833e723d6cbfcd85496; git -C d checkout -q FETCH_HEAD; git -C d apply ../files/drmtap.diff
+          meson setup d/b d --buildtype=release -Dhelper=disabled | tail -3; meson compile -C d/b drmtap:shared_library 2>&1 | grep -iE "warning|error" || true; mkdir out; cp $(find d/b -maxdepth 1 -type f -name 'libdrmtap.so.0.*') out/libdrmtap-after.so; ls -l out; nm -D out/*.so | grep -iE "Master"
+          # the tests that run without a device
+          meson compile -C d/b >/dev/null 2>&1 && meson test -C d/b 2>&1 | tail -25 || true
+      - uses: actions/upload-artifact@v4
+        with: { name: drmtap, path: out, retention-days: 3 }
+  lib:
+    strategy: { fail-fast: false, matrix: { v: [before, after] } }
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.BASE }}", path: src, submodules: recursive }
+      - run: |
+          sudo rm -rf /opt/ghc /usr/local/lib/android /usr/share/dotnet
+          sudo apt-get update -q >/dev/null; sudo apt-get install -yq nasm clang cmake ninja-build pkg-config libgtk-3-dev libayatana-appindicator3-dev libasound2-dev libclang-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libpulse-dev libva-dev libxdo-dev libxfixes-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libssl-dev >/dev/null 2>&1; echo apt=$?
+      - uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
+        with: { toolchain: "1.75", targets: x86_64-unknown-linux-gnu }
+      - uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
+        with: { vcpkgDirectory: /opt/artifacts/vcpkg, vcpkgGitCommitId: "${{ env.VCPKG_COMMIT_ID }}", doNotCache: false }
+      - id: vc
+        uses: ./src/.github/actions/vcpkg-cache-restore
+        with: { name: x86_64-unknown-linux-gnu }
+      - env: { GH_TOKEN: '${{ github.token }}', VCPKG_BINARY_SOURCES: "${{ steps.vc.outputs.binary-sources || 'clear' }}" }
+        run: |
+          set -euo pipefail; cd src
+          $VCPKG_ROOT/vcpkg install --triplet x64-linux --x-install-root="$VCPKG_ROOT/installed" | tail -5
+          gh run download $CI_RUN -R $GITHUB_REPOSITORY -n bridge-artifact -D ../bridge; cp -r ../bridge/* ./
+          sed -i 's/\["cdylib", "staticlib", "rlib"\]/["cdylib"]/g' Cargo.toml
+          [ ${{ matrix.v }} = after ] && git apply ../h/files/cmexit.diff; git diff --stat
+          export DRMTAP_PREBUILT_DIR=$PWD
+          cargo build --locked --lib --features hwcodec,flutter,unix-file-copy-paste,drm,drm-wake --release 2>&1 | grep -E "^error|ui_cm_interface|Finished" || true
+          mkdir -p ../out; cp target/release/liblibrustdesk.so ../out/lib-${{ matrix.v }}.so; strip --strip-debug ../out/*.so; ls -l ../out; sha256sum ../out/*
+      - uses: actions/upload-artifact@v4
+        with: { name: "lib-${{ matrix.v }}", path: out, retention-days: 3 }

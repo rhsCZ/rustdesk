@@ -1,5 +1,5 @@
 diff --git a/flutter/lib/models/model.dart b/flutter/lib/models/model.dart
-index 91f2a3c..df82ec5 100644
+index 91f2a3ce9..791140931 100644
 --- a/flutter/lib/models/model.dart
 +++ b/flutter/lib/models/model.dart
 @@ -1020,7 +1020,9 @@ class FfiModel with ChangeNotifier {
@@ -21,12 +21,11 @@ index 91f2a3c..df82ec5 100644
      // Disable relative mouse mode before reconnecting to ensure cursor is released.
      parent.target?.inputModel.setRelativeMouseMode(false);
      _cancelPendingMonitorRestore();
-@@ -1166,6 +1169,14 @@ class FfiModel with ChangeNotifier {
+@@ -1166,6 +1169,13 @@ class FfiModel with ChangeNotifier {
        return;
      }
  
-+    // A login or logout on the peer also resets a direct connection. Wait long
-+    // enough for a click on the relay button.
++    // The peer also resets a direct connection when its user logs in or out.
 +    if (type == 'relay-hint' && hint.isEmpty && pi.isSet.isTrue) {
 +      _timer?.cancel();
 +      _timer = Timer(const Duration(seconds: 5),
@@ -38,7 +37,7 @@ index 91f2a3c..df82ec5 100644
          closeConnection();
 diff --git a/flutter/test/direct_reconnect_test.dart b/flutter/test/direct_reconnect_test.dart
 new file mode 100644
-index 0000000..0a371d9
+index 000000000..0a371d939
 --- /dev/null
 +++ b/flutter/test/direct_reconnect_test.dart
 @@ -0,0 +1,25 @@
