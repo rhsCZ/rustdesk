@@ -159,12 +159,12 @@ def exe():
 
 
 def procs():
-    r = []
-    for p in psutil.process_iter(["pid", "name", "cmdline"]):
-        n = (p.info["name"] or "").lower()
-        if n.startswith("rustdesk"):
-            r.append(p)
-    return r
+    for _ in range(5):  # a process that ends while it is read can raise anything on macOS
+        try:
+            return [p for p in psutil.process_iter(["pid", "name", "cmdline"]) if (p.info["name"] or "").lower().startswith("rustdesk")]
+        except Exception:  # noqa: BLE001
+            time.sleep(0.1)
+    return []
 
 
 def kill_all():
@@ -218,7 +218,7 @@ def conns(server=None):
             for c in p.net_connections("tcp"):
                 if c.raddr and c.raddr.port == PORT and c.status == psutil.CONN_ESTABLISHED:
                     n.add(c.laddr.port)
-        except psutil.Error:
+        except Exception:  # noqa: BLE001
             pass
     return n
 
@@ -295,7 +295,7 @@ def clog(n=12, since=None):
         for f in fs:
             if f.endswith(".log") and "server" not in d.replace(log_dir(), ""):
                 for l in open(os.path.join(d, f), errors="replace"):
-                    if any(k in l for k in ("Connection closed", "eset by", "relay", "Failed to connect")) and "HTTP" not in l:
+                    if any(k in l for k in ("client.rs:5092", "client.rs:5", "io_loop.rs:326")) and "online" not in l and "NAT" not in l:
                         L.append(l.strip()[11:190])
     for l in sorted(L)[-n:]:
         log("   log:", l)
