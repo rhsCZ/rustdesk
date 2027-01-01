@@ -1,0 +1,21 @@
+##### kde 30 times
+Fri 2027-01-01 03:36:53 UTC 52791 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:37:02 UTC 53472 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:37:11 UTC 54167 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:37:29 UTC 55547 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:37:38 UTC 56227 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:37:48 UTC 56910 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:37:58 UTC 57624 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:38:07 UTC 58335 1000 1000 SIGILL  none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:38:17 UTC 59045 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:38:26 UTC 59767 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:38:35 UTC 60445 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+Fri 2027-01-01 03:38:45 UTC 61126 1000 1000 SIGABRT none     /usr/share/rustdesk/rustdesk    -
+        Signal: 6 (ABRT) si_code: SI_TKILL
+  Command Line: /usr/share/rustdesk/rustdesk --cm
+     30 rustdesk[N]: eglMakeCurrent failed
+     24 rustdesk[N]: rustdesk: ../src/dispatch_common.c:N: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
+      3 rustdesk[N]: ../../../flutter/third_party/skia/modules/skparagraph/src/ParagraphBuilderImpl.cpp:N: fatal error: "check(fUnicode)"
+     30  ERROR [src/ui_interface.rs:1426] ipc connection closed: reset by the peer
+     30  INFO [src/ui_cm_interface.rs:563] cm ipc connection closed: reset by the peer
+--- end 03:38:51
