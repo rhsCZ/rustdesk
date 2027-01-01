@@ -12,5 +12,5 @@ while [ $idle -lt 360 ]; do
   if [ -z "$f" ]; then sleep 10; idle=$((idle+1)); continue; fi
   idle=0; b=$(basename $f .sh); git show FETCH_HEAD:$f > c.sh; touch done/$b.sh; echo "=== $b $(date -u +%T)"
   timeout 4200 bash -c ". files/lib.sh; . ./c.sh" 2>&1 | sed -u -E 's/\b[0-9]{9,10}\b/<num>/g; s/\b[0-9]{3} [0-9]{3} [0-9]{3,4}\b/<num>/g' | tee now.txt; echo "--- end $(date -u +%T)" >> now.txt; publish $b
-  [ $b = 99-stop ] && break
+  [[ $b == *-stop ]] && break
 done
