@@ -1,0 +1,26 @@
+a16de567163c34f0
+49cc122c5c028c1e
+##### k4 click 'Close'
+dialog after 4 looks, button at 515 579
+client screen k4-1s: 
+client screen k4-8s: 
+client screen k4-23s: 
+[2027-01-01 03:47:02.380159 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 79.438µs
+[2027-01-01 03:47:32.118766 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+##### k5 click 'Retry'
+dialog after 4 looks, button at 781 579
+client screen k5-1s: "J \ ‘ \ 
+client screen k5-8s: S, \ \ 
+client screen k5-23s: S, \ \ 
+[2027-01-01 03:49:03.785385 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 110.226µs
+[2027-01-01 03:49:32.670363 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+[2027-01-01 03:49:42.277378 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+##### k6 click 'Connect'
+dialog after 5 looks, button at 651 579
+client screen k6-1s: 5 10. 77.0.2 jocalh 
+client screen k6-8s: 9 \ 
+client screen k6-23s: 9 \ 
+[2027-01-01 03:51:19.319212 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 95.288µs
+[2027-01-01 03:51:45.141786 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+[2027-01-01 03:51:53.425468 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+--- end 03:52:21
