@@ -1,0 +1,37 @@
+a16de567163c34f0
+49cc122c5c028c1e
+##### r1 at 781
+blue button '#0071FF' at 03:57:57.485
+clicked 03:57:57.906
+client screen r1-12s: 9 \ 
+03:57:30.737213 IP 10.77.0.2.21118 > 10.77.0.1.45939: Flags [S.],  ack <num>, 
+03:57:57.229582 IP 10.77.0.2.21118 > 10.77.0.1.45939: Flags [R.],  ack 1125, 
+03:57:57.808631 IP 10.77.0.1.34513 > 10.77.0.2.21118: Flags [S],  
+03:57:57.808834 IP 10.77.0.2.21118 > 10.77.0.1.34513: Flags [R.],  ack <num>, 
+03:57:58.820889 IP 10.77.0.1.34795 > 10.77.0.2.21118: Flags [S],  
+03:57:58.821205 IP 10.77.0.2.21118 > 10.77.0.1.34795: Flags [R.],  ack <num>, 
+03:58:00.824259 IP 10.77.0.1.46865 > 10.77.0.2.21118: Flags [S],  
+03:58:00.824870 IP 10.77.0.2.21118 > 10.77.0.1.46865: Flags [S.],  ack <num>, 
+[2027-01-01 03:57:32.140144 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 101.399µs
+[2027-01-01 03:57:57.229699 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+[2027-01-01 03:57:57.810819 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:57:58.821296 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:58:02.313205 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+##### r2 at 651
+blue button '#0071FF' at 03:59:43.566
+clicked 03:59:43.994
+client screen r2-12s: \ \ 
+03:59:16.458885 IP 10.77.0.2.21118 > 10.77.0.1.39633: Flags [S.],  ack <num>, 
+03:59:43.255117 IP 10.77.0.2.21118 > 10.77.0.1.39633: Flags [R.],  ack 1224, 
+03:59:43.897535 IP 10.77.0.1.40681 > 10.77.0.2.21118: Flags [S],  
+03:59:43.897941 IP 10.77.0.2.21118 > 10.77.0.1.40681: Flags [R.],  ack <num>, 
+03:59:44.915837 IP 10.77.0.1.36897 > 10.77.0.2.21118: Flags [S],  
+03:59:44.916410 IP 10.77.0.2.21118 > 10.77.0.1.36897: Flags [R.],  ack <num>, 
+03:59:46.922680 IP 10.77.0.1.36887 > 10.77.0.2.21118: Flags [S],  
+03:59:46.923198 IP 10.77.0.2.21118 > 10.77.0.1.36887: Flags [S.],  ack <num>, 
+[2027-01-01 03:59:17.687781 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 1.995212ms
+[2027-01-01 03:59:43.255233 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+[2027-01-01 03:59:43.899457 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:59:44.916538 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:59:48.171534 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+--- end 03:59:59
