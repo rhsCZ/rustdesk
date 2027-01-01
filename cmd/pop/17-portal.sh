@@ -1,0 +1,5 @@
+. files/cm.sh; . files/exitcm.sh; cp files/rd.py files/ctl.py py/; vmcp files/picker.py root@$G:/root/
+srv() { vm "echo '-- servers'; pgrep -af 'rustdesk --server' | grep -v sudo; journalctl --no-pager --since '$1' | grep -iE 'gst_|GStreamer|fUnicode|eglMakeCurrent|epoxy|dumped|segfault|COMMAND=/usr/share/rustdesk/rustdesk --server' | sed -E 's/^.{16}[^ ]+ //; s/[0-9]{3,}/N/g; s/0x[0-9a-fN]+/P/g' | cut -c1-200 | sort | uniq -c | sort -rn | head -14; coredumpctl list --no-pager --since '$1' | tail -14"; }
+run() { local t=$(vm 'date "+%F %T"'); vm 'systemd-run -q --collect --unit=pick python3 -I /root/picker.py 420'; sleep 4; GAP=5 cmloop $1 12 12 | grep -E "^session|^####|guest screen|WARN"; srv "$t"; vm 'systemctl stop pick'; }
+vm 'rustdesk --option allow-drm-capture N; sleep 1; systemctl restart rustdesk; sleep 8; grep drm /root/.config/rustdesk/RustDesk2.toml; dpkg -l | grep -i rustdesk | cut -c1-90'; run portal-a
+vm 'dpkg -r rustdesk-unattended-wayland rustdesk >/dev/null 2>&1'; old151 _ ""; vmreboot 30; login_q 40; vm 'dpkg -l | grep -i rustdesk | cut -c1-90'; run portal-b
