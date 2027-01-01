@@ -1,0 +1,12 @@
+i 0
+├─ /Scripting
+│ └─ /Scripting/Script0
+Jan 01 02:48:44 localhost audit[3295]: CRED_ACQ pid=3295 uid=0 auid=0 ses=24 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_rootok acct="alice" exe="/usr/b
+Jan 01 02:48:44 localhost runuser[3295]: pam_unix(runuser:session): session opened for user alice(uid=1000) by root(uid=0)
+Jan 01 02:48:44 localhost audit[3295]: USER_START pid=3295 uid=0 auid=0 ses=24 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:session_open grantors=pam_keyinit,pam_limits,pam_u
+Jan 01 02:48:44 localhost kwin_wayland[1711]: Skipped method "borderActivated" : Type not registered with QtDBus in parameter list: KWin::ElectricBorder
+Jan 01 02:48:44 localhost kwin_wayland[1711]: Skipped method "borderActivated" : Type not registered with QtDBus in parameter list: KWin::ElectricBorder
+Jan 01 02:48:45 localhost runuser[3295]: pam_unix(runuser:session): session closed for user alice
+Jan 01 02:48:45 localhost audit[3295]: USER_END pid=3295 uid=0 auid=0 ses=24 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:session_close grantors=pam_keyinit,pam_limits,pam_un
+Jan 01 02:48:45 localhost audit[3295]: CRED_DISP pid=3295 uid=0 auid=0 ses=24 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 msg='op=PAM:setcred grantors=pam_rootok acct="alice" exe="/usr/
+--- end 02:48:46
