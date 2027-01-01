@@ -1,0 +1,411 @@
+f7760dad505b5eca1e99531f15b4de21e83acc7dbfce77a3ba456ef2afb0e961  old.deb
+install=0
+allow-drm-capture = 'Y'
+8 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    965 root     Fri Jan  1 02:39:26 2027 /usr/bin/rustdesk --service
+   2630 root     Fri Jan  1 02:40:02 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2634 alice    Fri Jan  1 02:40:02 2027 /usr/share/rustdesk/rustdesk --server
+   2758 alice    Fri Jan  1 02:40:03 2027 /usr/share/rustdesk/rustdesk --tray
+##### v151: 12 sessions, 9 s each; rustdesk	1.5.5
+session  1 cm after 3 s: 4872(3s)       at the end: 4872(12s)      4 s later: -          host ended it: None
+session  2 cm after 3 s: 6021(3s)       at the end: 6021(12s)      4 s later: -          host ended it: None
+session  3 cm after 3 s: 7066(3s)       at the end: 7066(12s)      4 s later: -          host ended it: None
+session  4 cm after 3 s: 8075(3s)       at the end: 8075(12s)      4 s later: -          host ended it: None
+session  5 cm after 3 s: 9083(3s)       at the end: 9083(12s)      4 s later: -          host ended it: None
+session  6 cm after 3 s: 10234(3s)      at the end: 10234(12s)     4 s later: -          host ended it: None
+session  7 cm after 3 s: 11258(3s)      at the end: 11258(12s)     4 s later: -          host ended it: None
+session  8 cm after 3 s: 12268(3s)      at the end: 12268(12s)     4 s later: -          host ended it: None
+session  9 cm after 3 s: 13283(3s)      at the end: 13283(12s)     4 s later: -          host ended it: None
+session 10 cm after 3 s: 14422(3s)      at the end: 14422(12s)     4 s later: -          host ended it: None
+session 11 cm after 3 s: 15445(3s)      at the end: 15445(12s)     4 s later: -          host ended it: None
+session 12 cm after 3 s: 16462(3s)      at the end: 16462(12s)     4 s later: -          host ended it: None
+guest screen v151: 1280x800 69451 colours
+     36 rustdesk: Attempted to set message handler on an FlBinaryMessenger without an engine
+     24 rustdesk: libEGL warning: failed to get driver name for fd -1
+     24 rustdesk: <asynchronous suspension>
+     20 rustdesk: libEGL warning: egl: failed to create dri2 screen
+     13 rustdesk: flutter: Bring window 'null' on top
+     12 rustdesk: libEGL warning: MESA-LOADER: failed to retrieve device information
+     12 rustdesk: flutter: registerEventHandler theme theme
+     12 rustdesk: flutter: registerEventHandler load_recent_peers recent peer
+     12 rustdesk: flutter: registerEventHandler load_lan_peers discovered peer
+     12 rustdesk: flutter: registerEventHandler load_group_peers group peer
+     12 rustdesk: flutter: registerEventHandler load_fav_peers fav peer
+     12 rustdesk: flutter: registerEventHandler load_address_book_peers address book peer
+     12 rustdesk: flutter: registerEventHandler language language
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines recent peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines group peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines fav peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines discovered peer
+     12 rustdesk: flutter: registerEventHandler callback_query_onlines address book peer
+     12 rustdesk: flutter: model  closed
+     12 rustdesk: flutter: launch args: [--cm]
+     12 rustdesk: flutter: initializing FFI cm
+     12 rustdesk: flutter: _globalFFI init end
+     12 rustdesk: flutter: _globalFFI init
+     12 rustdesk: flutter: _appType:cm,info1-id:94bdd251040546bbbaf9171cd833343b,info2-name:Ubuntu,dir:/home/alice/Documents
+     12 rustdesk: flutter: --cm started
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-40-59.log
+[2027-01-01 02:40:59.731833 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:40:59.734005 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:41:00.004505 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:41:00.004578 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:41:00.004617 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1665
+[2027-01-01 02:41:12.243540 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:41:12.243631 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-36-21.log
+[2027-01-01 02:36:21.735823 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:36:21.741595 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:36:21.937809 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:36:21.937907 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:36:21.937992 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 133
+[2027-01-01 02:36:34.125875 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:36:34.125997 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-38-20.log
+[2027-01-01 02:38:20.714236 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:38:20.714292 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:38:20.935854 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:38:20.935904 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:38:20.935953 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1482
+[2027-01-01 02:38:32.907056 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:38:32.907180 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-09-19.log
+[2027-01-01 02:09:19.794622 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:09:19.794613 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:09:19.818661 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:09:19.818719 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:09:19.818761 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 481
+[2027-01-01 02:10:15.866433 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:10:15.866539 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-42-58.log
+[2027-01-01 02:42:58.908282 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:42:58.913646 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:42:59.113658 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:42:59.113715 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:42:59.113759 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1744
+[2027-01-01 02:43:11.318007 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:43:11.318111 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-36-55.log
+[2027-01-01 02:36:55.754049 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:36:55.759179 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:36:56.016702 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:36:56.016783 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:36:56.016830 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1478
+[2027-01-01 02:37:07.990362 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:37:07.990468 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-41-50.log
+[2027-01-01 02:41:50.835467 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:41:50.837527 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:41:51.067656 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:41:51.067706 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:41:51.067733 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1668
+[2027-01-01 02:42:03.320968 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:42:03.321073 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_rCURRENT.log
+[2027-01-01 02:43:49.996304 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:43:50.003807 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:43:50.222607 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:43:50.222664 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:43:50.222700 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 533
+[2027-01-01 02:44:02.179769 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:44:02.179905 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-43-16.log
+[2027-01-01 02:43:16.014549 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:43:16.019547 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:43:16.269672 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:43:16.269736 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:43:16.269784 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 531
+[2027-01-01 02:43:28.267105 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:43:28.267210 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-35-30.log
+[2027-01-01 02:35:30.766139 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:35:30.769968 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:35:30.815648 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:35:30.815742 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:35:30.815794 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 856
+[2027-01-01 02:35:43.077436 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:35:43.077541 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-37-46.log
+[2027-01-01 02:37:46.836223 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:37:46.841355 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:37:47.080969 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:37:47.081024 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:37:47.081073 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1481
+[2027-01-01 02:37:59.039478 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:37:59.039614 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-40-42.log
+[2027-01-01 02:40:42.712119 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:40:42.712895 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:40:42.763439 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:40:42.763503 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:40:42.763549 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 124
+[2027-01-01 02:40:55.019954 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:40:55.020039 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-35-47.log
+[2027-01-01 02:35:47.772558 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:35:47.781537 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:35:48.049354 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:35:48.049585 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:35:48.049637 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 131
+[2027-01-01 02:36:00.040405 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:36:00.040514 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-43-32.log
+[2027-01-01 02:43:32.987247 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:43:33.002961 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:43:33.222482 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:43:33.222536 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:43:33.222604 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 532
+[2027-01-01 02:43:45.264547 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:43:45.264641 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-37-12.log
+[2027-01-01 02:37:12.714105 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:37:12.716484 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:37:12.944145 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:37:12.944206 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:37:12.944248 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1479
+[2027-01-01 02:37:24.926468 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:37:24.926575 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-42-41.log
+[2027-01-01 02:42:41.927506 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:42:41.938087 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:42:42.171116 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:42:42.171184 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:42:42.171225 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1743
+[2027-01-01 02:42:54.162945 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:42:54.163045 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-36-38.log
+[2027-01-01 02:36:38.864538 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:36:38.881366 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:36:39.087607 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:36:39.087655 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:36:39.087727 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 134
+[2027-01-01 02:36:51.040147 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:36:51.040249 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-36-04.log
+[2027-01-01 02:36:04.783534 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:36:04.789588 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:36:05.013942 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:36:05.014011 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:36:05.014062 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 132
+[2027-01-01 02:36:16.978018 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:36:16.978121 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-42-08.log
+[2027-01-01 02:42:08.053261 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:42:08.068073 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:42:08.282048 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:42:08.282112 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:42:08.282150 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1741
+[2027-01-01 02:42:20.237369 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:42:20.237454 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-41-16.log
+[2027-01-01 02:41:16.989469 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:41:16.990574 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:41:17.198908 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:41:17.198964 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:41:17.199030 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1666
+[2027-01-01 02:41:29.178404 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:41:29.178514 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-38-03.log
+[2027-01-01 02:38:03.762951 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:38:03.767439 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:38:04.013782 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:38:04.013841 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:38:04.013894 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1481
+[2027-01-01 02:38:15.973824 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:38:15.973929 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-38-37.log
+[2027-01-01 02:38:37.655595 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:38:37.662043 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:38:37.871347 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:38:37.871549 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:38:37.871600 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1483
+[2027-01-01 02:38:50.071411 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:38:50.071519 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-42-24.log
+[2027-01-01 02:42:24.984217 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:42:24.987048 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:42:25.192891 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:42:25.192947 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:42:25.192985 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1742
+[2027-01-01 02:42:37.207208 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:42:37.207319 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-37-29.log
+[2027-01-01 02:37:29.635577 +00:00] INFO [src/ipc.rs:796] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:37:29.643101 +00:00] INFO [src/ipc.rs:796] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:37:29.880907 +00:00] DEBUG [src/ui_cm_interface.rs:929] Got new connection
+[2027-01-01 02:37:29.880958 +00:00] DEBUG [src/ui_cm_interface.rs:837] ipc task begin
+[2027-01-01 02:37:29.881009 +00:00] DEBUG [src/ui_cm_interface.rs:569] conn_id: 1480
+[2027-01-01 02:37:42.127273 +00:00] INFO [src/ui_cm_interface.rs:581] cm ipc connection closed from connection request
+[2027-01-01 02:37:42.127369 +00:00] DEBUG [src/ui_cm_interface.rs:865] ipc task end
+-- /home/alice/.local/share/logs/RustDesk/cm/rustdesk_r2027-01-01_02-41-33.log
+[2027-01-01 02:41:33.903109 +00:00] INFO [src/ipc.rs:746] Started ipc_pa server at path: /tmp/RustDesk-1000/ipc_pa
+[2027-01-01 02:41:33.919116 +00:00] INFO [src/ipc.rs:746] Started ipc_cm server at path: /tmp/RustDesk-1000/ipc_cm
+[2027-01-01 02:41:34.139833 +00:00] DEBUG [src/ui_cm_interface.rs:862] Got new connection
+[2027-01-01 02:41:34.139957 +00:00] DEBUG [src/ui_cm_interface.rs:816] ipc task begin
+[2027-01-01 02:41:34.139991 +00:00] DEBUG [src/ui_cm_interface.rs:558] conn_id: 1667
+[2027-01-01 02:41:46.116981 +00:00] INFO [src/ui_cm_interface.rs:569] cm ipc connection closed from connection request
+[2027-01-01 02:41:46.117329 +00:00] DEBUG [src/ui_cm_interface.rs:841] ipc task end
+     13  WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+     12  WARN [src/server/connection.rs:2872] ipc to connection manager exit: expected
+      7  WARN [src/server/connection.rs:3065] ipc to connection manager exit: Failed to connect to connection manager
+-- coredumps
+TIME                         PID UID GID SIG     COREFILE EXE                          SIZE
+Fri 2027-01-01 01:54:36 UTC 3125 986 986 SIGABRT present  /usr/share/rustdesk/rustdesk 1.0M
+Fri 2027-01-01 02:00:57 UTC 3135 986 986 SIGABRT present  /usr/share/rustdesk/rustdesk 1.0M
+Fri 2027-01-01 02:09:16 UTC 2583 986 986 SIGABRT present  /usr/share/rustdesk/rustdesk 1.0M
+== 3125
+           PID: 3125 (rustdesk)
+           UID: 986 (cosmic-greeter)
+           GID: 986 (cosmic-greeter)
+        Signal: 6 (ABRT)
+     Timestamp: Fri 2027-01-01 01:54:36 UTC (49min ago)
+  Command Line: /usr/share/rustdesk/rustdesk --wayland-display-probe
+    Executable: /usr/share/rustdesk/rustdesk
+ Control Group: /system.slice/rustdesk.service
+          Unit: rustdesk.service
+         Slice: system.slice
+  Size on Disk: 1.0M
+       Message: Process 3125 (rustdesk) of user 986 dumped core.
+                
+                Module libzstd.so.1 from deb libzstd-1.5.5+dfsg2-2ubuntu0.1.amd64
+                Module libsystemd.so.0 from deb systemd-255.4-1ubuntu8.19pop0~<num>~24.04~262549a.amd64
+                Module libgcc_s.so.1 from deb gcc-14-14.2.0-4ubuntu2~24.04.2.amd64
+                Module libstdc++.so.6 from deb gcc-14-14.2.0-4ubuntu2~24.04.2.amd64
+                Module libwindow_size_plugin.so without build-id.
+                Module libwindow_manager_plugin.so without build-id.
+                Module liburl_launcher_linux_plugin.so without build-id.
+                Module libtexture_rgba_renderer_plugin.so without build-id.
+                Module libscreen_retriever_plugin.so without build-id.
+                Module libflutter_custom_cursor_plugin.so without build-id.
+                Module libfile_selector_linux_plugin.so without build-id.
+                Module libdesktop_multi_window_plugin.so without build-id.
+                Module libdesktop_drop_plugin.so without build-id.
+                Module rustdesk without build-id.
+                Stack trace of thread 3125:
+                #0  0x00007a747009e92c __pthread_kill_implementation (libc.so.6 + 0x9e92c)
+                #1  0x00007a74700452ae __GI_raise (libc.so.6 + 0x452ae)
+                #2  0x00007a74700288ff __GI_abort (libc.so.6 + 0x288ff)
+                #3  0x00007a746d7064b7 n/a (librustdesk.so + 0x13064b7)
+                #4  0x00007a746d7064a6 n/a (librustdesk.so + 0x13064a6)
+                #5  0x00007a746da11bf6 n/a (librustdesk.so + 0x1611bf6)
+                #6  0x00007a746da1a6f3 n/a (librustdesk.so + 0x161a6f3)
+                #7  0x00007a746da1a37c n/a (librustdesk.so + 0x161a37c)
+                #8  0x00007a746da1a2d6 n/a (librustdesk.so + 0x161a2d6)
+                #9  0x00007a746da1a2c1 n/a (librustdesk.so + 0x161a2c1)
+                #10 0x00007a746c8e89f4 n/a (librustdesk.so + 0x4e89f4)
+                #11 0x00007a746da0d0f4 n/a (librustdesk.so + 0x160d0f4)
+                #12 0x00007a746d26b3ec n/a (librustdesk.so + 0xe6b3ec)
+                #13 0x00007a746ce9767f n/a (librustdesk.so + 0xa9767f)
+                #14 0x00007a746d072ba9 n/a (librustdesk.so + 0xc72ba9)
+                #15 0x00007a746d02ba02 rustdesk_core_main (librustdesk.so + 0xc2ba02)
+                #16 0x0000000000403efc _Z26flutter_rustdesk_core_mainv (rustdesk + 0x3efc)
+                #17 0x0000000000404114 main (rustdesk + 0x4114)
+                #18 0x00007a747002a1ca __libc_start_call_main (libc.so.6 + 0x2a1ca)
+                #19 0x00007a747002a28b __libc_start_main_impl (libc.so.6 + 0x2a28b)
+                #20 0x0000000000403d8a _start (rustdesk + 0x3d8a)
+                ELF object binary architecture: AMD x86-64
+== 3135
+           PID: 3135 (rustdesk)
+           UID: 986 (cosmic-greeter)
+           GID: 986 (cosmic-greeter)
+        Signal: 6 (ABRT)
+     Timestamp: Fri 2027-01-01 02:00:57 UTC (43min ago)
+  Command Line: /usr/share/rustdesk/rustdesk --wayland-display-probe
+    Executable: /usr/share/rustdesk/rustdesk
+ Control Group: /system.slice/rustdesk.service
+          Unit: rustdesk.service
+         Slice: system.slice
+  Size on Disk: 1.0M
+       Message: Process 3135 (rustdesk) of user 986 dumped core.
+                
+                Module libzstd.so.1 from deb libzstd-1.5.5+dfsg2-2ubuntu0.1.amd64
+                Module libsystemd.so.0 from deb systemd-255.4-1ubuntu8.19pop0~<num>~24.04~262549a.amd64
+                Module libgcc_s.so.1 from deb gcc-14-14.2.0-4ubuntu2~24.04.2.amd64
+                Module libstdc++.so.6 from deb gcc-14-14.2.0-4ubuntu2~24.04.2.amd64
+                Module libwindow_size_plugin.so without build-id.
+                Module libwindow_manager_plugin.so without build-id.
+                Module liburl_launcher_linux_plugin.so without build-id.
+                Module libtexture_rgba_renderer_plugin.so without build-id.
+                Module libscreen_retriever_plugin.so without build-id.
+                Module libflutter_custom_cursor_plugin.so without build-id.
+                Module libfile_selector_linux_plugin.so without build-id.
+                Module libdesktop_multi_window_plugin.so without build-id.
+                Module libdesktop_drop_plugin.so without build-id.
+                Module rustdesk without build-id.
+                Stack trace of thread 3135:
+                #0  0x00007eda1ea9e92c __pthread_kill_implementation (libc.so.6 + 0x9e92c)
+                #1  0x00007eda1ea452ae __GI_raise (libc.so.6 + 0x452ae)
+                #2  0x00007eda1ea288ff __GI_abort (libc.so.6 + 0x288ff)
+                #3  0x00007eda1c1064b7 n/a (librustdesk.so + 0x13064b7)
+                #4  0x00007eda1c1064a6 n/a (librustdesk.so + 0x13064a6)
+                #5  0x00007eda1c411bf6 n/a (librustdesk.so + 0x1611bf6)
+                #6  0x00007eda1c41a6f3 n/a (librustdesk.so + 0x161a6f3)
+                #7  0x00007eda1c41a37c n/a (librustdesk.so + 0x161a37c)
+                #8  0x00007eda1c41a2d6 n/a (librustdesk.so + 0x161a2d6)
+                #9  0x00007eda1c41a2c1 n/a (librustdesk.so + 0x161a2c1)
+                #10 0x00007eda1b2e89f4 n/a (librustdesk.so + 0x4e89f4)
+                #11 0x00007eda1c40d0f4 n/a (librustdesk.so + 0x160d0f4)
+                #12 0x00007eda1bc6b3ec n/a (librustdesk.so + 0xe6b3ec)
+                #13 0x00007eda1b89767f n/a (librustdesk.so + 0xa9767f)
+                #14 0x00007eda1ba72ba9 n/a (librustdesk.so + 0xc72ba9)
+                #15 0x00007eda1ba2ba02 rustdesk_core_main (librustdesk.so + 0xc2ba02)
+                #16 0x0000000000403efc _Z26flutter_rustdesk_core_mainv (rustdesk + 0x3efc)
+                #17 0x0000000000404114 main (rustdesk + 0x4114)
+                #18 0x00007eda1ea2a1ca __libc_start_call_main (libc.so.6 + 0x2a1ca)
+                #19 0x00007eda1ea2a28b __libc_start_main_impl (libc.so.6 + 0x2a28b)
+                #20 0x0000000000403d8a _start (rustdesk + 0x3d8a)
+                ELF object binary architecture: AMD x86-64
+== 2583
+           PID: 2583 (rustdesk)
+           UID: 986 (cosmic-greeter)
+           GID: 986 (cosmic-greeter)
+        Signal: 6 (ABRT)
+     Timestamp: Fri 2027-01-01 02:09:16 UTC (34min ago)
+  Command Line: /usr/share/rustdesk/rustdesk --wayland-display-probe
+    Executable: /usr/share/rustdesk/rustdesk
+ Control Group: /system.slice/rustdesk.service
+          Unit: rustdesk.service
+         Slice: system.slice
+  Size on Disk: 1.0M
+       Message: Process 2583 (rustdesk) of user 986 dumped core.
+                
+                Module libzstd.so.1 from deb libzstd-1.5.5+dfsg2-2ubuntu0.1.amd64
+                Module libsystemd.so.0 from deb systemd-255.4-1ubuntu8.19pop0~<num>~24.04~262549a.amd64
+                Module libgcc_s.so.1 from deb gcc-14-14.2.0-4ubuntu2~24.04.2.amd64
+                Module libstdc++.so.6 from deb gcc-14-14.2.0-4ubuntu2~24.04.2.amd64
+                Module libwindow_size_plugin.so without build-id.
+                Module libwindow_manager_plugin.so without build-id.
+                Module liburl_launcher_linux_plugin.so without build-id.
+                Module libtexture_rgba_renderer_plugin.so without build-id.
+                Module libscreen_retriever_plugin.so without build-id.
+                Module libflutter_custom_cursor_plugin.so without build-id.
+                Module libfile_selector_linux_plugin.so without build-id.
+                Module libdesktop_multi_window_plugin.so without build-id.
+                Module libdesktop_drop_plugin.so without build-id.
+                Module rustdesk without build-id.
+                Stack trace of thread 2583:
+                #0  0x00007de6ab29e92c __pthread_kill_implementation (libc.so.6 + 0x9e92c)
+                #1  0x00007de6ab2452ae __GI_raise (libc.so.6 + 0x452ae)
+                #2  0x00007de6ab2288ff __GI_abort (libc.so.6 + 0x288ff)
+                #3  0x00007de6a8b064b7 n/a (librustdesk.so + 0x13064b7)
+                #4  0x00007de6a8b064a6 n/a (librustdesk.so + 0x13064a6)
+                #5  0x00007de6a8e11bf6 n/a (librustdesk.so + 0x1611bf6)
+                #6  0x00007de6a8e1a6f3 n/a (librustdesk.so + 0x161a6f3)
+                #7  0x00007de6a8e1a37c n/a (librustdesk.so + 0x161a37c)
+                #8  0x00007de6a8e1a2d6 n/a (librustdesk.so + 0x161a2d6)
+                #9  0x00007de6a8e1a2c1 n/a (librustdesk.so + 0x161a2c1)
+                #10 0x00007de6a7ce89f4 n/a (librustdesk.so + 0x4e89f4)
+                #11 0x00007de6a8e0d0f4 n/a (librustdesk.so + 0x160d0f4)
+                #12 0x00007de6a866b3ec n/a (librustdesk.so + 0xe6b3ec)
+                #13 0x00007de6a829767f n/a (librustdesk.so + 0xa9767f)
+                #14 0x00007de6a8472ba9 n/a (librustdesk.so + 0xc72ba9)
+                #15 0x00007de6a842ba02 rustdesk_core_main (librustdesk.so + 0xc2ba02)
+                #16 0x0000000000403efc _Z26flutter_rustdesk_core_mainv (rustdesk + 0x3efc)
+                #17 0x0000000000404114 main (rustdesk + 0x4114)
+                #18 0x00007de6ab22a1ca __libc_start_call_main (libc.so.6 + 0x2a1ca)
+                #19 0x00007de6ab22a28b __libc_start_main_impl (libc.so.6 + 0x2a28b)
+                #20 0x0000000000403d8a _start (rustdesk + 0x3d8a)
+                ELF object binary architecture: AMD x86-64
+master again=0
+rustdesk	1.5.5
+--- end 02:44:23
