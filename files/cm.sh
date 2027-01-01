@@ -28,5 +28,5 @@ cmloop() {
 }
 login_q() { for k in $QPRE; do mon "sendkey $k"; sleep 2; done; type_ $OSPW; mon "sendkey ret"; sleep ${1:-40}; }
 old151() { # unattended-wayland build of 1.5.1
-  curl -fsSLo old.deb https://github.com/rustdesk/rustdesk/releases/download/1.5.1/rustdesk-${2:-unattended-wayland-}1.5.1-x86_64.deb; sha256sum old.deb; vmcp old.deb root@$G:/root/; vm 'DEBIAN_FRONTEND=noninteractive apt-get install -yq --allow-downgrades /root/old.deb > /tmp/old.log 2>&1; echo install=$?'
+  curl -fsSLo old.deb https://github.com/rustdesk/rustdesk/releases/download/1.5.1/rustdesk-${2-unattended-wayland-}1.5.1-x86_64.deb; sha256sum old.deb; vmcp old.deb root@$G:/root/; vm 'DEBIAN_FRONTEND=noninteractive apt-get install -yq --allow-downgrades /root/old.deb > /tmp/old.log 2>&1; echo install=$?'
 }
