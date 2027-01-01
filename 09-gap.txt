@@ -1,0 +1,20 @@
+ii  rustdesk                                       1.5.5                                  
+rc  rustdesk-unattended-wayland                    1.5.1                                  
+563ca2d56923
+563ca2d56923
+##### now 563ca2d56923
+pairs 42 sessions ended by the host 0
+     84  WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+master=0
+563ca2d56923
+direct-server = 'Y'
+allow-drm-capture = 'Y'
+5 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+    971 root     Fri Jan  1 02:57:35 2027 /usr/bin/rustdesk --service
+   2196 root     Fri Jan  1 02:58:11 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   2206 alice    Fri Jan  1 02:58:11 2027 /usr/share/rustdesk/rustdesk --server
+   2297 alice    Fri Jan  1 02:58:11 2027 /usr/share/rustdesk/rustdesk --tray
+##### master 563ca2d56923
+pairs 42 sessions ended by the host 0
+     84  WARN [src/server/connection.rs:3065] ipc to connection manager exit: expected
+--- end 03:07:44
