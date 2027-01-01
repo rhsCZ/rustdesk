@@ -1,0 +1,13 @@
+LISTEN 0      128          0.0.0.0:21118      0.0.0.0:*    users:(("python3",pid=25907,fd=
+      4 1000 alice seat0 1608   user          tty2 no   -
+      5 1000 alice -     1614   manager       -    no   -
+== m155 1 before: WIN|10.77.0.12 - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+guest screen m155-before: 1280x800 9431 colours
+   main closed: WIN|10.77.0.12 - Remote Desktop - RustDesk  procs 1
+guest screen m155-main: 1280x800 9073 colours
+   all closed:  procs 0 
+guest screen m155-all: 1280x800 50250 colours
+== m155 2 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+--- end 02:52:41
