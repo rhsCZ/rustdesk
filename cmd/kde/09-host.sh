@@ -1,0 +1,1 @@
+. files/mainwin.sh; pgrep -af "[r]ustdesk" | cut -c1-120; tail -5 host.out | cut -c1-200; tail -15 $(find hh -name '*.log') 2>/dev/null | cut -c1-200; cat hh/.config/rustdesk/RustDesk2.toml | grep -v pass; ss -ltnp | grep 2111
