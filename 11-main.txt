@@ -1,0 +1,40 @@
+== m155 1 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+guest screen m155-before: 1280x800 9132 colours
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+guest screen m155-main: 1280x800 9097 colours
+   all closed:  procs 0 
+guest screen m155-all: 1280x800 50250 colours
+== m155 2 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 3 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 4 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 5 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 6 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 7 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 8 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 9 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 10 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 11 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+== m155 12 before: WIN|10.77.0.12@win - Remote Desktop - RustDesk WIN|RustDesk  procs 1
+   main closed: WIN|10.77.0.12@win - Remote Desktop - RustDesk  procs 1
+   all closed:  procs 0 
+--- end 03:02:40
