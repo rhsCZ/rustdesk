@@ -1,0 +1,10 @@
+2473 bash -c systemctl stop rustdesk; sleep 1; pgrep -af "[r]ustdesk" | cut -c1-90
+guest screen gui0: 1280x800 15852 colours
+guest screen gui1: 1280x800 4222 colours
+2559 rustdesk
+flutter: registerEventHandler load_lan_peers discovered peer
+flutter: CustomTouchGestureRecognizer init
+flutter: onFocusChange(window active:true) true
+flutter: onFocusChange(window active:true) false
+flutter: create pixelbuffer texture: peerId: 10.77.0.12 display:0, textureId:<num>, texturePtr:<num>
+--- end 02:47:20
