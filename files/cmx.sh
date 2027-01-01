@@ -2,7 +2,7 @@
 LIBRUN=53097053887; DTRUN=53094818786
 libs() { for a in lib-before lib-after drmtap; do r=$LIBRUN; [ $a = drmtap ] && r=$DTRUN; [ -d $W/$a ] || gh run download $r -R rustdesk/rustdesk -n $a -D $W/$a; done; ls -l $W/lib-*/*.so $W/drmtap/*.so | awk '{print $5,$9}'; }
 swaplib() { # before|after: the library of the guest
-  vmcp $W/lib-$1/lib-$1.so root@$G:/root/new.so; vm 'systemctl stop rustdesk; pkill -9 -f "[r]ustdesk --"; L=/usr/share/rustdesk/lib/librustdesk.so; cat /root/new.so > $L; restorecon $L 2>/dev/null; sha256sum $L | cut -c1-16; systemctl start rustdesk; sleep 14; pgrep -af "[r]ustdesk --server" | cut -c1-80'
+  for _k in 1 2 3 4; do wait_ssh; vmcp $W/lib-$1/lib-$1.so root@$G:/root/new.so && break; sleep 5; done; vm "systemctl mask suspend.target sleep.target hibernate.target >/dev/null 2>&1"; vm 'systemctl stop rustdesk; pkill -9 -f "[r]ustdesk --"; L=/usr/share/rustdesk/lib/librustdesk.so; cat /root/new.so > $L; restorecon $L 2>/dev/null; sha256sum $L | cut -c1-16; systemctl start rustdesk; sleep 14; pgrep -af "[r]ustdesk --server" | cut -c1-80'
 }
 swapdrm() { # after|orig
   [ $1 = after ] && vmcp $W/drmtap/libdrmtap-after.so root@$G:/root/dt-after.so
