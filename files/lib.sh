@@ -15,7 +15,7 @@ host() { # image url
     xvfb openbox xdotool x11-utils tesseract-ocr dbus-x11 libegl1 libgles2 libgl1 libegl-mesa0 libgbm1 libgtk-3-0t64 libxdo3 libva2 libva-drm2 libva-x11-2 libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libxfixes3 libasound2t64 libpulse0 libgstreamer-plugins-base1.0-0 gstreamer1.0-pipewire libayatana-appindicator3-1 > hostapt.log 2>&1; echo "host apt=$?"
   mkdir -p py cl; cp files/rd.py files/ctl.py files/message.proto py/; (cd py; protoc --python_out=. message.proto)
   N=https://github.com/rustdesk/rustdesk/releases/download/nightly
-  curl -fsSLo rd.deb $N/rustdesk-1.5.5-x86_64.deb; curl -fsSLo rd.rpm $N/rustdesk-1.5.5-0.x86_64.rpm; sha256sum rd.deb rd.rpm; dpkg-deb -x rd.deb cl
+  gh run download 53060630891 -R rustdesk/rustdesk -n rustdesk-1.5.5-x86_64.deb -D debd; cp debd/*.deb rd.deb; curl -fsSLo rd.rpm $N/rustdesk-1.5.5-0.x86_64.rpm; sha256sum rd.deb rd.rpm; dpkg-deb -x rd.deb cl
   curl -fsSLo base.img $1; ls -l base.img | awk '{print $5}'; sha256sum base.img
   qemu-img create -q -f qcow2 -F qcow2 -b base.img vm.qcow2 40G; ssh-keygen -q -t ed25519 -N '' -f vmkey
   cat > user-data <<UD
@@ -54,7 +54,7 @@ boot() {
 pkgs() { vm "export DEBIAN_FRONTEND=noninteractive; apt-get update -q >/dev/null; apt-get install -yq $* > /tmp/apt.log 2>&1; echo apt=\$?; tail -2 /tmp/apt.log"; }
 rdopts() { # after the first boot with a display
   vmsh <<X
-rustdesk --option custom-rendezvous-server 127.0.0.1; rustdesk --option direct-server Y; rustdesk --option allow-auto-update N; rustdesk --option verification-method use-permanent-password; rustdesk --option allow-drm-capture Y
+rustdesk --option custom-rendezvous-server ${RS:-127.0.0.1}; ${RK:+rustdesk --option key $RK;} rustdesk --option direct-server Y; rustdesk --option allow-auto-update N; rustdesk --option verification-method use-permanent-password; rustdesk --option allow-drm-capture Y
 rustdesk --password $RDPW; sleep 2; systemctl restart rustdesk; sleep 12; grep -E "direct-server|custom-rend|drm" /root/.config/rustdesk/RustDesk2.toml; ss -ltnp | grep 21118 | cut -c1-120
 X
 }
