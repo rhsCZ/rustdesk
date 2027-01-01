@@ -1,0 +1,117 @@
+##### g1 mode=q
+client screen g1-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:43:37
+client screen g1-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g1-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g1-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g1-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen g1-guest: 1280x800 6424 colours
+11 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+12 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+   1539 root     Fri Jan  1 02:42:26 2027 /usr/bin/rustdesk --service
+   5590 root     Fri Jan  1 02:43:42 2027 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.HSMK13 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SES
+   5607 alice    Fri Jan  1 02:43:42 2027 /usr/share/rustdesk/rustdesk --server
+   5642 alice    Fri Jan  1 02:43:42 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:43:43.206269 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:43:44.213219 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:43:16.201600 IP 10.77.0.1.34601 > 10.77.0.2.21118: Flags [S],  
+02:43:16.202471 IP 10.77.0.2.21118 > 10.77.0.1.34601: Flags [S.],  ack <num>, 
+02:43:43.205944 IP 10.77.0.2.21118 > 10.77.0.1.34601: Flags [F.],  ack 204, 
+02:43:43.207227 IP 10.77.0.1.34601 > 10.77.0.2.21118: Flags [F.],  ack 155, 
+02:43:44.212931 IP 10.77.0.1.34183 > 10.77.0.2.21118: Flags [S],  
+02:43:44.213128 IP 10.77.0.2.21118 > 10.77.0.1.34183: Flags [R.],  ack <num>, 
+-- guest processes
+02:43:14.593 2953:gdm-greeter:--server 
+02:43:41.250 2953:gdm-greeter:--server 5005:gdm-greeter:--cm 
+02:43:42.924 
+02:43:43.372 5607:alice:--server 
+##### g2 mode=q
+client screen g2-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:48:03
+client screen g2-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g2-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g2-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g2-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen g2-guest: 1280x800 6481 colours
+11 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+12 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+   1541 root     Fri Jan  1 02:46:53 2027 /usr/bin/rustdesk --service
+   5531 root     Fri Jan  1 02:48:09 2027 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.LTUJ13 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SES
+   5552 alice    Fri Jan  1 02:48:09 2027 /usr/share/rustdesk/rustdesk --server
+   5605 alice    Fri Jan  1 02:48:09 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:48:10.373384 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:48:11.380739 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:47:43.027795 IP 10.77.0.1.41199 > 10.77.0.2.21118: Flags [S],  
+02:47:43.028063 IP 10.77.0.2.21118 > 10.77.0.1.41199: Flags [S.],  ack <num>, 
+02:48:10.373244 IP 10.77.0.2.21118 > 10.77.0.1.41199: Flags [F.],  ack 207, 
+02:48:10.373553 IP 10.77.0.1.41199 > 10.77.0.2.21118: Flags [F.],  ack 158, 
+02:48:11.377848 IP 10.77.0.1.44303 > 10.77.0.2.21118: Flags [S],  
+02:48:11.378033 IP 10.77.0.2.21118 > 10.77.0.1.44303: Flags [R.],  ack <num>, 
+-- guest processes
+02:47:41.493 2870:gdm-greeter:--server 
+02:48:08.175 2870:gdm-greeter:--server 4907:gdm-greeter:--cm 
+02:48:10.244 
+02:48:10.463 5552:alice:--server 
+##### g3 mode=q
+client screen g3-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:52:32
+client screen g3-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g3-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g3-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g3-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen g3-guest: 1280x800 6489 colours
+11 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+12 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+   1555 root     Fri Jan  1 02:51:21 2027 /usr/bin/rustdesk --service
+   5524 root     Fri Jan  1 02:52:37 2027 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.HM7103 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SES
+   5534 alice    Fri Jan  1 02:52:37 2027 /usr/share/rustdesk/rustdesk --server
+   5596 alice    Fri Jan  1 02:52:37 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:52:38.450579 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:52:39.454818 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:52:11.269003 IP 10.77.0.1.45315 > 10.77.0.2.21118: Flags [S],  
+02:52:11.269307 IP 10.77.0.2.21118 > 10.77.0.1.45315: Flags [S.],  ack <num>, 
+02:52:38.450470 IP 10.77.0.2.21118 > 10.77.0.1.45315: Flags [F.],  ack 206, 
+02:52:38.450772 IP 10.77.0.1.45315 > 10.77.0.2.21118: Flags [F.],  ack 158, 
+02:52:39.453422 IP 10.77.0.1.35287 > 10.77.0.2.21118: Flags [S],  
+02:52:39.453572 IP 10.77.0.2.21118 > 10.77.0.1.35287: Flags [R.],  ack <num>, 
+-- guest processes
+02:52:09.424 2870:gdm-greeter:--server 
+02:52:36.378 2870:gdm-greeter:--server 4917:gdm-greeter:--cm 
+02:52:37.903 
+02:52:38.365 5534:alice:--server 
+##### g4 mode=q
+client screen g4-0-greeter: Prompt PI ey it for t er mi ie te a on qu Cancel 
+login at 02:56:59
+client screen g4-after6: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g4-after8: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g4-after12: Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen g4-after25: Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen g4-guest: 1280x800 6472 colours
+11 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+12 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+   1547 root     Fri Jan  1 02:55:49 2027 /usr/bin/rustdesk --service
+   5540 root     Fri Jan  1 02:57:05 2027 sudo -u alice -- env XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.QJJ203 WAYLAND_DISPLAY=wayland-0 HOME=/home/alice DBUS_SES
+   5553 alice    Fri Jan  1 02:57:05 2027 /usr/share/rustdesk/rustdesk --server
+   5592 alice    Fri Jan  1 02:57:05 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 02:57:05.702725 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 02:57:06.707926 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+02:56:38.470838 IP 10.77.0.1.36533 > 10.77.0.2.21118: Flags [S],  
+02:56:38.471057 IP 10.77.0.2.21118 > 10.77.0.1.36533: Flags [S.],  ack <num>, 
+02:57:05.701787 IP 10.77.0.2.21118 > 10.77.0.1.36533: Flags [F.],  ack 204, 
+02:57:05.702887 IP 10.77.0.1.36533 > 10.77.0.2.21118: Flags [F.],  ack 156, 
+02:57:06.707563 IP 10.77.0.1.40189 > 10.77.0.2.21118: Flags [S],  
+02:57:06.707835 IP 10.77.0.2.21118 > 10.77.0.1.40189: Flags [R.],  ack <num>, 
+-- guest processes
+02:56:37.280 2911:gdm-greeter:--server 
+02:57:03.819 2911:gdm-greeter:--server 4908:gdm-greeter:--cm 
+02:57:05.718 
+02:57:05.921 5553:alice:--server 
+--- end 02:58:00
