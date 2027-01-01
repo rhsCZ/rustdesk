@@ -69,7 +69,7 @@ watcher() { vmcp files/watch.sh root@$G:/root/; vm 'systemctl stop rdwatch 2>/de
 xv() { pgrep -x Xvfb >/dev/null || { Xvfb :1 -screen 0 1280x1024x24 >/dev/null 2>&1 & sleep 2; DISPLAY=:1 openbox >/dev/null 2>&1 & sleep 1; }; }
 client() { # client [extra args]: a real Flutter client
   xv; rm -rf $W/ch; mkdir -p $W/ch/.config/rustdesk; printf "rendezvous_server = '127.0.0.1:21116'\n[options]\ncustom-rendezvous-server = '127.0.0.1'\nallow-auto-update = 'N'\nenable-check-update = 'N'\n" > $W/ch/.config/rustdesk/RustDesk2.toml
-  ( cd $W; exec env -u RD_PW -u GH_TOKEN DISPLAY=:1 HOME=$W/ch XDG_RUNTIME_DIR=$W/ch LIBGL_ALWAYS_SOFTWARE=1 setsid dbus-run-session -- ${CL:-$W/cl}/usr/share/rustdesk/rustdesk --connect $G --password $RDPW "$@" > $W/client.out 2>&1 ) &
+  ( cd $W; exec env -u RD_PW -u GH_TOKEN -u XDG_CONFIG_HOME DISPLAY=:1 HOME=$W/ch XDG_RUNTIME_DIR=$W/ch LIBGL_ALWAYS_SOFTWARE=1 setsid dbus-run-session -- ${CL:-$W/cl}/usr/share/rustdesk/rustdesk --connect $G --password $RDPW "$@" > $W/client.out 2>&1 ) &
 }
 client_stop() { pkill -f "[u]sr/share/rustdesk/rustdesk" ; sleep 2; pkill -9 -f "[u]sr/share/rustdesk/rustdesk"; sleep 1; }
 cshot() { DISPLAY=:1 import -window root $O/c-$1.png; echo "client screen $1: $(tesseract $O/c-$1.png - --psm 11 2>/dev/null | tr '\n' ' ' | tr -s ' ' | cut -c1-300)"; }

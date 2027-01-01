@@ -6,7 +6,7 @@ handid() {
   local t=$1 v=$2 r=$3 m=$4 a=; [ $r = relay ] && a=--relay; echo "##### $t $v $r login=$m"
   vmreboot 40; watcher; ID=$(vm 'rustdesk --get-id' | tail -1); [ ${#ID} -ge 9 ] || echo "no ID"
   xv; rm -rf $W/ch; mkdir -p $W/ch/.config/rustdesk; printf "[options]\ncustom-rendezvous-server = '$RS'\nkey = '$RK'\nallow-auto-update = 'N'\nenable-check-update = 'N'\n" > $W/ch/.config/rustdesk/RustDesk2.toml
-  ( cd $W; exec env -u RD_PW -u GH_TOKEN DISPLAY=:1 HOME=$W/ch XDG_RUNTIME_DIR=$W/ch LIBGL_ALWAYS_SOFTWARE=1 setsid dbus-run-session -- $W/cl_$v/usr/share/rustdesk/rustdesk --connect $ID --password $RDPW $a > $W/client.out 2>&1 ) &
+  ( cd $W; exec env -u RD_PW -u GH_TOKEN -u XDG_CONFIG_HOME DISPLAY=:1 HOME=$W/ch XDG_RUNTIME_DIR=$W/ch LIBGL_ALWAYS_SOFTWARE=1 setsid dbus-run-session -- $W/cl_$v/usr/share/rustdesk/rustdesk --connect $ID --password $RDPW $a > $W/client.out 2>&1 ) &
   cwatch > cw.txt & local cw=$!; sleep 24; cshot $t-0; echo "before the login: $(conns)"
   local mp=; [ $m = m ] && { mover & mp=$!; }; echo "login at $(date -u +%T)"; if [ $m = q ]; then type_ $OSPW; mon "sendkey ret"; else cl_type; fi
   local e=$((SECONDS+75)) o= x i=0; while [ $SECONDS -lt $e ]; do x=$(DISPLAY=:1 import -window root $W/s.png; tesseract $W/s.png - --psm 11 2>/dev/null | tr '\n' ' ' | tr -s ' ' | grep -oE "(Connection Error|Failed|Reset|reset|offline|Connecting|Connection closed|Retry|relay|Please|Remote desktop|Waiting).{0,90}" | head -1); [ "${x:0:40}" = "${o:0:40}" ] || { i=$((i+1)); echo "  $(date -u +%T) screen: ${x:-no dialog}"; [ -n "$x" ] && cp $W/s.png $O/c-$t-d$i.png; }; o=$x; sleep 0.5; done

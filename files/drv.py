@@ -150,7 +150,7 @@ def log_dir():
 
 
 APP = os.path.join(RUN, "RustDesk.app") if MAC else os.path.join(RUN, "rustdesk.exe") if WIN else None
-ENV = dict(os.environ); [ENV.pop(k, None) for k in ("GH_TOKEN", "RD_PW")]
+ENV = dict(os.environ); [ENV.pop(k, None) for k in ("GH_TOKEN", "RD_PW", "XDG_CONFIG_HOME")]
 current = None
 
 
