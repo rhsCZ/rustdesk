@@ -1,0 +1,13 @@
+5054 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 8192 -device virtio-vga,id=vga0,xres=1280,yres=800 -display none
+24698 dbus-run-session -- /home/runner/work/rustdesk/rustdesk/cl/usr/share/rustdesk/rustdesk --server
+24701 /home/runner/work/rustdesk/rustdesk/cl/usr/share/rustdesk/rustdesk --server
+24708 /home/runner/work/rustdesk/rustdesk/cl/usr/share/rustdesk/rustdesk --tray
+
+(rustdesk:24708): dbind-WARNING **: 02:42:47.757: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service 
+Cannot load libcuda.so.1
+Cannot load libcuda.so.1
+rendezvous_server = '127.0.0.1:21116'
+[options]
+direct-server = 'Y'
+custom-rendezvous-server = '127.0.0.1'
+--- end 02:49:17
