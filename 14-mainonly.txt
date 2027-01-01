@@ -1,0 +1,54 @@
+chmod: cannot access '/tmp/env.sh': No such file or directory
+      7 1000 alice seat0 3376   user          tty2 no   -
+      8 1000 alice -     3410   manager       -    no   -
+     c6 1000 alice -     4130   background    -    no   -
+ls: cannot access '/tmp/env.sh': No such file or directory
+export HOME='/home/alice'
+export LANG='en_US.UTF-8'
+export PATH='/home/alice/.local/bin:/home/alice/bin:/usr/loc
+export XDG_RUNTIME_DIR='/run/user/1000'
+export DBUS_SESSION_BUS_ADDRESS='unix:path=/run/user/1000/bu
+export DISPLAY=':0'
+export GDK_CORE_DEVICE_EVENTS='1'
+export KDE_APPLICATIONS_AS_SCOPE='1'
+export KDE_FULL_SESSION='true'
+export KDE_SESSION_UID='1000'
+export KDE_SESSION_VERSION='6'
+export QT_WAYLAND_RECONNECT='1'
+export WAYLAND_DISPLAY='wayland-1'
+export XAUTHORITY='/run/user/1000/xauth_pHhDMC'
+export XDG_CONFIG_DIRS='/home/alice/.config/kdedefaults:/etc
+export XDG_CURRENT_DESKTOP='KDE'
+export XDG_DATA_DIRS='/usr/share/kde-settings/kde-profile/de
+export XDG_MENU_PREFIX='plasma-'
+export XDG_SEAT='seat0'
+export XDG_SEAT_PATH='/org/freedesktop/DisplayManager/Seat0'
+export XDG_SESSION_CLASS='user'
+export XDG_SESSION_DESKTOP='KDE'
+export XDG_SESSION_ID='7'
+export XDG_SESSION_PATH='/org/freedesktop/DisplayManager/Ses
+export XDG_SESSION_TYPE='wayland'
+export XDG_VTNR='2'
+     40 
+      1   still there: 9
+      1   still there: 8
+      1   still there: 7
+      1   still there: 6
+      1   still there: 5
+      1   still there: 40
+      1   still there: 4
+      1   still there: 39
+      1   still there: 38
+      1   still there: 37
+      1   still there: 36
+      1   still there: 35
+      1   still there: 34
+      1   still there: 33
+      1   still there: 32
+      1   still there: 31
+      1   still there: 30
+      1   still there: 3
+      1   still there: 29
+sort: fflush failed: 'standard output': Broken pipe
+sort: write error
+--- end 03:34:11
