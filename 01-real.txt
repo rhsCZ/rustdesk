@@ -1,0 +1,7 @@
+   50.6 RESULT after real host #1: session up=True (1 connection), 1 server killed; BACK after 5.8 s; connections at the end: 1
+   50.6    log:  07:57:11.430123 +00:00] ERROR [src\client.rs:5092] Connection closed: An existing connection was forcibly closed by the remote host. (os error 10054)(10054)
+  101.2 RESULT after real host #2: session up=True (1 connection), 1 server killed; BACK after 5.8 s; connections at the end: 1
+  101.2    log:  07:58:02.056307 +00:00] ERROR [src\client.rs:5092] Connection closed: An existing connection was forcibly closed by the remote host. (os error 10054)(10054)
+  152.0 RESULT after real host #3: session up=True (1 connection), 1 server killed; BACK after 5.9 s; connections at the end: 1
+  152.0    log:  07:58:52.714652 +00:00] ERROR [src\client.rs:5092] Connection closed: An existing connection was forcibly closed by the remote host. (os error 10054)(10054)
+--- end 07:59:14
