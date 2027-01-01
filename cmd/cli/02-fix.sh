@@ -1,0 +1,1 @@
+. files/fix.sh; fixclients

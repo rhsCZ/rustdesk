@@ -34,7 +34,7 @@ jobs:
             case $v in first) git -C .. apply --include='flutter/lib/*' /tmp/first.diff;; after) git -C .. apply --include='flutter/lib/*' /tmp/new.diff;; esac
             echo "=== $v"; git -C .. diff --stat; sha256sum lib/models/model.dart test/direct_reconnect_test.dart
             r=0; flutter test --no-pub --timeout 60s test/direct_reconnect_test.dart > ../../out/test-$v.txt 2>&1 || r=$?
-            echo "TEST $v: exit $r"; grep -aE "Expected|Actual|the listener|never connected|All tests|Some tests|Error" ../../out/test-$v.txt | tail -6
+            echo "TEST $v: exit $r"; grep -aE "Expected|Actual|the listener|never connected|All tests|Some tests|Error" ../../out/test-$v.txt | tail -6 || true; tail -2 ../../out/test-$v.txt
             flutter build linux --release | tail -1; cp build/linux/x64/release/bundle/lib/libapp.so ../../out/$v.so
           done
           sha256sum ../../out/*.so
