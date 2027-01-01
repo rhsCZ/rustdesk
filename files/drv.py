@@ -17,7 +17,7 @@ from PIL import Image  # noqa: E402
 
 WIN, MAC = sys.platform == "win32", sys.platform == "darwin"; LINUX = not WIN and not MAC
 OUT = os.path.abspath(sys.argv[1]); os.makedirs(OUT, exist_ok=True)
-APPS = {"before": os.path.abspath(sys.argv[2]), "after": os.path.abspath(sys.argv[3])}
+APPS = {"before": os.path.abspath(sys.argv[2]), "after": os.path.abspath(sys.argv[3]), "first": os.path.abspath(sys.argv[3]).replace("after", "first")}
 RUN = os.path.join(os.path.dirname(OUT), "run")
 PW = os.environ.get("RD_PW") or secrets.token_hex(8)
 PORT = 21118
@@ -55,6 +55,7 @@ class Host:
         """Ends the first `sessions` sessions (None: all) `after` seconds after their login."""
         self.end, self.after, self.sessions = end, after, sessions
         self.ev, self.logins, self.open, self.now, self.keys = [], 0, 0, threading.Event(), 0
+        self.pf, self.displays = "ok", 1
         self.srv = None; HOSTS.append(self); self.listen(True)
 
     def note(self, what):
@@ -100,7 +101,7 @@ class Host:
                             pass
                     s.close(); self.note("ended by the host (%s)" % self.end); return
                 if login and time.time() - pic > 1:
-                    pic = time.time(); m = pb.Message(); f = m.video_frame.vp8s.frames.add(); f.data = KEY; f.key = True; f.pts = pts; pts += 1000; send(m)
+                    pic = time.time(); m = pb.Message(); f = m.video_frame.vp8s.frames.add(); f.data = KEY; f.key = True; f.pts = pts; pts += 1000; m.video_frame.display = (pts // 1000) % self.displays; send(m)
                 if not select.select([s], [], [], 0.05)[0]:
                     continue
                 d = s.recv(1 << 16)
@@ -118,7 +119,20 @@ class Host:
                     if u == "login_request":
                         r = pb.Message(); p = r.login_response.peer_info
                         p.username, p.hostname, p.platform, p.version = "win", "win", "Windows", "1.5.5"
+                        if m.login_request.WhichOneof("union") == "port_forward":
+                            self.logins += 1; self.note("forwarding login %d" % self.logins)
+                            if self.pf == "reset":
+                                s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("hh" if WIN else "ii", 1, 0)); s.close(); self.note("reset by the host"); return
+                            send(r); t = socket.create_connection((m.login_request.port_forward.host, m.login_request.port_forward.port)); t.sendall(buf) if buf else None
+                            while True:
+                                for a in select.select([s, t], [], [])[0]:
+                                    d = a.recv(1 << 16)
+                                    if not d:
+                                        t.close(); self.note("forwarding ended"); return
+                                    (t if a is s else s).sendall(d)
                         x = p.displays.add(); x.width, x.height, x.name, x.online = 1024, 768, "\\\\.\\DISPLAY1", True
+                        if self.displays > 1:
+                            x = p.displays.add(); x.x, x.width, x.height, x.name, x.online = 1024, 1024, 768, "\\\\.\\DISPLAY2", True
                         send(r); login = time.time(); self.logins += 1; n = self.logins; self.note("login %d" % n)
                     elif u == "key_event":
                         self.keys += 1
@@ -151,7 +165,7 @@ def log_dir():
 
 APP = os.path.join(RUN, "RustDesk.app") if MAC else os.path.join(RUN, "rustdesk.exe") if WIN else None
 ENV = dict(os.environ); [ENV.pop(k, None) for k in ("GH_TOKEN", "RD_PW", "XDG_CONFIG_HOME")]
-current = None
+current = None; BUS = None
 
 
 def exe():
@@ -183,6 +197,9 @@ def popen(args):
     o = open(os.path.join(RUN, "app.out"), "ab")
     if LINUX:
         e = dict(ENV, DISPLAY=":1", HOME=os.path.join(RUN, "home"), XDG_RUNTIME_DIR=os.path.join(RUN, "home"), LIBGL_ALWAYS_SOFTWARE="1")
+        if BUS:
+            e["DBUS_SESSION_BUS_ADDRESS"] = BUS
+            return subprocess.Popen([exe()] + args, env=e, stdout=o, stderr=o, stdin=subprocess.DEVNULL, start_new_session=True)
         return subprocess.Popen(["dbus-run-session", "--", exe()] + args, env=e, stdout=o, stderr=o, stdin=subprocess.DEVNULL, start_new_session=True)
     return subprocess.Popen([exe()] + args, env=ENV, stdout=o, stderr=o, stdin=subprocess.DEVNULL)
 
@@ -392,7 +409,7 @@ if __name__ == "__main__":
     for spec in sys.argv[4:]:
         name, _, n = spec.partition(":"); args = name.split("-")
         for i in range(1, int(n or 1) + 1):
-            for v in ("before", "after"):
+            for v in os.environ.get("VARIANTS", "before after").split():
                 try:
                     globals()[args[0]](v, i, *args[1:])
                 except Exception as e:  # noqa: BLE001

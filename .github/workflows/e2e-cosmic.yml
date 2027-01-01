@@ -9,7 +9,7 @@ jobs:
   t:
     strategy:
       fail-fast: false
-      matrix: { vm: [pop3] }
+      matrix: { vm: [kde, cli] }
     name: ${{ matrix.vm }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340

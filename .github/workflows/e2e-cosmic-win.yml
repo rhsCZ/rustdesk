@@ -41,8 +41,8 @@ jobs:
           set -eo pipefail; ls native | head -30
           P=$PWD/src/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff; (cd $(dirname $(dirname $(which flutter))) && git apply $P)
           cd src; mkdir -p target/release ../apps; cp ../native/librustdesk.dll target/release/; (cd flutter; flutter pub get --enforce-lockfile | tail -1)
-          for v in before after; do
-            [ $v = after ] && git apply --include='flutter/lib/*' ../h/files/reconnect.diff; git diff --stat -- flutter/lib
+          for v in after; do
+            [ $v = after ] && git apply --include='flutter/lib/*' ../h/files/new.diff; git diff --stat -- flutter/lib
             (cd flutter && flutter build windows --release | tail -1)
             cp -r ../native ../apps/$v; cp -r flutter/build/windows/x64/runner/Release/. ../apps/$v/; sha256sum ../apps/$v/data/app.so
           done

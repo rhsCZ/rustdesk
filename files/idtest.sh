@@ -1,10 +1,10 @@
 # handid <tag> <before|after> <direct|relay> <m|c|q>: a client that connects by ID sits at the greeter, alice logs in; is the session back afterwards?
-. files/hand.sh; . files/fix.sh; . ./rs.env
+. files/hand.sh; . files/fix.sh; [ -e rs.env ] && . ./rs.env
 conns() { ss -Htunp 2>/dev/null | grep '"rustdesk"' | awk '{print $1":"$2":"$6}' | grep -vE "127.0.0|\*" | sort | tr '\n' ' '; }
 cwatch() { local p= n; while sleep 0.3; do n=$(conns); [ "$n" = "$p" ] || echo "$(date -u +%T.%1N) $n"; p=$n; done; }
 handid() {
   local t=$1 v=$2 r=$3 m=$4 a=; [ $r = relay ] && a=--relay; echo "##### $t $v $r login=$m"
-  vmreboot 40; watcher; ID=$(vm 'rustdesk --get-id' | tail -1); [ ${#ID} -ge 9 ] || echo "no ID"
+  vmreboot 40; watcher; if [ $r = ip ]; then ID=$G; RS=127.0.0.1; else ID=$(vm "rustdesk --get-id" | tail -1); [ ${#ID} -ge 9 ] || echo "no ID"; fi
   xv; rm -rf $W/ch; mkdir -p $W/ch/.config/rustdesk; printf "[options]\ncustom-rendezvous-server = '$RS'\nkey = '$RK'\nallow-auto-update = 'N'\nenable-check-update = 'N'\n" > $W/ch/.config/rustdesk/RustDesk2.toml
   ( cd $W; exec env -u RD_PW -u GH_TOKEN -u XDG_CONFIG_HOME DISPLAY=:1 HOME=$W/ch XDG_RUNTIME_DIR=$W/ch LIBGL_ALWAYS_SOFTWARE=1 setsid dbus-run-session -- $W/cl_$v/usr/share/rustdesk/rustdesk --connect $ID --password $RDPW $a > $W/client.out 2>&1 ) &
   cwatch > cw.txt & local cw=$!; sleep 24; cshot $t-0; echo "before the login: $(conns)"
