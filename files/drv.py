@@ -47,12 +47,15 @@ def enc(data):
     return ((n << 2) | 3).to_bytes(4, "little") + data
 
 
+HOSTS = []
+
+
 class Host:
     def __init__(self, end="rst", after=None, sessions=None):
         """Ends the first `sessions` sessions (None: all) `after` seconds after their login."""
         self.end, self.after, self.sessions = end, after, sessions
         self.ev, self.logins, self.open, self.now, self.keys = [], 0, 0, threading.Event(), 0
-        self.srv = None; self.listen(True)
+        self.srv = None; HOSTS.append(self); self.listen(True)
 
     def note(self, what):
         self.ev.append((time.time(), what))
@@ -188,7 +191,7 @@ def prepare(variant, direct):
     global current
     kill_all(); current = variant; shutil.rmtree(RUN, ignore_errors=True); os.makedirs(RUN)
     if MAC:
-        run(["ditto", APPS[variant], APP], 200)
+        run(["ditto", os.path.join(APPS[variant], "RustDesk.app"), APP], 200)
     elif WIN:
         shutil.copytree(APPS[variant], RUN, dirs_exist_ok=True)
     c = config_dir(); shutil.rmtree(c, ignore_errors=True); os.makedirs(c); shutil.rmtree(log_dir(), ignore_errors=True)
@@ -394,4 +397,6 @@ if __name__ == "__main__":
                     globals()[args[0]](v, i, *args[1:])
                 except Exception as e:  # noqa: BLE001
                     log(f"ERROR {v} {spec} #{i}: {e!r}")
+                for h in HOSTS:
+                    h.listen(False)
     kill_all()

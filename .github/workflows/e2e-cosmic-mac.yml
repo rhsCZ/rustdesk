@@ -1,0 +1,48 @@
+name: e2e-cosmic-mac
+# throwaway: the client with and without the reconnect change on macOS. Only the Flutter part is built.
+on:
+  push:
+    branches: ['e2e/cosmic-mac']
+permissions: { contents: write, actions: read }
+env:
+  BASE: f534c927637dd40fb66d932a0291f33e2dae97f4
+  NATIVE_RUN: "53060630891"
+  SCEN: "real:3 timer buttons:2 away away-fin loop-rst loop-fin"
+jobs:
+  macos:
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: h }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.BASE }}", path: src, submodules: recursive }
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with: { channel: stable, flutter-version: "3.44.9" }
+      - run: |
+          set -eo pipefail
+          flutter config --no-enable-swift-package-manager >/dev/null
+          (cd "$(dirname "$(which flutter)")" && sed -i -e 's/_setFramesEnabledState(false);/\/\/_setFramesEnabledState(false);/g' ../packages/flutter/lib/src/scheduler/binding.dart)
+          brew install gnu-sed >/dev/null 2>&1; export PATH="$(brew --prefix gnu-sed)/libexec/gnubin:$PATH"
+          cd src; bash .github/patches/apply_flutter_3.44_source_patches.sh; cd flutter && flutter pub get --enforce-lockfile | tail -1
+      - uses: actions/download-artifact@v4
+        with: { name: bridge-artifact-flutter-3.44, path: src, run-id: "${{ env.NATIVE_RUN }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: rustdesk-unsigned-macos-aarch64, path: native, run-id: "${{ env.NATIVE_RUN }}", github-token: "${{ github.token }}" }
+      - run: |
+          set -eo pipefail; ls native; hdiutil attach -quiet -nobrowse -mountpoint $PWD/mnt native/*.dmg; ditto mnt/RustDesk.app native/RustDesk.app; hdiutil detach -quiet mnt
+          cd src; mkdir -p target/release ../apps; cp ../native/RustDesk.app/Contents/Frameworks/liblibrustdesk.dylib target/release/; cp target/release/liblibrustdesk.dylib target/release/librustdesk.dylib
+          sed -i '' -e "s/platform :osx, '.*'/platform :osx, '12.3'/" flutter/macos/Podfile
+          sed -i '' -e "s/MACOSX_DEPLOYMENT_TARGET = [0-9]*.[0-9]*;/MACOSX_DEPLOYMENT_TARGET = 12.3;/" flutter/macos/Runner.xcodeproj/project.pbxproj
+          for v in before after; do
+            [ $v = after ] && git apply --include='flutter/lib/*' ../h/files/reconnect.diff; git diff --stat -- flutter/lib/models/model.dart
+            (cd flutter && MACOSX_DEPLOYMENT_TARGET=12.3 FLUTTER_XCODE_ARCHS=arm64 FLUTTER_XCODE_ONLY_ACTIVE_ARCH=YES flutter build macos --release | tail -2)
+            A=../apps/$v/RustDesk.app; F=Contents/Frameworks/App.framework; mkdir -p ../apps/$v; ditto ../native/RustDesk.app $A
+            rm -rf $A/$F; ditto flutter/build/macos/Build/Products/Release/RustDesk.app/$F $A/$F; codesign --force --deep -s - $A; shasum -a 256 $A/$F/Versions/A/App
+          done
+      - env: { GH_TOKEN: '${{ github.token }}', VM: '${{ matrix.os }}' }
+        working-directory: h
+        run: |
+          sw_vers | tr '\n' ' '; python3 -m venv ../ve; ../ve/bin/pip install --quiet pillow numpy psutil grpcio-tools 2>&1 | tail -1; brew install coreutils >/dev/null 2>&1
+          export PATH="$(brew --prefix gnu-sed)/libexec/gnubin:$(brew --prefix coreutils)/libexec/gnubin:$PATH"; bash files/loop.sh
