@@ -1,0 +1,273 @@
+a16de567163c34f0
+49cc122c5c028c1e
+##### b1 mode=c
+client screen b1-0-greeter: © W©& 10.77.0.2@localhost q @ a” | ae 
+login at 03:04:03
+client screen b1-after6: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen b1-after8: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen b1-after12: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+client screen b1-after25: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later 
+guest screen b1-guest: 1280x800 50701 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c5 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    840 root     Fri Jan  1 03:02:59 2027 /usr/bin/rustdesk --service
+   4041 root     Fri Jan  1 03:04:08 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4061 alice    Fri Jan  1 03:04:08 2027 /usr/share/rustdesk/rustdesk --server
+   4117 alice    Fri Jan  1 03:04:09 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 03:03:43.988881 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 89.788µs
+[2027-01-01 03:04:08.969883 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:04:09.975899 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+-- tcp
+03:03:42.742582 IP 10.77.0.1.45169 > 10.77.0.2.21118: Flags [S],  
+03:03:42.742811 IP 10.77.0.2.21118 > 10.77.0.1.45169: Flags [S.],  ack <num>, 
+03:04:08.969800 IP 10.77.0.2.21118 > 10.77.0.1.45169: Flags [F.],  ack 442, 
+03:04:08.970023 IP 10.77.0.1.45169 > 10.77.0.2.21118: Flags [F.],  ack 42908, 
+03:04:09.974850 IP 10.77.0.1.34123 > 10.77.0.2.21118: Flags [S],  
+03:04:09.975774 IP 10.77.0.2.21118 > 10.77.0.1.34123: Flags [R.],  ack <num>, 
+-- guest processes
+03:03:41.339 1292:sddm:--server 
+03:04:06.877 1292:sddm:--server 3697:sddm:--cm 
+03:04:07.480 1292:sddm:--server 
+03:04:09.051 
+03:04:09.446 4061:alice:--server 
+##### b2 mode=m
+client screen b2-0-greeter: © W©& 10.77.0.2@localhost Yd | ae 
+login at 03:06:23
+client screen b2-after6: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen b2-after8: 1c 7.0 Connection error ction reset by p (os error 104) ch Connect via rele 
+client screen b2-after12: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen b2-after25: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+guest screen b2-guest: 1280x800 50401 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    844 root     Fri Jan  1 03:05:18 2027 /usr/bin/rustdesk --service
+   3947 root     Fri Jan  1 03:06:28 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3970 alice    Fri Jan  1 03:06:28 2027 /usr/share/rustdesk/rustdesk --server
+   4032 alice    Fri Jan  1 03:06:29 2027 /usr/share/rustdesk/rustdesk --tray
+-- client log
+[2027-01-01 03:06:03.447904 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 107.1µs
+[2027-01-01 03:06:27.899780 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+-- tcp
+03:06:02.212071 IP 10.77.0.1.36839 > 10.77.0.2.21118: Flags [S],  
+03:06:02.212418 IP 10.77.0.2.21118 > 10.77.0.1.36839: Flags [S.],  ack <num>, 
+03:06:27.899687 IP 10.77.0.2.21118 > 10.77.0.1.36839: Flags [R.],  ack 1344, 
+-- guest processes
+03:06:00.774 1296:sddm:--server 
+03:06:26.721 1296:sddm:--server 3651:sddm:--cm 
+03:06:27.886 3651:sddm:--cm 
+03:06:28.139 
+03:06:28.379 3846:alice:--server 
+03:06:28.620 
+03:06:29.095 3970:alice:--server 
+##### a1 mode=c
+client screen a1-0-greeter: © W©& 10.77.0.2@localhost q @ Yd L._ | q ae 
+login at 03:08:43
+client screen a1-after6: 5 10. 77.0.2 jocalh 
+client screen a1-after8: ‘ \ 
+client screen a1-after12: ‘ \ 
+client screen a1-after25: ‘ \ 
+guest screen a1-guest: 1280x800 50604 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c5 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    836 root     Fri Jan  1 03:07:39 2027 /usr/bin/rustdesk --service
+   4033 root     Fri Jan  1 03:08:48 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4046 alice    Fri Jan  1 03:08:48 2027 /usr/share/rustdesk/rustdesk --server
+   4090 alice    Fri Jan  1 03:08:49 2027 /usr/share/rustdesk/rustdesk --tray
+   4276 alice    Fri Jan  1 03:08:50 2027 /usr/share/rustdesk/rustdesk --cm
+-- client log
+[2027-01-01 03:08:23.969075 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 104.776µs
+[2027-01-01 03:08:48.786790 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:08:51.239823 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+-- tcp
+03:08:22.663900 IP 10.77.0.1.37871 > 10.77.0.2.21118: Flags [S],  
+03:08:22.664151 IP 10.77.0.2.21118 > 10.77.0.1.37871: Flags [S.],  ack <num>, 
+03:08:48.785112 IP 10.77.0.2.21118 > 10.77.0.1.37871: Flags [F.],  ack 440, 
+03:08:48.786939 IP 10.77.0.1.37871 > 10.77.0.2.21118: Flags [F.],  ack 43251, 
+03:08:49.795612 IP 10.77.0.1.34619 > 10.77.0.2.21118: Flags [S],  
+03:08:49.795956 IP 10.77.0.2.21118 > 10.77.0.1.34619: Flags [S.],  ack <num>, 
+-- guest processes
+03:08:21.176 1289:sddm:--server 
+03:08:46.813 1289:sddm:--server 3702:sddm:--cm 
+03:08:47.415 1289:sddm:--server 
+03:08:48.838 
+03:08:49.259 4046:alice:--server 
+03:08:50.449 4046:alice:--server 4276:alice:--cm 
+##### am1 mode=m
+client screen am1-0-greeter: © W©& 10.77.0.2@localhost , a Yd ae 
+login at 03:11:05
+client screen am1-after6: 1c 7.0 Connection error ction reset by p (os error 104) ch Mnect via r 
+client screen am1-after8: ‘ ‘ 7 \ 
+client screen am1-after12: 7 \ 
+client screen am1-after25: =) 1c ‘Vv \ 
+guest screen am1-guest: 1280x800 43582 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    838 root     Fri Jan  1 03:10:01 2027 /usr/bin/rustdesk --service
+   3992 root     Fri Jan  1 03:11:11 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4012 alice    Fri Jan  1 03:11:11 2027 /usr/share/rustdesk/rustdesk --server
+   4049 alice    Fri Jan  1 03:11:11 2027 /usr/share/rustdesk/rustdesk --tray
+   4439 alice    Fri Jan  1 03:11:16 2027 /usr/share/rustdesk/rustdesk --cm
+-- client log
+[2027-01-01 03:10:46.258441 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 129.993µs
+[2027-01-01 03:11:10.796796 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+[2027-01-01 03:11:17.665812 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+-- tcp
+03:10:44.924917 IP 10.77.0.1.38087 > 10.77.0.2.21118: Flags [S],  
+03:10:44.925148 IP 10.77.0.2.21118 > 10.77.0.1.38087: Flags [S.],  ack <num>, 
+03:11:10.796480 IP 10.77.0.2.21118 > 10.77.0.1.38087: Flags [R.],  ack 1379, 
+03:11:15.800158 IP 10.77.0.1.46069 > 10.77.0.2.21118: Flags [S],  
+03:11:15.800492 IP 10.77.0.2.21118 > 10.77.0.1.46069: Flags [S.],  ack <num>, 
+-- guest processes
+03:10:43.471 1290:sddm:--server 
+03:11:09.140 1290:sddm:--server 3631:sddm:--cm 
+03:11:10.764 3631:sddm:--cm 
+03:11:10.961 
+03:11:11.186 3859:alice:--server 
+03:11:11.783 
+03:11:12.215 4012:alice:--server 
+03:11:16.272 4012:alice:--server 4439:alice:--cm 
+##### a2 mode=c
+client screen a2-0-greeter: © W©& 10.77.0.2@localhost q @ Yd ae 
+login at 03:13:33
+client screen a2-after6: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later nnect ( 
+client screen a2-after8: ‘ \ 
+client screen a2-after12: ‘ \ 
+client screen a2-after25: ‘ \ 
+guest screen a2-guest: 1280x800 50606 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c5 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    836 root     Fri Jan  1 03:12:29 2027 /usr/bin/rustdesk --service
+   4044 root     Fri Jan  1 03:13:38 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4058 alice    Fri Jan  1 03:13:39 2027 /usr/share/rustdesk/rustdesk --server
+   4112 alice    Fri Jan  1 03:13:39 2027 /usr/share/rustdesk/rustdesk --tray
+   4391 alice    Fri Jan  1 03:13:41 2027 /usr/share/rustdesk/rustdesk --cm
+-- client log
+[2027-01-01 03:13:13.664899 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 99.046µs
+[2027-01-01 03:13:38.850768 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:13:39.854800 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:13:42.909413 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+-- tcp
+03:13:12.444490 IP 10.77.0.1.43285 > 10.77.0.2.21118: Flags [S],  
+03:13:12.444757 IP 10.77.0.2.21118 > 10.77.0.1.43285: Flags [S.],  ack <num>, 
+03:13:38.850240 IP 10.77.0.2.21118 > 10.77.0.1.43285: Flags [F.],  ack 448, 
+03:13:38.850910 IP 10.77.0.1.43285 > 10.77.0.2.21118: Flags [F.],  ack 52311, 
+03:13:39.853892 IP 10.77.0.1.42061 > 10.77.0.2.21118: Flags [S],  
+03:13:39.854392 IP 10.77.0.2.21118 > 10.77.0.1.42061: Flags [R.],  ack <num>, 
+03:13:41.857016 IP 10.77.0.1.35499 > 10.77.0.2.21118: Flags [S],  
+03:13:41.857199 IP 10.77.0.2.21118 > 10.77.0.1.35499: Flags [S.],  ack <num>, 
+-- guest processes
+03:13:10.970 1294:sddm:--server 
+03:13:36.545 1294:sddm:--server 3702:sddm:--cm 
+03:13:37.146 1294:sddm:--server 
+03:13:38.826 
+03:13:39.232 4058:alice:--server 
+03:13:42.167 4058:alice:--server 4391:alice:--cm 
+##### am2 mode=m
+client screen am2-0-greeter: © W©& 10.77.0.2@localhost , 9 a” L.._ | q ae 
+login at 03:15:53
+client screen am2-after6: 1c 7.0 Connection error ction reset by p (os error 104) ch nne: ja relay 
+client screen am2-after8: \ h 
+client screen am2-after12: \ 
+client screen am2-after25: \ 
+guest screen am2-guest: 1280x800 46053 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c5 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    839 root     Fri Jan  1 03:14:49 2027 /usr/bin/rustdesk --service
+   3928 root     Fri Jan  1 03:15:58 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3940 alice    Fri Jan  1 03:15:58 2027 /usr/share/rustdesk/rustdesk --server
+   3974 alice    Fri Jan  1 03:15:59 2027 /usr/share/rustdesk/rustdesk --tray
+   4416 alice    Fri Jan  1 03:16:04 2027 /usr/share/rustdesk/rustdesk --cm
+-- client log
+[2027-01-01 03:15:33.816890 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 105.518µs
+[2027-01-01 03:15:59.000790 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+[2027-01-01 03:16:05.243528 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+-- tcp
+03:15:32.506973 IP 10.77.0.1.35211 > 10.77.0.2.21118: Flags [S],  
+03:15:32.507194 IP 10.77.0.2.21118 > 10.77.0.1.35211: Flags [S.],  ack <num>, 
+03:15:59.000184 IP 10.77.0.2.21118 > 10.77.0.1.35211: Flags [R.],  ack 1473, 
+03:16:04.004482 IP 10.77.0.1.36903 > 10.77.0.2.21118: Flags [S],  
+03:16:04.005784 IP 10.77.0.2.21118 > 10.77.0.1.36903: Flags [S.],  ack <num>, 
+-- guest processes
+03:15:31.022 1288:sddm:--server 
+03:15:56.768 1288:sddm:--server 3634:sddm:--cm 
+03:15:58.410 1288:sddm:--server 
+03:15:58.847 
+03:15:59.284 3940:alice:--server 
+03:16:04.421 3940:alice:--server 4416:alice:--cm 
+##### a3 mode=c
+client screen a3-0-greeter: © W©& 10.77.0.2@localhost q @ a” L._ | q ae 
+login at 03:18:16
+client screen a3-after6: 1c 7.0 Connection error 10 111 8 oni tion Failed toc efu r later nnect (1s) 
+client screen a3-after8: \ 
+client screen a3-after12: \ 
+client screen a3-after25: ‘ \ 
+guest screen a3-guest: 1280x800 50607 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c5 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    839 root     Fri Jan  1 03:17:12 2027 /usr/bin/rustdesk --service
+   3966 root     Fri Jan  1 03:18:21 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   3969 alice    Fri Jan  1 03:18:21 2027 /usr/share/rustdesk/rustdesk --server
+   3991 alice    Fri Jan  1 03:18:22 2027 /usr/share/rustdesk/rustdesk --tray
+   4330 alice    Fri Jan  1 03:18:25 2027 /usr/share/rustdesk/rustdesk --cm
+-- client log
+[2027-01-01 03:17:57.372869 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 86.512µs
+[2027-01-01 03:18:21.763265 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:18:22.771804 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:18:26.580708 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+-- tcp
+03:17:56.051433 IP 10.77.0.1.46733 > 10.77.0.2.21118: Flags [S],  
+03:17:56.051655 IP 10.77.0.2.21118 > 10.77.0.1.46733: Flags [S.],  ack <num>, 
+03:18:21.763119 IP 10.77.0.2.21118 > 10.77.0.1.46733: Flags [F.],  ack 439, 
+03:18:21.763413 IP 10.77.0.1.46733 > 10.77.0.2.21118: Flags [F.],  ack 37967, 
+03:18:22.768995 IP 10.77.0.1.33245 > 10.77.0.2.21118: Flags [S],  
+03:18:22.771470 IP 10.77.0.2.21118 > 10.77.0.1.33245: Flags [R.],  ack <num>, 
+03:18:24.776566 IP 10.77.0.1.44137 > 10.77.0.2.21118: Flags [S],  
+03:18:24.778926 IP 10.77.0.2.21118 > 10.77.0.1.44137: Flags [S.],  ack <num>, 
+-- guest processes
+03:17:54.547 1288:sddm:--server 
+03:18:21.816 
+03:18:22.196 3969:alice:--server 
+03:18:25.660 3969:alice:--server 4330:alice:--cm 
+##### am3 mode=m
+client screen am3-0-greeter: © W©& 10.77.0.2@localhost qa Yd | ae 
+login at 03:20:38
+client screen am3-after6: 1c 7.0 Connection error ction reset by p (os error 104) ch Connect via rele 
+client screen am3-after8: \ N \ 
+client screen am3-after12: "J 9 \ 
+client screen am3-after25: 1c ‘ \ 
+guest screen am3-guest: 1280x800 45686 colours
+7 Name=alice Seat=seat0 Type=wayland Class=user Active=yes State=active 
+8 Name=alice Seat= Type=unspecified Class=manager Active=yes State=active 
+c6 Name=alice Seat= Type=unspecified Class=background Active=yes State=active 
+    837 root     Fri Jan  1 03:19:34 2027 /usr/bin/rustdesk --service
+   4058 root     Fri Jan  1 03:20:44 2027 sudo -E XDG_RUNTIME_DIR=/run/user/1000 -u alice /usr/share/rustdesk/rustdesk --server
+   4073 alice    Fri Jan  1 03:20:45 2027 /usr/share/rustdesk/rustdesk --server
+   4101 alice    Fri Jan  1 03:20:45 2027 /usr/share/rustdesk/rustdesk --tray
+   4462 alice    Fri Jan  1 03:20:49 2027 /usr/share/rustdesk/rustdesk --cm
+-- client log
+[2027-01-01 03:20:19.180887 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 102.061µs
+[2027-01-01 03:20:43.990796 +00:00] ERROR [src/client.rs:5092] Connection closed: Connection reset by peer (os error 104)(104)
+[2027-01-01 03:20:50.413239 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+-- tcp
+03:20:17.912692 IP 10.77.0.1.39929 > 10.77.0.2.21118: Flags [S],  
+03:20:17.912912 IP 10.77.0.2.21118 > 10.77.0.1.39929: Flags [S.],  ack <num>, 
+03:20:43.990407 IP 10.77.0.2.21118 > 10.77.0.1.39929: Flags [R.],  ack 1360, 
+03:20:48.993301 IP 10.77.0.1.38163 > 10.77.0.2.21118: Flags [S],  
+03:20:48.993922 IP 10.77.0.2.21118 > 10.77.0.1.38163: Flags [S.],  ack <num>, 
+-- guest processes
+03:20:16.426 1296:sddm:--server 
+03:20:42.209 1296:sddm:--server 3640:sddm:--cm 
+03:20:44.036 
+03:20:44.450 3877:alice:--server 
+03:20:45.071 
+03:20:45.501 4073:alice:--server 
+03:20:49.576 4073:alice:--server 4462:alice:--cm 
+--- end 03:21:44
