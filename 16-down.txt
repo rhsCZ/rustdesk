@@ -1,0 +1,45 @@
+a16de567163c34f0
+49cc122c5c028c1e
+##### cl_before: session up in the desktop, then the service is stopped for good
+client screen cl_before-up: oo0ocos \ 
+stop at 03:41:40
+client screen cl_before-20s: 10.77.0.2 =) o0ecos ay ££ - Connection error Failec to connet nn tion P WAU 
+client screen cl_before-65s: 10.77.0.2 =) o0ecos ay ££ - Connection error Failec to connet nn tion P WAU 
+[2027-01-01 03:41:22.001545 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+[2027-01-01 03:41:22.293883 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 108.323µs
+[2027-01-01 03:41:40.909770 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:41:41.912397 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+03:41:21.407190 IP 10.77.0.1.33593 > 10.77.0.2.21118: Flags [S],  
+03:41:21.407456 IP 10.77.0.2.21118 > 10.77.0.1.33593: Flags [S.],  ack <num>, 
+03:41:40.909402 IP 10.77.0.2.21118 > 10.77.0.1.33593: Flags [F.],  ack 233, 
+03:41:40.909902 IP 10.77.0.1.33593 > 10.77.0.2.21118: Flags [F.],  ack 47733, 
+03:41:41.912096 IP 10.77.0.1.43477 > 10.77.0.2.21118: Flags [S],  
+03:41:41.912323 IP 10.77.0.2.21118 > 10.77.0.1.43477: Flags [R.],  ack <num>, 
+##### cl_after: session up in the desktop, then the service is stopped for good
+client screen cl_after-up: oo0ocos \ 
+stop at 03:44:49
+client screen cl_after-20s: =) 10.77.0.2 O08 =[8]--) = >/ \ a& *. Connection error Ie Fa to cor 10 1118 nr ion fu Pl tr late Re ais) GD Wi \ 
+client screen cl_after-65s: =) 10.77.0.2 O08 =[8]--) = >/ \ a& *. Connection error Ie Fa to cor 10 1118 nr ion fu Pl tr late Wi \ 
+[2027-01-01 03:44:31.297525 +00:00] ERROR [src/client.rs:2514] Failed to start audio playback: Connection refused
+[2027-01-01 03:44:31.608495 +00:00] ERROR [src/client.rs:4242] Failed to get hwcodec config: Connection refused (os error 111), elapsed: 90.389µs
+[2027-01-01 03:44:50.257782 +00:00] INFO [src/client/io_loop.rs:326] Reset by the peer
+[2027-01-01 03:44:51.260373 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:44:53.262294 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:44:57.263911 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:45:05.266565 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+[2027-01-01 03:45:21.269372 +00:00] ERROR [src/client.rs:5092] Connection closed: Failed to connect to 10.77.0.2:21118: Connection refused (os error 111): Please try later(115)
+03:44:30.735214 IP 10.77.0.1.38765 > 10.77.0.2.21118: Flags [S],  
+03:44:30.735426 IP 10.77.0.2.21118 > 10.77.0.1.38765: Flags [S.],  ack <num>, 
+03:44:50.257442 IP 10.77.0.2.21118 > 10.77.0.1.38765: Flags [F.],  ack 232, 
+03:44:50.257928 IP 10.77.0.1.38765 > 10.77.0.2.21118: Flags [F.],  ack 46704, 
+03:44:51.260091 IP 10.77.0.1.43345 > 10.77.0.2.21118: Flags [S],  
+03:44:51.260306 IP 10.77.0.2.21118 > 10.77.0.1.43345: Flags [R.],  ack <num>, 
+03:44:53.262019 IP 10.77.0.1.44387 > 10.77.0.2.21118: Flags [S],  
+03:44:53.262223 IP 10.77.0.2.21118 > 10.77.0.1.44387: Flags [R.],  ack <num>, 
+03:44:57.263609 IP 10.77.0.1.42269 > 10.77.0.2.21118: Flags [S],  
+03:44:57.263844 IP 10.77.0.2.21118 > 10.77.0.1.42269: Flags [R.],  ack <num>, 
+03:45:05.266256 IP 10.77.0.1.42215 > 10.77.0.2.21118: Flags [S],  
+03:45:05.266485 IP 10.77.0.2.21118 > 10.77.0.1.42215: Flags [R.],  ack <num>, 
+03:45:21.269080 IP 10.77.0.1.37355 > 10.77.0.2.21118: Flags [S],  
+03:45:21.269296 IP 10.77.0.2.21118 > 10.77.0.1.37355: Flags [R.],  ack <num>, 
+--- end 03:45:59
