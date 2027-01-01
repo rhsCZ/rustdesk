@@ -263,7 +263,7 @@ def blue(path):
         bw, bh = x1 - x0 + 4, y1 - y0 + 4
         if 44 <= bw <= 260 and 20 <= bh <= 90 and 1.4 < bw / bh < 5 and len(pts) * 16 > 0.45 * bw * bh:
             if not best or abs((x0 + x1) / 2 - w / 2) < abs(best[0] - w / 2):
-                best = ((x0 + x1) // 2, (y0 + y1) // 2, bw, bh)
+                best = (int(x0 + x1) // 2, int(y0 + y1) // 2, int(bw), int(bh))
     return best
 
 
@@ -296,7 +296,7 @@ def clog(n=12, since=None):
             if f.endswith(".log") and "server" not in d.replace(log_dir(), ""):
                 for l in open(os.path.join(d, f), errors="replace"):
                     if any(k in l for k in ("client.rs:5092", "client.rs:5", "io_loop.rs:326")) and "online" not in l and "NAT" not in l:
-                        L.append(l.strip()[11:190])
+                        L.append(l.strip()[11:260])
     for l in sorted(L)[-n:]:
         log("   log:", l)
 
